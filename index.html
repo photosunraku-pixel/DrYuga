@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="color-scheme" content="light only">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Dr. Aarav Mehta — Dental Surgeon</title>
+    <title>Dr. Y. Yugandhar — Sri Sai Dental Specialities, Bellary</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
@@ -40,8 +40,8 @@
             background-color: var(--bg);
             color: var(--ink);
             overflow-x: hidden;
-            background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-            background-size: 40px 40px;
+            background-image: radial-gradient(circle, rgba(0, 0, 0, .3) 1.5px, transparent 1.7px);
+            background-size: 3cm 3cm;
             padding-bottom: 84px;
             -webkit-font-smoothing: antialiased
         }
@@ -160,7 +160,7 @@
         }
 
         .hero h1 {
-            font-size: clamp(54px, 19vw, 120px);
+            font-size: clamp(44px, 14.5vw, 110px);
             font-weight: 800;
             line-height: .9;
             letter-spacing: -.045em;
@@ -737,6 +737,73 @@
             margin-bottom: 8px
         }
 
+        .cert.rt {
+            aspect-ratio: auto;
+            height: 380px;
+            justify-content: flex-start;
+            gap: 14px
+        }
+
+        .rt .stars {
+            color: #f5a300;
+            letter-spacing: 3px;
+            font-size: 15px
+        }
+
+        .rt blockquote {
+            font-size: 13.5px;
+            line-height: 1.55;
+            font-weight: 500;
+            display: -webkit-box;
+            -webkit-line-clamp: 10;
+            -webkit-box-orient: vertical;
+            overflow: hidden
+        }
+
+        .rt .by {
+            margin-top: auto;
+            border-top: 2px solid #0a0a0a;
+            padding-top: 12px
+        }
+
+        div.svc-img {
+            display: grid;
+            place-items: center;
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 600
+        }
+
+        .cnav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 8px
+        }
+
+        .cnav .dots {
+            margin-top: 0
+        }
+
+        .arr {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1.5px solid var(--blue);
+            background: var(--blue);
+            color: #fff;
+            font-size: 18px;
+            font-family: inherit;
+            line-height: 1;
+            cursor: pointer;
+            transition: .3s
+        }
+
+        .arr:active {
+            transform: scale(.9)
+        }
+
         @media(min-width:760px) {
             .bar {
                 max-width: 420px;
@@ -768,53 +835,54 @@
 </head>
 
 <body>
-    <nav><a href="#top">Dr. Mehta</a>
+    <nav><a href="#top">Dr. Yugandhar</a>
         <div class="links"><a href="#about">About</a><a href="#certs">Awards</a><a href="#reviews">Reviews</a><a
                 href="#services">Services</a></div>
     </nav>
 
     <section class="hero" id="top">
-        <div class="sub">Dental Surgeon · Bengaluru</div>
-        <h1><span><i>Dr. Aarav</i></span><span><i>Mehta</i></span></h1>
+        <div class="sub">Dental Surgeon · Bellary</div>
+        <h1><span><i>Dr. Y.</i></span><span><i>Yugandhar</i></span></h1>
         <div class="photo rv">
-            <img class="pic" src="Screenshot from 2026-10-13 00-39-29.png" alt="Dr. Aarav Mehta"
+            <img class="pic" src="Screenshot from 2026-10-13 00-39-29.png" alt="Dr. Y. Yugandhar"
                 onload="this.parentNode.classList.add('has')" onerror="this.remove()">
             <svg viewBox="0 0 24 24" fill="currentColor">
                 <circle cx="12" cy="8" r="4.5" />
                 <path d="M3 22c0-5 4-8 9-8s9 3 9 8z" />
             </svg>
-            <div class="badge"><strong>4.8★</strong>100+ reviews</div>
+            <div class="badge"><strong>4.8★</strong>101 Google reviews</div>
             <b>DOCTOR PHOTO PLACEHOLDER</b>
         </div>
         <div class="row rv"><a class="pill" href="#book">Book appointment <span class="arrow">→</span></a><span
-                class="date">Mon–Sat · 9–6</span></div>
+                class="date">By appointment</span></div>
         <div class="stats rv">
-            <div class="stat"><b data-n="15">0</b><small>Years experience</small></div>
-            <div class="stat"><b data-n="12000">0</b><small>Patients treated</small></div>
-            <div class="stat"><b data-n="500">0</b><small>Implants placed</small></div>
+            <div class="stat"><b data-n="24" data-s="+">0</b><small>Years experience</small></div>
+            <div class="stat"><b data-n="101">0</b><small>Google reviews</small></div>
+            <div class="stat"><b data-n="16">0</b><small>Treatments</small></div>
         </div>
     </section>
 
     <section id="about">
         <span class="tag rv">About &amp; Education</span>
-        <p class="lead rv" id="lead">Dr. Aarav Mehta is an experienced dental surgeon focused on pain-free, long-lasting
-            care, with a calm, patient-first approach to every visit.</p>
+        <p class="lead rv" id="lead">Dr. Y. Yugandhar leads Sri Sai Dental Specialities in Bellary, with 24+ years of
+            experience in root canal treatment, zirconia crowns, bridges and cosmetic dentistry. Patients value his
+            clear explanations and gentle, often single-visit treatment.</p>
         <div class="tl">
-            <div class="rv"><small>2018 — PRESENT</small>
-                <h3>Chief Dental Surgeon, Smile Dental Clinic</h3>
-                <p>Leads restorative, implant and cosmetic dentistry.</p>
+            <div class="rv"><small>YEAR — PRESENT</small>
+                <h3>Dental Surgeon, Sri Sai Dental Specialities</h3>
+                <p>Bellary, Karnataka. Add a short line about his role here.</p>
             </div>
-            <div class="rv"><small>2015 — 2018</small>
-                <h3>MDS, Prosthodontics</h3>
-                <p>Institute Name, City — crowns, bridges and implants.</p>
-            </div>
-            <div class="rv"><small>2011 — 2014</small>
-                <h3>Certificate in Oral Implantology</h3>
+            <div class="rv"><small>YEAR — YEAR</small>
+                <h3>Specialisation (add here)</h3>
                 <p>Institute Name, City.</p>
             </div>
-            <div class="rv"><small>2005 — 2010</small>
-                <h3>BDS</h3>
-                <p>Medical College Name, City.</p>
+            <div class="rv"><small>YEAR — YEAR</small>
+                <h3>Additional training (add here)</h3>
+                <p>Institute Name, City.</p>
+            </div>
+            <div class="rv"><small>YEAR — YEAR</small>
+                <h3>BDS (confirm qualification)</h3>
+                <p>College Name, City.</p>
             </div>
         </div>
     </section>
@@ -828,28 +896,28 @@
                 <div class="track" id="track">
                     <article class="cert">
                         <div class="ph">Certificate image</div>
-                        <h3>Best Dentist 2024</h3>
-                        <p>Dental Association</p>
+                        <h3>Certificate title</h3>
+                        <p>Issuing body, year</p>
                     </article>
                     <article class="cert">
                         <div class="ph">Certificate image</div>
-                        <h3>Implantology Fellowship</h3>
-                        <p>Dental Implant Society</p>
+                        <h3>Certificate title</h3>
+                        <p>Issuing body, year</p>
                     </article>
                     <article class="cert">
                         <div class="ph">Certificate image</div>
-                        <h3>Gold Medal, MDS</h3>
-                        <p>University Name</p>
+                        <h3>Award title</h3>
+                        <p>Issuing body, year</p>
                     </article>
                     <article class="cert">
                         <div class="ph">Certificate image</div>
-                        <h3>Excellence in Care</h3>
-                        <p>Smile Dental Clinic</p>
+                        <h3>Certificate title</h3>
+                        <p>Issuing body, year</p>
                     </article>
                     <article class="cert">
                         <div class="ph">Certificate image</div>
-                        <h3>Research Award</h3>
-                        <p>National Dental Society</p>
+                        <h3>Award title</h3>
+                        <p>Issuing body, year</p>
                     </article>
                 </div>
                 <div class="dots" id="dots"></div>
@@ -861,33 +929,75 @@
         <span class="tag rv">Patient reviews</span>
         <h2 class="rv">Trusted by<br>patients.</h2>
         <div class="car" id="car2">
-            <article class="cert">
-                <div class="ph">Google Maps review<br>screenshot 1</div>
-                <h3>Verified Google review</h3>
-                <p><span style="color:#f5a300;letter-spacing:2px">★★★★★</span></p>
+            <article class="cert rt">
+                <div class="stars">★★★★★</div>
+                <blockquote>&ldquo;Dr. Y. Yugandar sir explained the procedure in detail, made me feel comfortable at
+                    every step, and ensured the treatment was smooth and painless. The bridge fits perfectly, looks
+                    completely natural, and has restored both my smile and confidence.&rdquo;</blockquote>
+                <div class="by">
+                    <h3>Suma M</h3>
+                    <p>3 months ago · Google review</p>
+                </div>
             </article>
-            <article class="cert">
-                <div class="ph">Google Maps review<br>screenshot 2</div>
-                <h3>Verified Google review</h3>
-                <p><span style="color:#f5a300;letter-spacing:2px">★★★★★</span></p>
+            <article class="cert rt">
+                <div class="stars">★★★★★</div>
+                <blockquote>&ldquo;Doctor and Everyone at the clinic really made me comfortable during the surgery,
+                    entire process was so smooth and pain free.&rdquo;</blockquote>
+                <div class="by">
+                    <h3>Preethi T</h3>
+                    <p>6 months ago · Google review</p>
+                </div>
             </article>
-            <article class="cert">
-                <div class="ph">Google Maps review<br>screenshot 3</div>
-                <h3>Verified Google review</h3>
-                <p><span style="color:#f5a300;letter-spacing:2px">★★★★★</span></p>
+            <article class="cert rt">
+                <div class="stars">★★★★★</div>
+                <blockquote>&ldquo;The root canal was performed with such precision and care — it was virtually
+                    painless, which speaks volumes about the expertise and gentle approach of the dental team.&rdquo;
+                </blockquote>
+                <div class="by">
+                    <h3>shilpa kata</h3>
+                    <p>a year ago · Google review</p>
+                </div>
             </article>
-            <article class="cert">
-                <div class="ph">Google Maps review<br>screenshot 4</div>
-                <h3>Verified Google review</h3>
-                <p><span style="color:#f5a300;letter-spacing:2px">★★★★★</span></p>
+            <article class="cert rt">
+                <div class="stars">★★★★★</div>
+                <blockquote>&ldquo;Excellent care and treatment. Explained in detail before the procedure and guided me
+                    properly.&rdquo;</blockquote>
+                <div class="by">
+                    <h3>Jagadeesh Rachamadugu</h3>
+                    <p>6 months ago · Google review</p>
+                </div>
             </article>
-            <article class="cert">
-                <div class="ph">Google Maps review<br>screenshot 5</div>
-                <h3>Verified Google review</h3>
-                <p><span style="color:#f5a300;letter-spacing:2px">★★★★★</span></p>
+            <article class="cert rt">
+                <div class="stars">★★★★★</div>
+                <blockquote>&ldquo;Dr Yugundhar and his team are amazing. Exceptional care, hygienic, reasonable cost
+                    and friendly atmosphere.&rdquo;</blockquote>
+                <div class="by">
+                    <h3>Lakshmi kumari Buddaraju</h3>
+                    <p>2 years ago · Google review</p>
+                </div>
+            </article>
+            <article class="cert rt">
+                <div class="stars">★★★★★</div>
+                <blockquote>&ldquo;my case was very complicated but they fixed my teeth nicely and also now my smile
+                    looks beautiful again.&rdquo;</blockquote>
+                <div class="by">
+                    <h3>Swetha kallali</h3>
+                    <p>5 years ago · Google review</p>
+                </div>
+            </article>
+            <article class="cert rt">
+                <div class="stars">★★★★★</div>
+                <blockquote>&ldquo;I got my RCT done here, Dr. Yughandar did a great job … the staff is so welcoming. I
+                    highly recommend this clinic to all.&rdquo;</blockquote>
+                <div class="by">
+                    <h3>Arathi Bukkapuram</h3>
+                    <p>a year ago · Google review</p>
+                </div>
             </article>
         </div>
-        <div class="dots" id="dots2"></div>
+        <div class="cnav"><button class="arr" id="prev2" aria-label="Previous review">←</button>
+            <div class="dots" id="dots2"></div><button class="arr" id="next2" aria-label="Next review">→</button>
+        </div>
     </section>
 
     <section id="gallery" class="gal">
@@ -1000,8 +1110,9 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Painless root canal treatment to save an infected or damaged tooth. (Placeholder text.)</p><img
-                        class="svc-img" src="images/rct.jpg" alt="Root Canals (RCT)" loading="lazy">
+                    <p>Gentle root canal treatment to save an infected or damaged tooth, often completed in a single
+                        visit. (Placeholder text.)</p><img class="svc-img" src="images/rct.jpg" alt="Root Canals (RCT)"
+                        loading="lazy">
                 </div>
             </div>
         </div>
@@ -1060,16 +1171,50 @@
                 </div>
             </div>
         </div>
+        <div class="svc rv">
+            <div class="top"><span class="n">14</span>
+                <h3>Clear Aligners</h3><span class="plus">+</span>
+            </div>
+            <div class="body">
+                <div>
+                    <p>Transparent aligners to close gaps and straighten teeth without braces.</p>
+                    <div class="svc-img">Work sample image</div>
+                </div>
+            </div>
+        </div>
+        <div class="svc rv">
+            <div class="top"><span class="n">15</span>
+                <h3>Scaling &amp; Cleaning</h3><span class="plus">+</span>
+            </div>
+            <div class="body">
+                <div>
+                    <p>Professional cleaning to remove plaque and tartar and keep gums healthy.</p>
+                    <div class="svc-img">Work sample image</div>
+                </div>
+            </div>
+        </div>
+        <div class="svc rv">
+            <div class="top"><span class="n">16</span>
+                <h3>Smile Makeover</h3><span class="plus">+</span>
+            </div>
+            <div class="body">
+                <div>
+                    <p>A tailored cosmetic plan combining whitening, crowns and reshaping.</p>
+                    <div class="svc-img">Work sample image</div>
+                </div>
+            </div>
+        </div>
     </section>
 
     <section id="book">
         <div class="cta rv">
             <h2>Book your<br>visit.</h2>
-            <p>Smile Dental Clinic, 12 Sample Road, Bengaluru<br>Mon–Sat, 9:00 AM – 6:00 PM</p>
+            <p>Sri Sai Dental Specialities, Bellary, Karnataka<br>Appointment based · add full address &amp; timings
+                here</p>
             <div class="btns"><a class="pill fill" href="tel:+910000000000">Call now</a><a class="pill"
                     href="https://wa.me/910000000000">WhatsApp</a></div>
         </div>
-        <footer>© 2026 Dr. Aarav Mehta</footer>
+        <footer>© 2026 Dr. Y. Yugandhar · Sri Sai Dental Specialities, Bellary</footer>
     </section>
 
     <div class="bar" id="bar"><a class="c" href="tel:+910000000000">Call</a><a class="b" href="#book">Book appointment
@@ -1080,7 +1225,7 @@
         var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }) }, { threshold: .15 });
         document.querySelectorAll('.rv').forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 60 + 'ms'; io.observe(el) });
         // counters
-        var cio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; cio.unobserve(e.target); var t = +e.target.dataset.n, s = performance.now(); (function f(n) { var p = Math.min((n - s) / 1400, 1); e.target.textContent = Math.round(t * (1 - Math.pow(1 - p, 3))).toLocaleString() + (p === 1 && t >= 100 ? '+' : ''); if (p < 1) requestAnimationFrame(f) })(s) }) }, { threshold: .6 });
+        var cio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; cio.unobserve(e.target); var t = +e.target.dataset.n, s = performance.now(); (function f(n) { var p = Math.min((n - s) / 1400, 1); e.target.textContent = Math.round(t * (1 - Math.pow(1 - p, 3))).toLocaleString() + (p === 1 && e.target.dataset.s ? e.target.dataset.s : ''); if (p < 1) requestAnimationFrame(f) })(s) }) }, { threshold: .6 });
         document.querySelectorAll('[data-n]').forEach(function (el) { cio.observe(el) });
         // sticky bar
         var bar = document.getElementById('bar');
@@ -1091,6 +1236,8 @@
         rcs.forEach(function () { rd.appendChild(document.createElement('i')) });
         function revFx() { var r = rc.getBoundingClientRect(); fx(rcs, rd, r.left + r.width / 2, r.width) }
         rc.addEventListener('scroll', revFx, { passive: true });
+        document.getElementById('prev2').onclick = function () { rc.scrollBy({ left: -264, behavior: 'smooth' }) };
+        document.getElementById('next2').onclick = function () { rc.scrollBy({ left: 264, behavior: 'smooth' }) };
         // awards: pinned, moves left as the page scrolls down
         var pin = document.getElementById('pin'), track = document.getElementById('track'), tcs = [].slice.call(track.children), td = document.getElementById('dots');
         tcs.forEach(function () { td.appendChild(document.createElement('i')) });
