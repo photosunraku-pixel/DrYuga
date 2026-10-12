@@ -674,6 +674,65 @@
             background: color-mix(in srgb, var(--blue) 5%, transparent)
         }
 
+        #certs {
+            max-width: none;
+            padding: 0
+        }
+
+        .pin {
+            height: 360svh;
+            position: relative
+        }
+
+        .pin-in {
+            position: sticky;
+            top: 0;
+            height: 100svh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 56px
+        }
+
+        .pin-in .hd {
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 20px
+        }
+
+        .pin-in h2 {
+            margin-bottom: 0
+        }
+
+        .track {
+            display: flex;
+            gap: 14px;
+            width: max-content;
+            padding: 22px calc(50vw - 125px);
+            will-change: transform
+        }
+
+        .gal {
+            padding-bottom: calc(50svh + 150px)
+        }
+
+        .gal .gh {
+            position: sticky;
+            top: 60px;
+            z-index: 1;
+            padding-bottom: 6px
+        }
+
+        .gal .rev {
+            z-index: 2
+        }
+
+        .gal h2 {
+            margin-bottom: 8px
+        }
+
         @media(min-width:760px) {
             .bar {
                 max-width: 420px;
@@ -757,57 +816,96 @@
     </section>
 
     <section id="certs">
-        <span class="tag rv">Certificates &amp; Awards</span>
-        <h2 class="rv">Recognised<br>excellence.</h2>
-        <div class="car" id="car">
-            <article class="cert">
-                <div class="ph">Certificate image</div>
-                <h3>Best Dentist 2024</h3>
-                <p>Dental Association</p>
-            </article>
-            <article class="cert">
-                <div class="ph">Certificate image</div>
-                <h3>Implantology Fellowship</h3>
-                <p>Dental Implant Society</p>
-            </article>
-            <article class="cert">
-                <div class="ph">Certificate image</div>
-                <h3>Gold Medal, MDS</h3>
-                <p>University Name</p>
-            </article>
-            <article class="cert">
-                <div class="ph">Certificate image</div>
-                <h3>Excellence in Care</h3>
-                <p>Smile Dental Clinic</p>
-            </article>
-            <article class="cert">
-                <div class="ph">Certificate image</div>
-                <h3>Research Award</h3>
-                <p>National Dental Society</p>
-            </article>
+        <div class="pin" id="pin">
+            <div class="pin-in">
+                <div class="hd"><span class="tag rv">Certificates &amp; Awards</span>
+                    <h2 class="rv">Recognised<br>excellence.</h2>
+                </div>
+                <div class="track" id="track">
+                    <article class="cert">
+                        <div class="ph">Certificate image</div>
+                        <h3>Best Dentist 2024</h3>
+                        <p>Dental Association</p>
+                    </article>
+                    <article class="cert">
+                        <div class="ph">Certificate image</div>
+                        <h3>Implantology Fellowship</h3>
+                        <p>Dental Implant Society</p>
+                    </article>
+                    <article class="cert">
+                        <div class="ph">Certificate image</div>
+                        <h3>Gold Medal, MDS</h3>
+                        <p>University Name</p>
+                    </article>
+                    <article class="cert">
+                        <div class="ph">Certificate image</div>
+                        <h3>Excellence in Care</h3>
+                        <p>Smile Dental Clinic</p>
+                    </article>
+                    <article class="cert">
+                        <div class="ph">Certificate image</div>
+                        <h3>Research Award</h3>
+                        <p>National Dental Society</p>
+                    </article>
+                </div>
+                <div class="dots" id="dots"></div>
+            </div>
         </div>
-        <div class="dots" id="dots"></div>
     </section>
 
     <section id="reviews">
         <span class="tag rv">Patient reviews</span>
         <h2 class="rv">Trusted by<br>patients.</h2>
+        <div class="car" id="car2">
+            <article class="cert">
+                <div class="ph">Google Maps review<br>screenshot 1</div>
+                <h3>Verified Google review</h3>
+                <p><span style="color:#f5a300;letter-spacing:2px">★★★★★</span></p>
+            </article>
+            <article class="cert">
+                <div class="ph">Google Maps review<br>screenshot 2</div>
+                <h3>Verified Google review</h3>
+                <p><span style="color:#f5a300;letter-spacing:2px">★★★★★</span></p>
+            </article>
+            <article class="cert">
+                <div class="ph">Google Maps review<br>screenshot 3</div>
+                <h3>Verified Google review</h3>
+                <p><span style="color:#f5a300;letter-spacing:2px">★★★★★</span></p>
+            </article>
+            <article class="cert">
+                <div class="ph">Google Maps review<br>screenshot 4</div>
+                <h3>Verified Google review</h3>
+                <p><span style="color:#f5a300;letter-spacing:2px">★★★★★</span></p>
+            </article>
+            <article class="cert">
+                <div class="ph">Google Maps review<br>screenshot 5</div>
+                <h3>Verified Google review</h3>
+                <p><span style="color:#f5a300;letter-spacing:2px">★★★★★</span></p>
+            </article>
+        </div>
+        <div class="dots" id="dots2"></div>
+    </section>
+
+    <section id="gallery" class="gal">
+        <div class="gh"><span class="tag rv">Images</span>
+            <h2 class="rv">Inside the<br>clinic.</h2>
+        </div>
         <div class="stack" id="stack">
             <div class="rev">
-                <div class="shot">Google Maps review<br>screenshot 1</div>
-                <div class="meta">Verified Google review <span>★★★★★</span></div>
+                <div class="shot">Hospital image 1</div>
+                <div class="meta">Reception &amp; waiting area</div>
             </div>
             <div class="rev">
-                <div class="shot">Google Maps review<br>screenshot 2</div>
-                <div class="meta">Verified Google review <span>★★★★★</span></div>
+                <div class="shot">Hospital image 2</div>
+                <div class="meta">Treatment room</div>
             </div>
             <div class="rev">
-                <div class="shot">Google Maps review<br>screenshot 3</div>
-                <div class="meta">Verified Google review <span>★★★★★</span></div>
+                <div class="shot">Hospital image 3</div>
+                <div class="meta">Sterilisation unit</div>
             </div>
             <div class="rev">
-                <div class="shot">Google Maps review<br>screenshot 4</div>
-                <div class="meta">Verified Google review <span>★★★★★</span></div>
+                <div class="shot">Hospital image 4</div>
+                <div class="meta">Digital X-ray room</div>
             </div>
         </div>
     </section>
@@ -821,7 +919,7 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Professional whitening for a visibly brighter smile in a single visit.</p>
+                    <p>Professional whitening for a visibly brighter smile in a single visit. (Placeholder text.)</p>
                     <img class="svc-img" src="images/teethwhitening.jpeg" alt="Teeth Whitening" loading="lazy">
                 </div>
             </div>
@@ -832,8 +930,8 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Tooth-coloured resin to repair chips, gaps and discolouration.</p>
-                    <img class="svc-img" src="images/bonding.png" alt="Bonding" loading="lazy">
+                    <p>Tooth-coloured resin to repair chips, gaps and discolouration. (Placeholder text.)</p><img
+                        class="svc-img" src="images/bonding.png" alt="Bonding" loading="lazy">
                 </div>
             </div>
         </div>
@@ -843,8 +941,8 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Permanent, natural-looking replacements for missing teeth.</p>
-                    <img class="svc-img" src="images/dental-implant.jpg" alt="Dental Implants" loading="lazy">
+                    <p>Permanent, natural-looking replacements for missing teeth. (Placeholder text.)</p><img
+                        class="svc-img" src="images/dental-implant.jpg" alt="Dental Implants" loading="lazy">
                 </div>
             </div>
         </div>
@@ -854,8 +952,8 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Comfortable, well-fitted solutions to restore chewing and your smile.</p>
-                    <img class="svc-img" src="images/briges.jpg" alt="Dentures &amp; Bridges" loading="lazy">
+                    <p>Comfortable, well-fitted solutions to restore chewing and your smile. (Placeholder text.)</p><img
+                        class="svc-img" src="images/briges.jpg" alt="Dentures &amp; Bridges" loading="lazy">
                 </div>
             </div>
         </div>
@@ -865,7 +963,7 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Gentle, careful tooth removal with a focus on comfort and quick healing.</p>
+                    <p>Gentle, careful tooth removal with a focus on comfort and quick healing. (Placeholder text.)</p>
                     <img class="svc-img" src="images/extraction.png" alt="Extractions" loading="lazy">
                 </div>
             </div>
@@ -876,8 +974,8 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Repair cavities and protect teeth from future decay.</p>
-                    <img class="svc-img" src="images/filling.webp" alt="Fillings &amp; Sealants" loading="lazy">
+                    <p>Repair cavities and protect teeth from future decay. (Placeholder text.)</p><img class="svc-img"
+                        src="images/filling.webp" alt="Fillings &amp; Sealants" loading="lazy">
                 </div>
             </div>
         </div>
@@ -887,8 +985,8 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Custom-fitted guards for sports and for night-time grinding.</p>
-                    <img class="svc-img" src="images/mouth_guard.jpeg" alt="Mouth Guards" loading="lazy">
+                    <p>Custom-fitted guards for sports and for night-time grinding. (Placeholder text.)</p><img
+                        class="svc-img" src="images/mouth_guard.jpeg" alt="Mouth Guards" loading="lazy">
                 </div>
             </div>
         </div>
@@ -898,8 +996,8 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Painless root canal treatment to save an infected or damaged tooth.</p>
-                    <img class="svc-img" src="images/rct.jpg" alt="Root Canals (RCT)" loading="lazy">
+                    <p>Painless root canal treatment to save an infected or damaged tooth. (Placeholder text.)</p><img
+                        class="svc-img" src="images/rct.jpg" alt="Root Canals (RCT)" loading="lazy">
                 </div>
             </div>
         </div>
@@ -909,8 +1007,8 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Subtle contouring to even out shape, length and surface.</p>
-                    <img class="svc-img" src="images/reshaping.jpg" alt="Teeth Reshaping" loading="lazy">
+                    <p>Subtle contouring to even out shape, length and surface. (Placeholder text.)</p><img
+                        class="svc-img" src="images/reshaping.jpg" alt="Teeth Reshaping" loading="lazy">
                 </div>
             </div>
         </div>
@@ -920,8 +1018,8 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Thin shells and caps that restore strength, shape and colour.</p>
-                    <img class="svc-img" src="images/veneers.jpg" alt="Veneers &amp; Crowns" loading="lazy">
+                    <p>Thin shells and caps that restore strength, shape and colour. (Placeholder text.)</p><img
+                        class="svc-img" src="images/veneers.jpg" alt="Veneers &amp; Crowns" loading="lazy">
                 </div>
             </div>
         </div>
@@ -931,8 +1029,8 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Digital dental X-rays for accurate diagnosis with minimal radiation.</p>
-                    <img class="svc-img" src="images/xray.avif" alt="Digital Dental X-Ray" loading="lazy">
+                    <p>Digital dental X-rays for accurate diagnosis with minimal radiation. (Placeholder text.)</p><img
+                        class="svc-img" src="images/xray.avif" alt="Digital Dental X-Ray" loading="lazy">
                 </div>
             </div>
         </div>
@@ -942,7 +1040,7 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Gum surgery to clean deep pockets and treat advanced gum disease.</p>
+                    <p>Gum surgery to clean deep pockets and treat advanced gum disease. (Placeholder text.)</p>
                 </div>
             </div>
         </div>
@@ -952,8 +1050,9 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Strong, metal-free restorations that closely match natural teeth.</p>
-                    <img class="svc-img" src="images/zirconia-vs-ceramic-metal-crowns.avif" alt="Zirconia / Ceramic Crown &amp; Bridge Work" loading="lazy">
+                    <p>Strong, metal-free restorations that closely match natural teeth. (Placeholder text.)</p><img
+                        class="svc-img" src="images/zirconia-vs-ceramic-metal-crowns.avif"
+                        alt="Zirconia / Ceramic Crown &amp; Bridge Work" loading="lazy">
                 </div>
             </div>
         </div>
@@ -981,21 +1080,21 @@
         document.querySelectorAll('[data-n]').forEach(function (el) { cio.observe(el) });
         // sticky bar
         var bar = document.getElementById('bar');
-        // cert carousel: scale by distance to centre
-        var car = document.getElementById('car'), certs = [].slice.call(car.children), dots = document.getElementById('dots');
-        certs.forEach(function () { dots.appendChild(document.createElement('i')) });
-        function cert() {
-            var c = car.getBoundingClientRect(), mid = c.left + c.width / 2, best = 0, bd = 1e9;
-            certs.forEach(function (el, i) {
-                var r = el.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid), k = Math.min(d / (c.width * .6), 1);
-                el.style.transform = 'scale(' + (1 - k * .14) + ') rotate(' + ((r.left + r.width / 2 - mid) / c.width * 5) + 'deg)'; el.style.opacity = 1 - k * .45; if (d < bd) { bd = d; best = i }
-            });
-            certs.forEach(function (el, i) { el.classList.toggle('on', i === best); dots.children[i].classList.toggle('on', i === best) })
-        }
-        car.addEventListener('scroll', cert, { passive: true }); cert();
+        // centre-focus effect shared by both carousels
+        function fx(cards, dots, mid, w) { var best = 0, bd = 1e9; cards.forEach(function (el, i) { var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, d = Math.abs(cx - mid), k = Math.min(d / (w * .6), 1); el.style.transform = 'scale(' + (1 - k * .14) + ') rotate(' + ((cx - mid) / w * 5) + 'deg)'; el.style.opacity = 1 - k * .45; if (d < bd) { bd = d; best = i } }); cards.forEach(function (el, i) { el.classList.toggle('on', i === best); dots.children[i].classList.toggle('on', i === best) }) }
+        // reviews: swipe carousel
+        var rc = document.getElementById('car2'), rcs = [].slice.call(rc.children), rd = document.getElementById('dots2');
+        rcs.forEach(function () { rd.appendChild(document.createElement('i')) });
+        function revFx() { var r = rc.getBoundingClientRect(); fx(rcs, rd, r.left + r.width / 2, r.width) }
+        rc.addEventListener('scroll', revFx, { passive: true });
+        // awards: pinned, moves left as the page scrolls down
+        var pin = document.getElementById('pin'), track = document.getElementById('track'), tcs = [].slice.call(track.children), td = document.getElementById('dots');
+        tcs.forEach(function () { td.appendChild(document.createElement('i')) });
+        function pinFx() { var r = pin.getBoundingClientRect(), span = pin.offsetHeight - innerHeight, p = Math.max(0, Math.min(1, -r.top / span)), max = track.scrollWidth - innerWidth; track.style.transform = 'translate3d(' + (-p * max) + 'px,0,0)'; fx(tcs, td, innerWidth / 2, innerWidth) }
         // review stack: earlier cards shrink as next ones cover them
         var revs = [].slice.call(document.querySelectorAll('.rev'));
-        revs.forEach(function (el, i) { el.style.top = (88 + i * 14) + 'px' });
+        function place() { revs.forEach(function (el, i) { el.style.top = Math.max(document.querySelector('.gh').offsetHeight + 80, (innerHeight - el.offsetHeight) / 2 + (i - (revs.length - 1) / 2) * 14) + 'px' }) }
+        place(); addEventListener('resize', place); addEventListener('load', place);
         function stack() {
             revs.forEach(function (el, i) {
                 var n = revs[i + 1]; if (!n) { return } var d = n.getBoundingClientRect().top - el.getBoundingClientRect().top, p = Math.max(0, Math.min(1, 1 - d / el.offsetHeight));
@@ -1011,8 +1110,8 @@
             var r = lead.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight * .85 - r.top) / (innerHeight * .5)));
             ls.forEach(function (s, i) { s.style.color = i / ls.length < p ? 'var(--blue)' : '' })
         }
-        function onScroll() { bar.classList.toggle('show', scrollY > innerHeight * .5); stack(); leadFx() }
-        addEventListener('scroll', onScroll, { passive: true }); onScroll();
+        function onScroll() { bar.classList.toggle('show', scrollY > innerHeight * .5); stack(); leadFx(); pinFx() }
+        addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); revFx(); onScroll();
     </script>
 </body>
 
