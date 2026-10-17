@@ -7,16 +7,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Dr. Y. Yugandhar — Sri Sai Dental Specialities, Bellary</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #e9e9e9;
-            --ink: #0a0a0a;
-            --blue: #0044ff;
-            --card: #ebebeb;
+            --bg: #ffffff;
+            --ink: #222222;
+            --blue: #007b9c;
+            --card: #ffffff;
             --line: rgba(0, 0, 0, .09);
-            --mut: #5a5a5a;
+            --mut: #555555;
             box-sizing: border-box;
             padding-top: env(safe-area-inset-top, 0px);
             padding-bottom: env(safe-area-inset-bottom, 0px)
@@ -30,13 +29,13 @@
 
         html {
             color-scheme: light;
-            background: #e9e9e9;
+            background: #fff;
             scroll-behavior: smooth;
-            scroll-padding-top: env(safe-area-inset-top, 0px)
+            scroll-padding-top: 76px
         }
 
         body {
-            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
             color: var(--ink);
             overflow-x: hidden;
             padding-bottom: 84px;
@@ -838,6 +837,432 @@
             background: linear-gradient(currentColor, currentColor) center/100% 2px no-repeat, linear-gradient(currentColor, currentColor) center/2px 100% no-repeat, var(--bg)
         }
 
+        /* ---- Apollo-style theme ---- */
+        html {
+            background: #fff
+        }
+
+        body {
+            background: #fff;
+            padding-bottom: 96px
+        }
+
+        body::after {
+            display: none
+        }
+
+        .site-top {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 70;
+            height: 64px;
+            background: #007b9c;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 18px;
+            color: #fff
+        }
+
+        .brand {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 20px;
+            line-height: 1.05;
+            display: flex;
+            flex-direction: column
+        }
+
+        .brand small {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: .04em
+        }
+
+        .tr {
+            display: flex;
+            align-items: center;
+            gap: 14px
+        }
+
+        .callbtn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: #fff
+        }
+
+        .callbtn svg {
+            width: 20px;
+            height: 20px
+        }
+
+        .burger {
+            background: none;
+            border: 0;
+            width: 36px;
+            height: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 4px 2px;
+            cursor: pointer
+        }
+
+        .burger i {
+            display: block;
+            height: 3px;
+            background: #fff;
+            border-radius: 2px
+        }
+
+        .menu {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: #137b9a;
+            transform: translateY(-100%);
+            transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+            overflow: auto
+        }
+
+        .menu.open {
+            transform: none
+        }
+
+        .mh {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, .2)
+        }
+
+        .mh button {
+            background: none;
+            border: 0;
+            color: #fff;
+            font: 500 14px Poppins, sans-serif;
+            letter-spacing: .04em;
+            cursor: pointer;
+            padding: 10px
+        }
+
+        .menu>a {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, .2)
+        }
+
+        .tag {
+            display: block;
+            text-align: center;
+            font-size: clamp(28px, 8vw, 40px);
+            font-weight: 400;
+            letter-spacing: 0;
+            text-transform: none;
+            color: #007b9c;
+            margin-bottom: 22px
+        }
+
+        section:not(#book) h2 {
+            display: none
+        }
+
+        section {
+            padding: 56px 20px 16px
+        }
+
+        .hero {
+            padding-top: 92px;
+            min-height: 0;
+            gap: 0;
+            justify-content: flex-start
+        }
+
+        .dcard {
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+            padding: 0 0 22px;
+            border-radius: 6px;
+            overflow: hidden
+        }
+
+        .photo,
+        .cert,
+        .rev {
+            border: 0
+        }
+
+        .photo {
+            border-radius: 0;
+            aspect-ratio: 1/1.05
+        }
+
+        .dinfo {
+            padding: 20px 22px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: flex-start
+        }
+
+        .dinfo h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #007b9c;
+            line-height: 1.2;
+            letter-spacing: 0
+        }
+
+        .dinfo p {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            font-size: 15px;
+            color: #0a8fb5
+        }
+
+        .dinfo p svg {
+            width: 22px;
+            height: 22px;
+            flex: none
+        }
+
+        .dinfo p.g {
+            color: #3a9d23
+        }
+
+        .dinfo p.o {
+            color: #f37121
+        }
+
+        .pill {
+            border-radius: 4px;
+            padding: 11px 20px;
+            font-weight: 500;
+            font-size: 16px;
+            background: #fff
+        }
+
+        .dinfo .pill {
+            margin-top: 6px
+        }
+
+        #quick {
+            max-width: none;
+            background: #f2f2f2;
+            padding: 36px 28px;
+            margin-top: 40px
+        }
+
+        .qr {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+            margin: 0 auto 34px;
+            max-width: 420px
+        }
+
+        .qr .ic {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, .12);
+            display: grid;
+            place-items: center;
+            flex: none;
+            color: #007b9c
+        }
+
+        .qr .ic svg {
+            width: 38px;
+            height: 38px
+        }
+
+        .qr h3 {
+            font-size: 20px;
+            font-weight: 500;
+            margin-bottom: 12px
+        }
+
+        .stats {
+            grid-template-columns: 1fr;
+            gap: 18px;
+            margin: 0 0 34px
+        }
+
+        .stat {
+            background: linear-gradient(135deg, #f37321, #fcb614);
+            border: 0;
+            border-radius: 6px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, .15);
+            padding: 26px 10px
+        }
+
+        .stat b {
+            color: #fff;
+            font-size: 30px;
+            font-weight: 700
+        }
+
+        .stat small {
+            color: #fff;
+            font-size: 18px;
+            font-weight: 400
+        }
+
+        .lead {
+            font-weight: 500
+        }
+
+        .cert,
+        .rev {
+            background: #fff;
+            border-radius: 6px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .14)
+        }
+
+        .cert.on {
+            box-shadow: 0 16px 36px rgba(0, 0, 0, .22)
+        }
+
+        .cert .ph,
+        .rev .shot {
+            border: 1.5px dashed #007b9c;
+            border-radius: 0
+        }
+
+        .rev .meta {
+            color: #007b9c
+        }
+
+        .cert.rt {
+            background: linear-gradient(135deg, #f37321, #fcb614)
+        }
+
+        .cert.rt h3,
+        .cert.rt p,
+        .rt blockquote,
+        .rt .stars {
+            color: #fff
+        }
+
+        .rt .by {
+            border-top: 1px solid rgba(255, 255, 255, .6)
+        }
+
+        .pin-in {
+            padding-top: 76px
+        }
+
+        .gal .gh {
+            top: 74px;
+            background: #fff
+        }
+
+        .svc {
+            background: linear-gradient(135deg, #007b9c, #22a3c5);
+            border: 0;
+            border-radius: 6px;
+            padding: 18px 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .14)
+        }
+
+        .svc:last-child {
+            border: 0
+        }
+
+        .svc .n,
+        .svc h3,
+        .svc .body p {
+            color: #fff
+        }
+
+        .svc h3 {
+            font-size: 19px;
+            font-weight: 600;
+            letter-spacing: 0
+        }
+
+        .svc .plus {
+            border-color: #fff;
+            color: #fff
+        }
+
+        .svc.open .plus {
+            background: #fff;
+            color: #007b9c
+        }
+
+        .svc .svc-img {
+            border: 0;
+            background: rgba(255, 255, 255, .18);
+            color: #fff
+        }
+
+        .cta {
+            border-radius: 6px;
+            background: linear-gradient(135deg, #007b9c, #22a3c5)
+        }
+
+        .cta .pill {
+            background: transparent
+        }
+
+        .cta .pill.fill {
+            background: #fff;
+            color: #007b9c
+        }
+
+        .bar {
+            left: 0;
+            right: 0;
+            bottom: 0;
+            gap: 0;
+            transform: none;
+            background: #007b9c;
+            padding: 8px 0 calc(8px + env(safe-area-inset-bottom, 0px))
+        }
+
+        .bar a {
+            flex: 1;
+            background: none;
+            box-shadow: none;
+            border: 0;
+            border-radius: 0;
+            color: #fff;
+            font-weight: 400;
+            font-size: 12.5px;
+            padding: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px
+        }
+
+        .bar a svg {
+            width: 28px;
+            height: 28px
+        }
+
+        #certs {
+            max-width: 760px;
+            padding: 56px 20px 16px
+        }
+
         @media(min-width:760px) {
             .bar {
                 max-width: 420px;
@@ -869,30 +1294,89 @@
 </head>
 
 <body>
-    <nav><a href="#top">Dr. Yugandhar</a>
-        <div class="links"><a href="#about">About</a><a href="#certs">Awards</a><a href="#reviews">Reviews</a><a
-                href="#services">Services</a></div>
-    </nav>
+    <header class="site-top"><a class="brand" href="#top">Sri Sai<small>Dental Specialities</small></a>
+        <div class="tr"><a class="callbtn" href="tel:+918050956789" aria-label="Call"><svg viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                        d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+                </svg></a><button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button></div>
+    </header>
+    <div class="menu" id="menu">
+        <div class="mh"><span class="brand">Sri Sai<small>Dental Specialities</small></span><button
+                id="mclose">CLOSE</button></div><a href="#top">Home</a><a href="#about">About</a><a
+            href="#certs">Awards</a><a href="#reviews">Reviews</a><a href="#gallery">Our Clinic</a><a
+            href="#services">Treatments</a><a href="#book">Book Appointment</a>
+    </div>
 
     <section class="hero" id="top">
-        <div class="sub">Dental Surgeon · Bellary</div>
-        <h1><span><i>Dr. Y.</i></span><span><i>Yugandhar</i></span></h1>
-        <div class="photo rv">
-            <img class="pic" src="Screenshot from 2026-10-13 00-39-29.png" alt="Dr. Y. Yugandhar"
-                onload="this.parentNode.classList.add('has')" onerror="this.remove()">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-                <circle cx="12" cy="8" r="4.5" />
-                <path d="M3 22c0-5 4-8 9-8s9 3 9 8z" />
-            </svg>
-            <div class="badge"><strong>4.8★</strong>101 Google reviews</div>
-            <b>DOCTOR PHOTO PLACEHOLDER</b>
+        <span class="tag rv">Meet the Doctor</span>
+        <div class="dcard rv">
+            <div class="photo">
+                <img class="pic" src="Screenshot from 2026-10-13 00-39-29.png" alt="Dr. Y. Yugandhar"
+                    onload="this.parentNode.classList.add('has')" onerror="this.remove()">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="12" cy="8" r="4.5" />
+                    <path d="M3 22c0-5 4-8 9-8s9 3 9 8z" />
+                </svg>
+                <div class="badge"><strong>4.8★</strong>101 Google reviews</div>
+                <b>DOCTOR PHOTO PLACEHOLDER</b>
+            </div>
+            <div class="dinfo">
+                <h1>Dr. Y. Yugandhar</h1>
+                <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5" />
+                    </svg>BDS (confirm) · add specialisation</p>
+                <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="7" r="3.5" />
+                        <path d="M5 21c0-4 3-7 7-7s7 3 7 7z" />
+                    </svg>Dental Surgeon</p>
+                <p class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="7" width="18" height="13" rx="2" />
+                        <path d="M12 10v7M8.5 13.5h7" />
+                    </svg>24+ Years Experience</p>
+                <p class="o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" />
+                        <circle cx="12" cy="9.5" r="2.5" />
+                    </svg>Bellary, Karnataka</p>
+                <a class="pill" href="#book">Book Appointment</a>
+            </div>
         </div>
-        <div class="row rv"><a class="pill" href="#book">Book appointment <span class="arrow">→</span></a><span
-                class="date">By appointment</span></div>
-        <div class="stats rv">
-            <div class="stat"><b data-n="24" data-s="+">0</b><small>Years experience</small></div>
-            <div class="stat"><b data-n="101">0</b><small>Google reviews</small></div>
-            <div class="stat"><b data-n="16">0</b><small>Treatments</small></div>
+    </section>
+    <section id="quick">
+        <div class="qr rv">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" />
+                    <circle cx="12" cy="9.5" r="2.5" />
+                </svg></div>
+            <div>
+                <h3>Locate Clinic</h3><a class="pill"
+                    href="https://www.google.com/maps/place/Sri+Sai+Dental+Specialities/@15.1525282,76.902433,17z/data=!3m1!4b1!4m6!3m5!1s0x3bb713cf3d55d6df:0xeaa71a9e3817e374!8m2!3d15.1525282!4d76.902433!16s%2Fg%2F11b7kj7344"
+                    target="_blank" rel="noopener">Visit Now →</a>
+            </div>
+        </div>
+        <div class="qr rv">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="7" r="3.5" />
+                    <path d="M5 21c0-4 3-7 7-7s7 3 7 7z" />
+                </svg></div>
+            <div>
+                <h3>Our Treatments</h3><a class="pill" href="#services">View All →</a>
+            </div>
+        </div>
+        <div class="qr rv">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" />
+                </svg></div>
+            <div>
+                <h3>Appointment</h3><a class="pill" href="#book">Book Now →</a>
+            </div>
         </div>
     </section>
 
@@ -901,6 +1385,11 @@
         <p class="lead rv" id="lead">Dr. Y. Yugandhar leads Sri Sai Dental Specialities in Bellary, with 24+ years of
             experience in root canal treatment, zirconia crowns, bridges and cosmetic dentistry. Patients value his
             clear explanations and gentle, often single-visit treatment.</p>
+        <div class="stats rv">
+            <div class="stat"><b data-n="24" data-s="+">0</b><small>Years experience</small></div>
+            <div class="stat"><b data-n="101">0</b><small>Google reviews</small></div>
+            <div class="stat"><b data-n="16">0</b><small>Treatments</small></div>
+        </div>
         <div class="tl">
             <div class="rv"><small>YEAR — PRESENT</small>
                 <h3>Dental Surgeon, Sri Sai Dental Specialities</h3>
@@ -922,45 +1411,42 @@
     </section>
 
     <section id="certs">
-        <div class="pin" id="pin">
-            <div class="pin-in">
-                <div class="hd"><span class="tag rv">Certificates &amp; Awards</span>
-                    <h2 class="rv">Recognised<br>excellence.</h2>
-                </div>
-                <div class="track" id="track">
-                    <article class="cert">
-                        <div class="ph">Certificate image</div>
-                        <h3>Certificate title</h3>
-                        <p>Issuing body, year</p>
-                    </article>
-                    <article class="cert">
-                        <div class="ph">Certificate image</div>
-                        <h3>Certificate title</h3>
-                        <p>Issuing body, year</p>
-                    </article>
-                    <article class="cert">
-                        <div class="ph">Certificate image</div>
-                        <h3>Award title</h3>
-                        <p>Issuing body, year</p>
-                    </article>
-                    <article class="cert">
-                        <div class="ph">Certificate image</div>
-                        <h3>Certificate title</h3>
-                        <p>Issuing body, year</p>
-                    </article>
-                    <article class="cert">
-                        <div class="ph">Certificate image</div>
-                        <h3>Award title</h3>
-                        <p>Issuing body, year</p>
-                    </article>
-                </div>
-                <div class="dots" id="dots"></div>
-            </div>
+        <span class="tag rv">Certificates &amp; Awards</span>
+        <h2 class="rv">Recognised<br>excellence.</h2>
+        <div class="car" id="car3">
+            <article class="cert">
+                <div class="ph">Certificate image</div>
+                <h3>Certificate title</h3>
+                <p>Issuing body, year</p>
+            </article>
+            <article class="cert">
+                <div class="ph">Certificate image</div>
+                <h3>Certificate title</h3>
+                <p>Issuing body, year</p>
+            </article>
+            <article class="cert">
+                <div class="ph">Certificate image</div>
+                <h3>Award title</h3>
+                <p>Issuing body, year</p>
+            </article>
+            <article class="cert">
+                <div class="ph">Certificate image</div>
+                <h3>Certificate title</h3>
+                <p>Issuing body, year</p>
+            </article>
+            <article class="cert">
+                <div class="ph">Certificate image</div>
+                <h3>Award title</h3>
+                <p>Issuing body, year</p>
+            </article>
+        </div>
+        <div class="cnav"><button class="arr" id="prev3" aria-label="Previous award">←</button>
+            <div class="dots" id="dots3"></div><button class="arr" id="next3" aria-label="Next award">→</button>
         </div>
     </section>
 
     <section id="reviews">
-        <span class="tag rv">Patient reviews</span>
+        <span class="tag rv">Our Patients Speak</span>
         <h2 class="rv">Trusted by<br>patients.</h2>
         <div class="car" id="car2">
             <article class="cert rt">
@@ -1035,7 +1521,7 @@
     </section>
 
     <section id="gallery" class="gal">
-        <div class="gh"><span class="tag rv">Images</span>
+        <div class="gh"><span class="tag rv">Our Clinic</span>
             <h2 class="rv">Inside the<br>clinic.</h2>
         </div>
         <div class="stack" id="stack">
@@ -1059,7 +1545,7 @@
     </section>
 
     <section id="services">
-        <span class="tag rv">Services offered</span>
+        <span class="tag rv">Our Treatments</span>
         <h2 class="rv">How I can<br>help you.</h2>
         <div class="svc rv">
             <div class="top"><span class="n">01</span>
@@ -1243,17 +1729,36 @@
     <section id="book">
         <div class="cta rv">
             <h2>Book your<br>visit.</h2>
-            <p>Sri Sai Dental Specialities, Bellary, Karnataka<br>Appointment based · add full address &amp; timings
-                here</p>
-            <div class="btns"><a class="pill fill" href="tel:+910000000000">Call now</a><a class="pill"
-                    href="https://wa.me/910000000000">WhatsApp</a></div>
+            <p>Sri Sai Dental Specialities, Bellary, Karnataka<br>Appointment based · <a href="tel:+918050956789"
+                    style="color:#fff">08050956789</a></p>
+            <div class="btns"><a class="pill fill" href="tel:+918050956789">Call now</a><a class="pill"
+                    href="https://wa.me/918050956789">WhatsApp</a><a class="pill"
+                    href="https://www.google.com/maps/place/Sri+Sai+Dental+Specialities/@15.1525282,76.902433,17z/data=!3m1!4b1!4m6!3m5!1s0x3bb713cf3d55d6df:0xeaa71a9e3817e374!8m2!3d15.1525282!4d76.902433!16s%2Fg%2F11b7kj7344"
+                    target="_blank" rel="noopener">Directions</a></div>
         </div>
-        <footer>© 2026 Dr. Y. Yugandhar · Sri Sai Dental Specialities, Bellary</footer>
+        <footer>© 2026 Dr. Y. Yugandhar · <a
+                href="https://www.google.com/maps/place/Sri+Sai+Dental+Specialities/@15.1525282,76.902433,17z/data=!3m1!4b1!4m6!3m5!1s0x3bb713cf3d55d6df:0xeaa71a9e3817e374!8m2!3d15.1525282!4d76.902433!16s%2Fg%2F11b7kj7344"
+                target="_blank" rel="noopener" style="color:inherit">Sri Sai Dental Specialities, Bellary</a> · <a
+                href="tel:+918050956789" style="color:inherit">08050956789</a></footer>
     </section>
 
-    <div class="bar" id="bar"><a class="c" href="tel:+910000000000">Call</a><a class="b"
-            href="https://www.google.com/maps/place/Sri+Sai+Dental+Specialities/@15.1525216,76.8999219,17z/data=!4m17!1m8!3m7!1s0x3bb713cf3d55d6df:0xeaa71a9e3817e374!2sSri+Sai+Dental+Specialities!8m2!3d15.1525282!4d76.902433!10e1!16s%2Fg%2F11b7kj7344!3m7!1s0x3bb713cf3d55d6df:0xeaa71a9e3817e374!8m2!3d15.1525282!4d76.902433!9m1!1b1!16s%2Fg%2F11b7kj7344?entry=ttu&amp;g_ep=EgoyMDI2MTAxMS4wIKXMDSoASAFQAw%3D%3D"
-            target="_blank" rel="noopener noreferrer">Add a review →</a></div>
+    <div class="bar" id="bar"><a href="#book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" />
+            </svg>Appointment</a><a href="tel:+918050956789"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+            </svg>Call US</a><a href="https://wa.me/918050956789"><svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5z" />
+                <path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z" />
+            </svg>WhatsApp</a><a
+            href="https://www.google.com/maps/place/Sri+Sai+Dental+Specialities/@15.1525282,76.902433,17z/data=!3m1!4b1!4m6!3m5!1s0x3bb713cf3d55d6df:0xeaa71a9e3817e374!8m2!3d15.1525282!4d76.902433!16s%2Fg%2F11b7kj7344"
+            target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" />
+                <circle cx="12" cy="9.5" r="2.5" />
+            </svg>Locations</a></div>
 
     <script>
         // reveal
@@ -1262,6 +1767,7 @@
         // counters
         var cio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; cio.unobserve(e.target); var t = +e.target.dataset.n, s = performance.now(); (function f(n) { var p = Math.min((n - s) / 1400, 1); e.target.textContent = Math.round(t * (1 - Math.pow(1 - p, 3))).toLocaleString() + (p === 1 && e.target.dataset.s ? e.target.dataset.s : ''); if (p < 1) requestAnimationFrame(f) })(s) }) }, { threshold: .6 });
         document.querySelectorAll('[data-n]').forEach(function (el) { cio.observe(el) });
+        var menu = document.getElementById('menu'); document.getElementById('burger').onclick = function () { menu.classList.add('open') }; document.getElementById('mclose').onclick = function () { menu.classList.remove('open') };[].slice.call(menu.querySelectorAll('a')).forEach(function (a) { a.onclick = function () { menu.classList.remove('open') } });
         // sticky bar
         var bar = document.getElementById('bar');
         // centre-focus effect shared by both carousels
@@ -1273,10 +1779,13 @@
         rc.addEventListener('scroll', revFx, { passive: true });
         document.getElementById('prev2').onclick = function () { rc.scrollBy({ left: -264, behavior: 'smooth' }) };
         document.getElementById('next2').onclick = function () { rc.scrollBy({ left: 264, behavior: 'smooth' }) };
-        // awards: pinned, moves left as the page scrolls down
-        var pin = document.getElementById('pin'), track = document.getElementById('track'), tcs = [].slice.call(track.children), td = document.getElementById('dots');
-        tcs.forEach(function () { td.appendChild(document.createElement('i')) });
-        function pinFx() { var r = pin.getBoundingClientRect(), span = pin.offsetHeight - innerHeight, p = Math.max(0, Math.min(1, -r.top / span)), max = track.scrollWidth - innerWidth; track.style.transform = 'translate3d(' + (-p * max) + 'px,0,0)'; fx(tcs, td, innerWidth / 2, innerWidth) }
+        // awards: swipe carousel (same as reviews)
+        var ac = document.getElementById('car3'), acs = [].slice.call(ac.children), ad = document.getElementById('dots3');
+        acs.forEach(function () { ad.appendChild(document.createElement('i')) });
+        function awFx() { var r = ac.getBoundingClientRect(); fx(acs, ad, r.left + r.width / 2, r.width) }
+        ac.addEventListener('scroll', awFx, { passive: true });
+        document.getElementById('prev3').onclick = function () { ac.scrollBy({ left: -264, behavior: 'smooth' }) };
+        document.getElementById('next3').onclick = function () { ac.scrollBy({ left: 264, behavior: 'smooth' }) };
         // review stack: earlier cards shrink as next ones cover them
         var revs = [].slice.call(document.querySelectorAll('.rev'));
         function place() { revs.forEach(function (el, i) { el.style.top = Math.max(document.querySelector('.gh').offsetHeight + 80, (innerHeight - el.offsetHeight) / 2 + (i - (revs.length - 1) / 2) * 14) + 'px' }) }
@@ -1296,8 +1805,8 @@
             var r = lead.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight * .85 - r.top) / (innerHeight * .5)));
             ls.forEach(function (s, i) { s.style.color = i / ls.length < p ? 'var(--blue)' : '' })
         }
-        function onScroll() { bar.classList.toggle('show', scrollY > innerHeight * .5); stack(); leadFx(); pinFx() }
-        addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); revFx(); onScroll();
+        function onScroll() { bar.classList.toggle('show', scrollY > innerHeight * .5); stack(); leadFx() }
+        addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); revFx(); awFx(); onScroll();
     </script>
 </body>
 
