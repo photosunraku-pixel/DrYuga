@@ -443,14 +443,16 @@
         .rev .shot {
             aspect-ratio: 16/10;
             border-radius: 14px;
-            border: 1.5px dashed var(--blue);
-            display: grid;
-            place-items: center;
-            text-align: center;
-            color: var(--blue);
-            font-weight: 600;
-            font-size: 12px;
-            background: color-mix(in srgb, var(--blue) 5%, transparent)
+            overflow: hidden;
+            display: block;
+            background: #f1f5f9
+        }
+
+        .rev .shot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
         }
 
         .rev .meta {
@@ -1138,10 +1140,15 @@
             box-shadow: 0 16px 36px rgba(0, 0, 0, .22)
         }
 
-        .cert .ph,
-        .rev .shot {
+        .cert .ph {
             border: 1.5px dashed #007b9c;
             border-radius: 0
+        }
+
+        .rev .shot {
+            border: 0;
+            border-radius: 4px;
+            overflow: hidden
         }
 
         .rev .meta {
@@ -1304,8 +1311,8 @@
     <div class="menu" id="menu">
         <div class="mh"><span class="brand">Sri Sai<small>Dental Specialities</small></span><button
                 id="mclose">CLOSE</button></div><a href="#top">Home</a><a href="#about">About</a><a
-            href="#certs">Awards</a><a href="#reviews">Reviews</a><a href="#gallery">Our Clinic</a><a
-            href="#services">Treatments</a><a href="#book">Book Appointment</a>
+            href="#reviews">Reviews</a><a href="#gallery">Our Clinic</a><a href="#services">Treatments</a><a
+            href="#book">Book Appointment</a>
     </div>
 
     <section class="hero" id="top">
@@ -1381,7 +1388,7 @@
     </section>
 
     <section id="about">
-        <span class="tag rv">About &amp; Education</span>
+        <span class="tag rv">About Doctor</span>
         <p class="lead rv" id="lead">Dr. Y. Yugandhar leads Sri Sai Dental Specialities in Bellary, with 24+ years of
             experience in root canal treatment, zirconia crowns, bridges and cosmetic dentistry. Patients value his
             clear explanations and gentle, often single-visit treatment.</p>
@@ -1390,60 +1397,9 @@
             <div class="stat"><b data-n="101">0</b><small>Google reviews</small></div>
             <div class="stat"><b data-n="16">0</b><small>Treatments</small></div>
         </div>
-        <div class="tl">
-            <div class="rv"><small>YEAR — PRESENT</small>
-                <h3>Dental Surgeon, Sri Sai Dental Specialities</h3>
-                <p>Bellary, Karnataka. Add a short line about his role here.</p>
-            </div>
-            <div class="rv"><small>YEAR — YEAR</small>
-                <h3>Specialisation (add here)</h3>
-                <p>Institute Name, City.</p>
-            </div>
-            <div class="rv"><small>YEAR — YEAR</small>
-                <h3>Additional training (add here)</h3>
-                <p>Institute Name, City.</p>
-            </div>
-            <div class="rv"><small>YEAR — YEAR</small>
-                <h3>BDS (confirm qualification)</h3>
-                <p>College Name, City.</p>
-            </div>
-        </div>
     </section>
 
-    <section id="certs">
-        <span class="tag rv">Certificates &amp; Awards</span>
-        <h2 class="rv">Recognised<br>excellence.</h2>
-        <div class="car" id="car3">
-            <article class="cert">
-                <div class="ph">Certificate image</div>
-                <h3>Certificate title</h3>
-                <p>Issuing body, year</p>
-            </article>
-            <article class="cert">
-                <div class="ph">Certificate image</div>
-                <h3>Certificate title</h3>
-                <p>Issuing body, year</p>
-            </article>
-            <article class="cert">
-                <div class="ph">Certificate image</div>
-                <h3>Award title</h3>
-                <p>Issuing body, year</p>
-            </article>
-            <article class="cert">
-                <div class="ph">Certificate image</div>
-                <h3>Certificate title</h3>
-                <p>Issuing body, year</p>
-            </article>
-            <article class="cert">
-                <div class="ph">Certificate image</div>
-                <h3>Award title</h3>
-                <p>Issuing body, year</p>
-            </article>
-        </div>
-        <div class="cnav"><button class="arr" id="prev3" aria-label="Previous award">←</button>
-            <div class="dots" id="dots3"></div><button class="arr" id="next3" aria-label="Next award">→</button>
-        </div>
-    </section>
+
 
     <section id="reviews">
         <span class="tag rv">Our Patients Speak</span>
@@ -1526,20 +1482,28 @@
         </div>
         <div class="stack" id="stack">
             <div class="rev">
-                <div class="shot">Hospital image 1</div>
-                <div class="meta">Reception &amp; waiting area</div>
+                <div class="shot">
+                    <img src="images/Screenshot from 2026-10-18 21-32-54.png" alt="Sri Sai Dental Clinic"
+                        loading="lazy">
+                </div>
             </div>
             <div class="rev">
-                <div class="shot">Hospital image 2</div>
-                <div class="meta">Treatment room</div>
+                <div class="shot">
+                    <img src="images/Screenshot from 2026-10-18 21-33-06.png" alt="Sri Sai Dental Clinic"
+                        loading="lazy">
+                </div>
             </div>
             <div class="rev">
-                <div class="shot">Hospital image 3</div>
-                <div class="meta">Sterilisation unit</div>
+                <div class="shot">
+                    <img src="images/Screenshot from 2026-10-18 21-33-20.png" alt="Sri Sai Dental Clinic"
+                        loading="lazy">
+                </div>
             </div>
             <div class="rev">
-                <div class="shot">Hospital image 4</div>
-                <div class="meta">Digital X-ray room</div>
+                <div class="shot">
+                    <img src="images/Screenshot from 2026-10-18 21-34-04.png" alt="Sri Sai Dental Clinic"
+                        loading="lazy">
+                </div>
             </div>
         </div>
     </section>
@@ -1553,7 +1517,7 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Professional whitening for a visibly brighter smile in a single visit. (Placeholder text.)</p>
+                    <p>Professional whitening for a visibly brighter smile in a single visit. .</p>
                     <img class="svc-img" src="images/teethwhitening.jpeg" alt="Teeth Whitening" loading="lazy">
                 </div>
             </div>
@@ -1564,8 +1528,8 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Tooth-coloured resin to repair chips, gaps and discolouration. (Placeholder text.)</p><img
-                        class="svc-img" src="images/bonding.png" alt="Bonding" loading="lazy">
+                    <p>Tooth-coloured resin to repair chips, gaps and discolouration. .</p><img class="svc-img"
+                        src="images/bonding.png" alt="Bonding" loading="lazy">
                 </div>
             </div>
         </div>
@@ -1575,8 +1539,8 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Permanent, natural-looking replacements for missing teeth. (Placeholder text.)</p><img
-                        class="svc-img" src="images/dental-implant.jpg" alt="Dental Implants" loading="lazy">
+                    <p>Permanent, natural-looking replacements for missing teeth. .</p><img class="svc-img"
+                        src="images/dental-implant.jpg" alt="Dental Implants" loading="lazy">
                 </div>
             </div>
         </div>
@@ -1586,8 +1550,8 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Comfortable, well-fitted solutions to restore chewing and your smile. (Placeholder text.)</p><img
-                        class="svc-img" src="images/briges.jpg" alt="Dentures &amp; Bridges" loading="lazy">
+                    <p>Comfortable, well-fitted solutions to restore chewing and your smile. .</p><img class="svc-img"
+                        src="images/briges.jpg" alt="Dentures &amp; Bridges" loading="lazy">
                 </div>
             </div>
         </div>
@@ -1597,7 +1561,7 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Gentle, careful tooth removal with a focus on comfort and quick healing. (Placeholder text.)</p>
+                    <p>Gentle, careful tooth removal with a focus on comfort and quick healing. .</p>
                     <img class="svc-img" src="images/extraction.png" alt="Extractions" loading="lazy">
                 </div>
             </div>
@@ -1608,7 +1572,7 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Repair cavities and protect teeth from future decay. (Placeholder text.)</p><img class="svc-img"
+                    <p>Repair cavities and protect teeth from future decay. .</p><img class="svc-img"
                         src="images/filling.webp" alt="Fillings &amp; Sealants" loading="lazy">
                 </div>
             </div>
@@ -1619,8 +1583,8 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Custom-fitted guards for sports and for night-time grinding. (Placeholder text.)</p><img
-                        class="svc-img" src="images/mouth_guard.jpeg" alt="Mouth Guards" loading="lazy">
+                    <p>Custom-fitted guards for sports and for night-time grinding. .</p><img class="svc-img"
+                        src="images/mouth_guard.jpeg" alt="Mouth Guards" loading="lazy">
                 </div>
             </div>
         </div>
@@ -1631,8 +1595,7 @@
             <div class="body">
                 <div>
                     <p>Gentle root canal treatment to save an infected or damaged tooth, often completed in a single
-                        visit. (Placeholder text.)</p><img class="svc-img" src="images/rct.jpg" alt="Root Canals (RCT)"
-                        loading="lazy">
+                        visit. .</p><img class="svc-img" src="images/rct.jpg" alt="Root Canals (RCT)" loading="lazy">
                 </div>
             </div>
         </div>
@@ -1642,8 +1605,8 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Subtle contouring to even out shape, length and surface. (Placeholder text.)</p><img
-                        class="svc-img" src="images/reshaping.jpg" alt="Teeth Reshaping" loading="lazy">
+                    <p>Subtle contouring to even out shape, length and surface. .</p><img class="svc-img"
+                        src="images/reshaping.jpg" alt="Teeth Reshaping" loading="lazy">
                 </div>
             </div>
         </div>
@@ -1653,8 +1616,8 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Thin shells and caps that restore strength, shape and colour. (Placeholder text.)</p><img
-                        class="svc-img" src="images/veneers.jpg" alt="Veneers &amp; Crowns" loading="lazy">
+                    <p>Thin shells and caps that restore strength, shape and colour. .</p><img class="svc-img"
+                        src="images/veneers.jpg" alt="Veneers &amp; Crowns" loading="lazy">
                 </div>
             </div>
         </div>
@@ -1664,8 +1627,8 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Digital dental X-rays for accurate diagnosis with minimal radiation. (Placeholder text.)</p><img
-                        class="svc-img" src="images/xray.avif" alt="Digital Dental X-Ray" loading="lazy">
+                    <p>Digital dental X-rays for accurate diagnosis with minimal radiation. .</p><img class="svc-img"
+                        src="images/xray.avif" alt="Digital Dental X-Ray" loading="lazy">
                 </div>
             </div>
         </div>
@@ -1675,7 +1638,7 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Gum surgery to clean deep pockets and treat advanced gum disease. (Placeholder text.)</p>
+                    <p>Gum surgery to clean deep pockets and treat advanced gum disease. .</p>
                 </div>
             </div>
         </div>
@@ -1685,8 +1648,8 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Strong, metal-free restorations that closely match natural teeth. (Placeholder text.)</p><img
-                        class="svc-img" src="images/zirconia-vs-ceramic-metal-crowns.avif"
+                    <p>Strong, metal-free restorations that closely match natural teeth. .</p><img class="svc-img"
+                        src="images/zirconia-vs-ceramic-metal-crowns.avif"
                         alt="Zirconia / Ceramic Crown &amp; Bridge Work" loading="lazy">
                 </div>
             </div>
@@ -1779,13 +1742,6 @@
         rc.addEventListener('scroll', revFx, { passive: true });
         document.getElementById('prev2').onclick = function () { rc.scrollBy({ left: -264, behavior: 'smooth' }) };
         document.getElementById('next2').onclick = function () { rc.scrollBy({ left: 264, behavior: 'smooth' }) };
-        // awards: swipe carousel (same as reviews)
-        var ac = document.getElementById('car3'), acs = [].slice.call(ac.children), ad = document.getElementById('dots3');
-        acs.forEach(function () { ad.appendChild(document.createElement('i')) });
-        function awFx() { var r = ac.getBoundingClientRect(); fx(acs, ad, r.left + r.width / 2, r.width) }
-        ac.addEventListener('scroll', awFx, { passive: true });
-        document.getElementById('prev3').onclick = function () { ac.scrollBy({ left: -264, behavior: 'smooth' }) };
-        document.getElementById('next3').onclick = function () { ac.scrollBy({ left: 264, behavior: 'smooth' }) };
         // review stack: earlier cards shrink as next ones cover them
         var revs = [].slice.call(document.querySelectorAll('.rev'));
         function place() { revs.forEach(function (el, i) { el.style.top = Math.max(document.querySelector('.gh').offsetHeight + 80, (innerHeight - el.offsetHeight) / 2 + (i - (revs.length - 1) / 2) * 14) + 'px' }) }
@@ -1806,7 +1762,7 @@
             ls.forEach(function (s, i) { s.style.color = i / ls.length < p ? 'var(--blue)' : '' })
         }
         function onScroll() { bar.classList.toggle('show', scrollY > innerHeight * .5); stack(); leadFx() }
-        addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); revFx(); awFx(); onScroll();
+        addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); revFx(); onScroll();
     </script>
 </body>
 
