@@ -890,6 +890,85 @@
             gap: 14px
         }
 
+        .lang-wrap {
+            position: relative
+        }
+
+        .lang-btn {
+            background: rgba(255,255,255,.15);
+            border: 1.5px solid rgba(255,255,255,.5);
+            border-radius: 8px;
+            color: #fff;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: background .2s
+        }
+
+        .lang-btn:hover { background: rgba(255,255,255,.25) }
+
+        .lang-btn svg {
+            width: 16px;
+            height: 16px
+        }
+
+        .lang-dd {
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 8px 28px rgba(0,0,0,.18);
+            min-width: 140px;
+            padding: 6px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-6px);
+            transition: opacity .2s, transform .2s, visibility .2s;
+            z-index: 100
+        }
+
+        .lang-wrap.open .lang-dd {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0)
+        }
+
+        .lang-dd button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            background: none;
+            border: 0;
+            padding: 9px 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: background .15s
+        }
+
+        .lang-dd button:hover { background: #f0f7f9 }
+
+        .lang-dd button.active {
+            background: #007b9c;
+            color: #fff;
+            font-weight: 600
+        }
+
+        .lang-dd button .flag {
+            font-size: 16px;
+            line-height: 1
+        }
+
         .callbtn {
             width: 40px;
             height: 40px;
@@ -1302,11 +1381,25 @@
 
 <body>
     <header class="site-top"><a class="brand" href="#top">Sri Sai<small>Dental Specialities</small></a>
-        <div class="tr"><a class="callbtn" href="tel:+918050956789" aria-label="Call"><svg viewBox="0 0 24 24"
+        <div class="tr">
+            <div class="lang-wrap" id="langWrap">
+                <button class="lang-btn" id="langBtn" aria-label="Change language">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z"/></svg>
+                    <span id="langLabel">EN</span>
+                    <span style="font-size:10px">▼</span>
+                </button>
+                <div class="lang-dd" id="langDd">
+                    <button data-lang="en" class="active"><span class="flag">🇬🇧</span> English</button>
+                    <button data-lang="kn"><span class="flag">🇮🇳</span> ಕನ್ನಡ</button>
+                    <button data-lang="te"><span class="flag">🇮🇳</span> తెలుగు</button>
+                </div>
+            </div>
+            <a class="callbtn" href="tel:+918050956789" aria-label="Call"><svg viewBox="0 0 24 24"
                     fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path
                         d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
-                </svg></a><button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button></div>
+                </svg></a><button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+        </div>
     </header>
     <div class="menu" id="menu">
         <div class="mh"><span class="brand">Sri Sai<small>Dental Specialities</small></span><button
@@ -1763,6 +1856,349 @@
         }
         function onScroll() { bar.classList.toggle('show', scrollY > innerHeight * .5); stack(); leadFx() }
         addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); revFx(); onScroll();
+
+        // ─── Language Switcher ───
+        var LANG = {
+            en: {
+                label: 'EN',
+                meetDoctor: 'Meet the Doctor',
+                qualification: 'BDS (confirm) · add specialisation',
+                role: 'Dental Surgeon',
+                experience: '24+ Years Experience',
+                location: 'Bellary, Karnataka',
+                bookAppointment: 'Book Appointment',
+                locateClinic: 'Locate Clinic',
+                visitNow: 'Visit Now →',
+                ourTreatments: 'Our Treatments',
+                viewAll: 'View All →',
+                appointment: 'Appointment',
+                bookNow: 'Book Now →',
+                aboutDoctor: 'About Doctor',
+                aboutText: 'Dr. Y. Yugandhar leads Sri Sai Dental Specialities in Bellary, with 24+ years of experience in root canal treatment, zirconia crowns, bridges and cosmetic dentistry. Patients value his clear explanations and gentle, often single-visit treatment.',
+                yearsExp: 'Years experience',
+                googleReviews: 'Google reviews',
+                treatments: 'Treatments',
+                patientsSpeak: 'Our Patients Speak',
+                trustedBy: 'Trusted by<br>patients.',
+                ourClinic: 'Our Clinic',
+                insideClinic: 'Inside the<br>clinic.',
+                ourTreatmentsTag: 'Our Treatments',
+                howHelp: 'How I can<br>help you.',
+                teethWhitening: 'Teeth Whitening',
+                teethWhiteningDesc: 'Professional whitening for a visibly brighter smile in a single visit.',
+                bonding: 'Bonding',
+                bondingDesc: 'Tooth-coloured resin to repair chips, gaps and discolouration.',
+                dentalImplants: 'Dental Implants',
+                dentalImplantsDesc: 'Permanent, natural-looking replacements for missing teeth.',
+                denturesBridges: 'Dentures & Bridges',
+                denturesBridgesDesc: 'Comfortable, well-fitted solutions to restore chewing and your smile.',
+                extractions: 'Extractions',
+                extractionsDesc: 'Gentle, careful tooth removal with a focus on comfort and quick healing.',
+                fillings: 'Fillings & Sealants',
+                fillingsDesc: 'Repair cavities and protect teeth from future decay.',
+                mouthGuards: 'Mouth Guards',
+                mouthGuardsDesc: 'Custom-fitted guards for sports and for night-time grinding.',
+                rootCanals: 'Root Canals (RCT)',
+                rootCanalsDesc: 'Gentle root canal treatment to save an infected or damaged tooth, often completed in a single visit.',
+                teethReshaping: 'Teeth Reshaping',
+                teethReshapingDesc: 'Subtle contouring to even out shape, length and surface.',
+                veneersCrowns: 'Veneers & Crowns',
+                veneersCrownsDesc: 'Thin shells and caps that restore strength, shape and colour.',
+                xray: 'X-Ray',
+                xrayDesc: 'Digital dental X-rays for accurate diagnosis with minimal radiation.',
+                flapSurgery: 'Flap Surgery',
+                flapSurgeryDesc: 'Gum surgery to clean deep pockets and treat advanced gum disease.',
+                zirconia: 'Zirconia / Ceramic Crown & Bridge Work',
+                zirconiaDesc: 'Strong, metal-free restorations that closely match natural teeth.',
+                clearAligners: 'Clear Aligners',
+                clearAlignersDesc: 'Transparent aligners to close gaps and straighten teeth without braces.',
+                scaling: 'Scaling & Cleaning',
+                scalingDesc: 'Professional cleaning to remove plaque and tartar and keep gums healthy.',
+                smileMakeover: 'Smile Makeover',
+                smileMakeoverDesc: 'A tailored cosmetic plan combining whitening, crowns and reshaping.',
+                bookVisit: 'Book your<br>visit.',
+                bookAddr: 'Sri Sai Dental Specialities, Bellary, Karnataka<br>Appointment based · ',
+                callNow: 'Call now',
+                whatsapp: 'WhatsApp',
+                directions: 'Directions',
+                barAppointment: 'Appointment',
+                barCall: 'Call US',
+                barWhatsApp: 'WhatsApp',
+                barLocations: 'Locations',
+                navHome: 'Home',
+                navAbout: 'About',
+                navReviews: 'Reviews',
+                navClinic: 'Our Clinic',
+                navTreatments: 'Treatments',
+                navBook: 'Book Appointment',
+                close: 'CLOSE'
+            },
+            kn: {
+                label: 'ಕನ್ನಡ',
+                meetDoctor: 'ವೈದ್ಯರನ್ನು ಭೇಟಿ ಮಾಡಿ',
+                qualification: 'BDS · ವಿಶೇಷತೆ',
+                role: 'ದಂತ ಶಸ್ತ್ರಚಿಕಿತ್ಸಕ',
+                experience: '24+ ವರ್ಷಗಳ ಅನುಭವ',
+                location: 'ಬಳ್ಳಾರಿ, ಕರ್ನಾಟಕ',
+                bookAppointment: 'ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಬುಕ್ ಮಾಡಿ',
+                locateClinic: 'ಕ್ಲಿನಿಕ್ ಹುಡುಕಿ',
+                visitNow: 'ಈಗ ಭೇಟಿ ನೀಡಿ →',
+                ourTreatments: 'ನಮ್ಮ ಚಿಕಿತ್ಸೆಗಳು',
+                viewAll: 'ಎಲ್ಲಾ ನೋಡಿ →',
+                appointment: 'ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್',
+                bookNow: 'ಈಗ ಬುಕ್ ಮಾಡಿ →',
+                aboutDoctor: 'ವೈದ್ಯರ ಬಗ್ಗೆ',
+                aboutText: 'ಡಾ. ವೈ. ಯುಗಂಧರ್ ಅವರು ಬಳ್ಳಾರಿಯ ಶ್ರೀ ಸಾಯಿ ಡೆಂಟಲ್ ಸ್ಪೆಷಾಲಿಟೀಸ್ ಅನ್ನು ಮುನ್ನಡೆಸುತ್ತಿದ್ದಾರೆ. ರೂಟ್ ಕೆನಾಲ್, ಝಿರ್ಕೋನಿಯಾ ಕ್ರೌನ್, ಬ್ರಿಡ್ಜ್ ಮತ್ತು ಕಾಸ್ಮೆಟಿಕ್ ದಂತ ಚಿಕಿತ್ಸೆಯಲ್ಲಿ 24+ ವರ್ಷಗಳ ಅನುಭವ. ರೋಗಿಗಳು ಅವರ ಸ್ಪಷ್ಟ ವಿವರಣೆ ಮತ್ತು ಮೃದುವಾದ ಚಿಕಿತ್ಸೆಯನ್ನು ಮೆಚ್ಚುತ್ತಾರೆ.',
+                yearsExp: 'ವರ್ಷಗಳ ಅನುಭವ',
+                googleReviews: 'ಗೂಗಲ್ ರಿವ್ಯೂಗಳು',
+                treatments: 'ಚಿಕಿತ್ಸೆಗಳು',
+                patientsSpeak: 'ನಮ್ಮ ರೋಗಿಗಳು ಹೇಳುತ್ತಾರೆ',
+                trustedBy: 'ರೋಗಿಗಳ<br>ನಂಬಿಕೆ.',
+                ourClinic: 'ನಮ್ಮ ಕ್ಲಿನಿಕ್',
+                insideClinic: 'ಕ್ಲಿನಿಕ್<br>ಒಳಗೆ.',
+                ourTreatmentsTag: 'ನಮ್ಮ ಚಿಕಿತ್ಸೆಗಳು',
+                howHelp: 'ನಾನು ಹೇಗೆ<br>ಸಹಾಯ ಮಾಡಬಲ್ಲೆ.',
+                teethWhitening: 'ಹಲ್ಲು ಬಿಳುಪುಗೊಳಿಸುವಿಕೆ',
+                teethWhiteningDesc: 'ಒಂದೇ ಭೇಟಿಯಲ್ಲಿ ಹೊಳೆಯುವ ನಗು ಪಡೆಯಲು ವೃತ್ತಿಪರ ಬಿಳುಪು ಚಿಕಿತ್ಸೆ.',
+                bonding: 'ಬಾಂಡಿಂಗ್',
+                bondingDesc: 'ಸೀಳು, ಅಂತರ ಮತ್ತು ಬಣ್ಣ ಬದಲಾವಣೆಯನ್ನು ಸರಿಪಡಿಸಲು ಹಲ್ಲಿನ ಬಣ್ಣದ ರೆಸಿನ್.',
+                dentalImplants: 'ಡೆಂಟಲ್ ಇಂಪ್ಲಾಂಟ್ಸ್',
+                dentalImplantsDesc: 'ಕಳೆದುಹೋದ ಹಲ್ಲುಗಳಿಗೆ ಶಾಶ್ವತ, ನೈಸರ್ಗಿಕ ನೋಟದ ಬದಲಿ.',
+                denturesBridges: 'ಕೃತಕ ಹಲ್ಲು ಮತ್ತು ಸೇತುವೆ',
+                denturesBridgesDesc: 'ಆರಾಮದಾಯಕ, ಚೆನ್ನಾಗಿ ಹೊಂದಿಕೆಯಾಗುವ ಪರಿಹಾರಗಳು.',
+                extractions: 'ಹಲ್ಲು ತೆಗೆಯುವಿಕೆ',
+                extractionsDesc: 'ಸೌಮ್ಯ, ಎಚ್ಚರಿಕೆಯ ಹಲ್ಲು ತೆಗೆಯುವಿಕೆ.',
+                fillings: 'ಫಿಲ್ಲಿಂಗ್ ಮತ್ತು ಸೀಲೆಂಟ್',
+                fillingsDesc: 'ಕುಳಿಗಳನ್ನು ಸರಿಪಡಿಸಿ ಮತ್ತು ಹಲ್ಲುಗಳನ್ನು ರಕ್ಷಿಸಿ.',
+                mouthGuards: 'ಮೌತ್ ಗಾರ್ಡ್',
+                mouthGuardsDesc: 'ಕ್ರೀಡೆ ಮತ್ತು ರಾತ್ರಿ ಹಲ್ಲು ಕಡಿಯುವಿಕೆಗೆ ಗಾರ್ಡ್.',
+                rootCanals: 'ರೂಟ್ ಕೆನಾಲ್ (RCT)',
+                rootCanalsDesc: 'ಸೋಂಕಿತ ಅಥವಾ ಹಾನಿಗೊಳಗಾದ ಹಲ್ಲನ್ನು ಉಳಿಸಲು ಮೃದು ರೂಟ್ ಕೆನಾಲ್ ಚಿಕಿತ್ಸೆ.',
+                teethReshaping: 'ಹಲ್ಲು ಮರುರೂಪಿಸುವಿಕೆ',
+                teethReshapingDesc: 'ಆಕಾರ, ಉದ್ದ ಮತ್ತು ಮೇಲ್ಮೈಯನ್ನು ಸಮತೋಲನಗೊಳಿಸುವ ಸೂಕ್ಷ್ಮ ರಚನೆ.',
+                veneersCrowns: 'ವೆನಿಯರ್ ಮತ್ತು ಕ್ರೌನ್',
+                veneersCrownsDesc: 'ಬಲ, ಆಕಾರ ಮತ್ತು ಬಣ್ಣ ಮರುಸ್ಥಾಪಿಸುವ ತೆಳು ಕವಚಗಳು.',
+                xray: 'ಎಕ್ಸ್-ರೇ',
+                xrayDesc: 'ಕನಿಷ್ಠ ವಿಕಿರಣದೊಂದಿಗೆ ನಿಖರ ರೋಗನಿರ್ಣಯಕ್ಕೆ ಡಿಜಿಟಲ್ ಎಕ್ಸ್-ರೇ.',
+                flapSurgery: 'ಫ್ಲ್ಯಾಪ್ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ',
+                flapSurgeryDesc: 'ಮುಂದುವರಿದ ಒಸಡು ರೋಗವನ್ನು ಚಿಕಿತ್ಸೆ ಮಾಡಲು ಒಸಡು ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ.',
+                zirconia: 'ಝಿರ್ಕೋನಿಯಾ / ಸೆರಾಮಿಕ್ ಕ್ರೌನ್ ಮತ್ತು ಬ್ರಿಡ್ಜ್',
+                zirconiaDesc: 'ನೈಸರ್ಗಿಕ ಹಲ್ಲುಗಳಿಗೆ ಹೊಂದಿಕೆಯಾಗುವ ಬಲವಾದ, ಲೋಹ-ಮುಕ್ತ ಪುನಃಸ್ಥಾಪನೆ.',
+                clearAligners: 'ಕ್ಲಿಯರ್ ಅಲೈನರ್ಸ್',
+                clearAlignersDesc: 'ಬ್ರೇಸ್ ಇಲ್ಲಿದೆ ಅಂತರಗಳನ್ನು ಮುಚ್ಚಲು ಮತ್ತು ಹಲ್ಲುಗಳನ್ನು ನೇರವಾಗಿಸಲು ಪಾರದರ್ಶಕ ಅಲೈನರ್ಸ್.',
+                scaling: 'ಸ್ಕೇಲಿಂಗ್ ಮತ್ತು ಕ್ಲೀನಿಂಗ್',
+                scalingDesc: 'ಪ್ಲೇಕ್ ಮತ್ತು ಟಾರ್ಟಾರ್ ತೆಗೆಯಲು ಮತ್ತು ಒಸಡುಗಳನ್ನು ಆರೋಗ್ಯವಾಗಿಡಲು ವೃತ್ತಿಪರ ಸ್ವಚ್ಛತೆ.',
+                smileMakeover: 'ಸ್ಮೈಲ್ ಮೇಕ್‌ಓವರ್',
+                smileMakeoverDesc: 'ಬಿಳುಪು, ಕ್ರೌನ್ ಮತ್ತು ಮರುರೂಪಿಸುವಿಕೆಯನ್ನು ಸಂಯೋಜಿಸುವ ಕಾಸ್ಮೆಟಿಕ್ ಯೋಜನೆ.',
+                bookVisit: 'ನಿಮ್ಮ ಭೇಟಿಯನ್ನು<br>ಬುಕ್ ಮಾಡಿ.',
+                bookAddr: 'ಶ್ರೀ ಸಾಯಿ ಡೆಂಟಲ್ ಸ್ಪೆಷಾಲಿಟೀಸ್, ಬಳ್ಳಾರಿ, ಕರ್ನಾಟಕ<br>ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಆಧಾರಿತ · ',
+                callNow: 'ಈಗ ಕರೆ ಮಾಡಿ',
+                whatsapp: 'ವಾಟ್ಸ್ಆ್ಯಪ್',
+                directions: 'ದಿಕ್ಕುಗಳು',
+                barAppointment: 'ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್',
+                barCall: 'ಕರೆ ಮಾಡಿ',
+                barWhatsApp: 'ವಾಟ್ಸ್ಆ್ಯಪ್',
+                barLocations: 'ಸ್ಥಳಗಳು',
+                navHome: 'ಹೋಮ್',
+                navAbout: 'ಬಗ್ಗೆ',
+                navReviews: 'ರಿವ್ಯೂಗಳು',
+                navClinic: 'ನಮ್ಮ ಕ್ಲಿನಿಕ್',
+                navTreatments: 'ಚಿಕಿತ್ಸೆಗಳು',
+                navBook: 'ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಬುಕ್ ಮಾಡಿ',
+                close: 'ಮುಚ್ಚಿ'
+            },
+            te: {
+                label: 'తెలుగు',
+                meetDoctor: 'డాక్టర్‌ని కలవండి',
+                qualification: 'BDS · స్పెషలైజేషన్',
+                role: 'దంత శస్త్రవైద్యుడు',
+                experience: '24+ సంవత్సరాల అనుభవం',
+                location: 'బళ్ళారి, కర్ణాటక',
+                bookAppointment: 'అపాయింట్‌మెంట్ బుక్ చేయండి',
+                locateClinic: 'క్లినిక్ కనుగొనండి',
+                visitNow: 'ఇప్పుడు సందర్శించండి →',
+                ourTreatments: 'మా చికిత్సలు',
+                viewAll: 'అన్నీ చూడండి →',
+                appointment: 'అపాయింట్‌మెంట్',
+                bookNow: 'ఇప్పుడు బుక్ చేయండి →',
+                aboutDoctor: 'డాక్టర్ గురించి',
+                aboutText: 'డాక్టర్ వై. యుగంధర్ బళ్ళారిలోని శ్రీ సాయి డెంటల్ స్పెషాలిటీస్‌ను నడిపిస్తున్నారు. రూట్ కెనాల్, జిర్కోనియా క్రౌన్, బ్రిడ్జ్ మరియు కాస్మెటిక్ దంత చికిత్సలో 24+ సంవత్సరాల అనుభవం. రోగులు వారి స్పష్టమైన వివరణలు మరియు సున్నితమైన చికిత్సను అభినందిస్తారు.',
+                yearsExp: 'సంవత్సరాల అనుభవం',
+                googleReviews: 'గూగుల్ రివ్యూలు',
+                treatments: 'చికిత్సలు',
+                patientsSpeak: 'మా రోగులు చెప్తారు',
+                trustedBy: 'రోగులచే<br>నమ్మకం.',
+                ourClinic: 'మా క్లినిక్',
+                insideClinic: 'క్లినిక్<br>లోపల.',
+                ourTreatmentsTag: 'మా చికిత్సలు',
+                howHelp: 'నేను ఎలా<br>సహాయం చేయగలను.',
+                teethWhitening: 'దంతాల వైట్నింగ్',
+                teethWhiteningDesc: 'ఒకే సందర్శనలో ప్రకాశవంతమైన చిరునవ్వు కోసం ప్రొఫెషనల్ వైట్నింగ్.',
+                bonding: 'బాండింగ్',
+                bondingDesc: 'చిప్‌లు, గ్యాప్‌లు మరియు రంగు మారడాన్ని సరిచేయడానికి దంతపు రంగు రెసిన్.',
+                dentalImplants: 'డెంటల్ ఇంప్లాంట్స్',
+                dentalImplantsDesc: 'కోల్పోయిన దంతాలకు శాశ్వత, సహజ కనిపించే ప్రత్యామ్నాయాలు.',
+                denturesBridges: 'డెంచర్లు & బ్రిడ్జెలు',
+                denturesBridgesDesc: 'నమలడం మరియు మీ చిరునవ్వును పునరుద్ధరించే ఆరామదాయక పరిష్కారాలు.',
+                extractions: 'దంతం తీయడం',
+                extractionsDesc: 'సౌకర్యం మరియు త్వరిత నయం కోసం సున్నితమైన దంతం తీయడం.',
+                fillings: 'ఫిల్లింగ్స్ & సీలెంట్స్',
+                fillingsDesc: 'కుహరాలను సరిచేయండి మరియు దంతాలను రక్షించండి.',
+                mouthGuards: 'మౌత్ గార్డ్స్',
+                mouthGuardsDesc: 'క్రీడలు మరియు రాత్రి పళ్ళు పట్టడం కోసం కస్టమ్ గార్డ్.',
+                rootCanals: 'రూట్ కెనాల్ (RCT)',
+                rootCanalsDesc: 'సోకిన లేదా దెబ్బతిన్న దంతాన్ని కాపాడటానికి సున్నితమైన రూట్ కెనాల్ చికిత్స.',
+                teethReshaping: 'దంతాల రీషేపింగ్',
+                teethReshapingDesc: 'ఆకారం, పొడవు మరియు ఉపరితలాన్ని సమం చేసే సూక్ష్మ రూపకల్పన.',
+                veneersCrowns: 'వెనీర్స్ & క్రౌన్స్',
+                veneersCrownsDesc: 'బలం, ఆకారం మరియు రంగును పునరుద్ధరించే పలుచని కవచాలు.',
+                xray: 'ఎక్స్-రే',
+                xrayDesc: 'కనిష్ట రేడియేషన్‌తో ఖచ్చితమైన రోగ నిర్ధారణ కోసం డిజిటల్ ఎక్స్-రే.',
+                flapSurgery: 'ఫ్లాప్ సర్జరీ',
+                flapSurgeryDesc: 'అడ్వాన్స్‌డ్ చిగుళ్ళ వ్యాధిని చికిత్స చేయడానికి చిగుళ్ళ శస్త్రచికిత్స.',
+                zirconia: 'జిర్కోనియా / సిరామిక్ క్రౌన్ & బ్రిడ్జ్ వర్క్',
+                zirconiaDesc: 'సహజ దంతాలకు సరిపోలే బలమైన, మెటల్-ఫ్రీ పునరుద్ధరణలు.',
+                clearAligners: 'క్లియర్ అలైనర్స్',
+                clearAlignersDesc: 'బ్రేసెస్ లేకుండా గ్యాప్‌లను మూసివేయడానికి పారదర్శక అలైనర్స్.',
+                scaling: 'స్కేలింగ్ & క్లీనింగ్',
+                scalingDesc: 'ప్లాక్ మరియు టార్టర్ తొలగించి చిగుళ్ళను ఆరోగ్యంగా ఉంచడానికి ప్రొఫెషనల్ క్లీనింగ్.',
+                smileMakeover: 'స్మైల్ మేక్‌ఓవర్',
+                smileMakeoverDesc: 'వైట్నింగ్, క్రౌన్స్ మరియు రీషేపింగ్‌ను కలిపే కాస్మెటిక్ ప్లాన్.',
+                bookVisit: 'మీ సందర్శనను<br>బుక్ చేయండి.',
+                bookAddr: 'శ్రీ సాయి డెంటల్ స్పెషాలిటీస్, బళ్ళారి, కర్ణాటక<br>అపాయింట్‌మెంట్ ఆధారిత · ',
+                callNow: 'ఇప్పుడు కాల్ చేయండి',
+                whatsapp: 'వాట్సాప్',
+                directions: 'దిశలు',
+                barAppointment: 'అపాయింట్‌మెంట్',
+                barCall: 'కాల్ చేయండి',
+                barWhatsApp: 'వాట్సాప్',
+                barLocations: 'స్థానాలు',
+                navHome: 'హోమ్',
+                navAbout: 'గురించి',
+                navReviews: 'రివ్యూలు',
+                navClinic: 'మా క్లినిక్',
+                navTreatments: 'చికిత్సలు',
+                navBook: 'అపాయింట్‌మెంట్ బుక్ చేయండి',
+                close: 'మూసివేయండి'
+            }
+        };
+
+        var svcKeys = ['teethWhitening','bonding','dentalImplants','denturesBridges','extractions','fillings','mouthGuards','rootCanals','teethReshaping','veneersCrowns','xray','flapSurgery','zirconia','clearAligners','scaling','smileMakeover'];
+        var svcDescKeys = ['teethWhiteningDesc','bondingDesc','dentalImplantsDesc','denturesBridgesDesc','extractionsDesc','fillingsDesc','mouthGuardsDesc','rootCanalsDesc','teethReshapingDesc','veneersCrownsDesc','xrayDesc','flapSurgeryDesc','zirconiaDesc','clearAlignersDesc','scalingDesc','smileMakeoverDesc'];
+
+        function switchLang(lang) {
+            var t = LANG[lang];
+            if (!t) return;
+            document.documentElement.lang = lang === 'en' ? 'en' : lang;
+            document.getElementById('langLabel').textContent = t.label;
+            // nav menu
+            var menuLinks = document.querySelectorAll('#menu > a');
+            if (menuLinks[0]) menuLinks[0].textContent = t.navHome;
+            if (menuLinks[1]) menuLinks[1].textContent = t.navAbout;
+            if (menuLinks[2]) menuLinks[2].textContent = t.navReviews;
+            if (menuLinks[3]) menuLinks[3].textContent = t.navClinic;
+            if (menuLinks[4]) menuLinks[4].textContent = t.navTreatments;
+            if (menuLinks[5]) menuLinks[5].textContent = t.navBook;
+            document.getElementById('mclose').textContent = t.close;
+            // hero
+            var tags = document.querySelectorAll('.tag');
+            tags[0].textContent = t.meetDoctor;
+            // dinfo
+            var dinfoParagraphs = document.querySelectorAll('.dinfo > p');
+            // skip first two with SVG icons — set lastChild text
+            if (dinfoParagraphs[0]) { var svg0 = dinfoParagraphs[0].querySelector('svg'); dinfoParagraphs[0].innerHTML = ''; if(svg0) dinfoParagraphs[0].appendChild(svg0); dinfoParagraphs[0].append(t.qualification); }
+            if (dinfoParagraphs[1]) { var svg1 = dinfoParagraphs[1].querySelector('svg'); dinfoParagraphs[1].innerHTML = ''; if(svg1) dinfoParagraphs[1].appendChild(svg1); dinfoParagraphs[1].append(t.role); }
+            if (dinfoParagraphs[2]) { var svg2 = dinfoParagraphs[2].querySelector('svg'); dinfoParagraphs[2].innerHTML = ''; if(svg2) dinfoParagraphs[2].appendChild(svg2); dinfoParagraphs[2].append(t.experience); }
+            if (dinfoParagraphs[3]) { var svg3 = dinfoParagraphs[3].querySelector('svg'); dinfoParagraphs[3].innerHTML = ''; if(svg3) dinfoParagraphs[3].appendChild(svg3); dinfoParagraphs[3].append(t.location); }
+            // pill in dinfo
+            var heroPill = document.querySelector('.dinfo .pill');
+            if (heroPill) heroPill.textContent = t.bookAppointment;
+            // quick section
+            var qrs = document.querySelectorAll('.qr');
+            if (qrs[0]) { qrs[0].querySelector('h3').textContent = t.locateClinic; qrs[0].querySelector('.pill').textContent = t.visitNow; }
+            if (qrs[1]) { qrs[1].querySelector('h3').textContent = t.ourTreatments; qrs[1].querySelector('.pill').textContent = t.viewAll; }
+            if (qrs[2]) { qrs[2].querySelector('h3').textContent = t.appointment; qrs[2].querySelector('.pill').textContent = t.bookNow; }
+            // about
+            var aboutTag = document.querySelector('#about .tag');
+            if (aboutTag) aboutTag.textContent = t.aboutDoctor;
+            var leadEl = document.getElementById('lead');
+            if (leadEl) {
+                leadEl.textContent = t.aboutText;
+                // re-split for progressive highlight
+                words = leadEl.textContent.split(' ');
+                leadEl.innerHTML = words.map(function(w){ return '<span>' + w + '</span>' }).join(' ');
+                ls = [].slice.call(leadEl.children);
+            }
+            // stats
+            var statSmalls = document.querySelectorAll('.stat small');
+            if (statSmalls[0]) statSmalls[0].textContent = t.yearsExp;
+            if (statSmalls[1]) statSmalls[1].textContent = t.googleReviews;
+            if (statSmalls[2]) statSmalls[2].textContent = t.treatments;
+            // reviews
+            var revTag = document.querySelector('#reviews .tag');
+            if (revTag) revTag.textContent = t.patientsSpeak;
+            var revH2 = document.querySelector('#reviews h2');
+            if (revH2) revH2.innerHTML = t.trustedBy;
+            // gallery
+            var galTag = document.querySelector('#gallery .tag');
+            if (galTag) galTag.textContent = t.ourClinic;
+            var galH2 = document.querySelector('#gallery h2');
+            if (galH2) galH2.innerHTML = t.insideClinic;
+            // services
+            var svcTag = document.querySelector('#services .tag');
+            if (svcTag) svcTag.textContent = t.ourTreatmentsTag;
+            var svcH2 = document.querySelector('#services > h2');
+            if (svcH2) svcH2.innerHTML = t.howHelp;
+            var svcs = document.querySelectorAll('.svc');
+            svcs.forEach(function(s, i) {
+                if (svcKeys[i] && t[svcKeys[i]]) {
+                    var h3 = s.querySelector('h3');
+                    if (h3) h3.textContent = t[svcKeys[i]];
+                }
+                if (svcDescKeys[i] && t[svcDescKeys[i]]) {
+                    var p = s.querySelector('.body p');
+                    if (p) p.textContent = t[svcDescKeys[i]];
+                }
+            });
+            // book section
+            var bookH2 = document.querySelector('#book h2');
+            if (bookH2) bookH2.innerHTML = t.bookVisit;
+            var bookP = document.querySelector('#book .cta > p');
+            if (bookP) bookP.innerHTML = t.bookAddr + '<a href="tel:+918050956789" style="color:#fff">08050956789</a>';
+            var btns = document.querySelectorAll('#book .btns .pill');
+            if (btns[0]) btns[0].textContent = t.callNow;
+            if (btns[1]) btns[1].textContent = t.whatsapp;
+            if (btns[2]) btns[2].textContent = t.directions;
+            // bottom bar
+            var barLinks = document.querySelectorAll('.bar > a');
+            if (barLinks[0]) { var bsvg0 = barLinks[0].querySelector('svg'); barLinks[0].innerHTML = ''; barLinks[0].appendChild(bsvg0); barLinks[0].append(t.barAppointment); }
+            if (barLinks[1]) { var bsvg1 = barLinks[1].querySelector('svg'); barLinks[1].innerHTML = ''; barLinks[1].appendChild(bsvg1); barLinks[1].append(t.barCall); }
+            if (barLinks[2]) { var bsvg2 = barLinks[2].querySelector('svg'); barLinks[2].innerHTML = ''; barLinks[2].appendChild(bsvg2); barLinks[2].append(t.barWhatsApp); }
+            if (barLinks[3]) { var bsvg3 = barLinks[3].querySelector('svg'); barLinks[3].innerHTML = ''; barLinks[3].appendChild(bsvg3); barLinks[3].append(t.barLocations); }
+            // update dropdown active state
+            document.querySelectorAll('.lang-dd button').forEach(function(b) {
+                b.classList.toggle('active', b.dataset.lang === lang);
+            });
+            // persist choice
+            try { localStorage.setItem('lang', lang); } catch(e) {}
+        }
+
+        // dropdown toggle
+        var langWrap = document.getElementById('langWrap');
+        document.getElementById('langBtn').addEventListener('click', function(e) {
+            e.stopPropagation();
+            langWrap.classList.toggle('open');
+        });
+        document.addEventListener('click', function() { langWrap.classList.remove('open'); });
+        document.querySelectorAll('.lang-dd button').forEach(function(b) {
+            b.addEventListener('click', function(e) {
+                e.stopPropagation();
+                switchLang(b.dataset.lang);
+                langWrap.classList.remove('open');
+            });
+        });
+        // restore saved language
+        try { var saved = localStorage.getItem('lang'); if (saved && saved !== 'en') switchLang(saved); } catch(e) {}
     </script>
 </body>
 
