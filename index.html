@@ -5,9 +5,9 @@
     <meta charset="utf-8">
     <meta name="color-scheme" content="light only">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Dr. Y. Yugandhar — Sri Sai Dental Specialities, Bellary</title>
+    <title>Dr. Y. Ugandhar — Sri Sai Dental Specialities, Bellary</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #ffffff;
@@ -1376,12 +1376,67 @@
                 transform: none
             }
         }
+
+        /* Clinic redesign */
+        :root { --ink: #102640; --blue: #006f73; --muted: #40576b; --line: #d5e8e9; }
+        body { font: 1rem/1.65 system-ui, sans-serif; background: #fbfefe; }
+        body::after { display: none; }
+        h1, h2, h3, .brand { font-family: Montserrat, system-ui, sans-serif; }
+        section { width: min(1200px, 100%); padding: 72px clamp(20px, 5vw, 56px); }
+        h2 { color: var(--ink); font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.13; }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #007c85; outline-offset: 4px; }
+        .site-top { background: #fff; border-bottom: 1px solid var(--line); }
+        .primary { position: static; padding: 0; display: flex; gap: clamp(14px, 2vw, 32px); background: transparent; color: var(--ink); }
+        .primary a:hover { color: var(--blue); }
+        .site-top .header-book { display: inline-flex; }
+        .pill { border-radius: 11px; font-size: .875rem; }
+        .pill.fill:hover { background: #00565e; }
+        .hero { width: 100%; max-width: none; display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: clamp(28px, 5vw, 78px); min-height: auto; padding: 120px max(5vw, calc((100vw - 1100px) / 2)) 68px; background: linear-gradient(125deg, #e8fff8, #effaff 60%, #d0f7fa); }
+        .hero h1 { font-size: clamp(3rem, 6.1vw, 6.4rem); line-height: 1.03; letter-spacing: -.065em; color: var(--ink); margin: 16px 0 20px; }
+        .hero h1 em { color: var(--blue); font-style: normal; }
+        .hero-copy h2 { font-size: clamp(1.1rem, 2vw, 1.55rem); margin-bottom: 12px; }
+        .hero-copy h2 + p { max-width: 36rem; color: var(--muted); }
+        .hero-kicker, .tag { color: var(--blue); font-size: .82rem; font-weight: 800; letter-spacing: .12em; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
+        .hero .dcard { width: 100%; max-width: none; margin: 0; border: 1px solid #fff; box-shadow: 0 18px 46px #0f596218; }
+        .hero .photo { aspect-ratio: 2 / 1; background: linear-gradient(135deg, #9af1db, #bce8ff); }
+        .hero .photo svg { width: clamp(55px, 9vw, 110px); }
+        .hero .badge { animation: none; }
+        .hero .dinfo h2 { font-size: clamp(1.35rem, 2.5vw, 2rem); margin: 0 0 12px; }
+        #quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 28px; padding-bottom: 28px; }
+        #quick .qr { margin: 0; }
+        .team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+        .team article, #appointment { background: #fff; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+        .team article > div:last-child, #appointment { padding: clamp(18px, 4vw, 34px); }
+        .team h3, #appointment h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); }
+        .team p, .specialists { color: var(--muted); margin: 8px 0 16px; }
+        .clinic-placeholder, div.svc-img { display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; min-height: 145px; width: 100%; height: 100%; background: linear-gradient(135deg, #c4f7e9, #d6ebff); color: #185b65; font-weight: 700; font-size: .875rem; }
+        .clinic-placeholder span { font: 800 2.2rem Montserrat, system-ui, sans-serif; }
+        #services .svc { border-color: var(--line); }
+        #book .cta { background: #103951; }
+        #appointment { margin-top: 18px; }
+        .booking-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
+        .booking-fields label { display: grid; gap: 6px; font-weight: 650; }
+        .booking-fields input, .booking-fields select { width: 100%; min-width: 0; padding: 11px; border: 1px solid #9fbfc4; border-radius: 9px; background: #f7ffff; color: var(--ink); font: inherit; }
+        @media (max-width: 980px) { .site-top .primary { display: none; } }
+        @media (max-width: 680px) {
+            html { scroll-padding-top: 84px; }
+            section { padding-block: 46px; }
+            .hero { grid-template-columns: 1fr; padding: 102px 20px 30px; }
+            .hero h1 { font-size: clamp(2.7rem, 12vw, 4.5rem); }
+            #quick, .team, .booking-fields { grid-template-columns: 1fr; }
+            .site-top .header-book { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+            .rv { opacity: 1; transform: none; }
+        }
     </style>
 </head>
 
 <body>
     <header class="site-top"><a class="brand" href="#top">Sri Sai<small>Dental Specialities</small></a>
-        <div class="tr">
+        <nav class="primary" aria-label="Main navigation"><a href="#about">About</a><a href="#services">Treatments</a><a href="#doctors">Doctors</a><a href="#book">Contact</a></nav><div class="tr"><a class="pill fill header-book" href="#book">Book appointment</a>
             <div class="lang-wrap" id="langWrap">
                 <button class="lang-btn" id="langBtn" aria-label="Change language">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z"/></svg>
@@ -1409,11 +1464,15 @@
     </div>
 
     <section class="hero" id="top">
-        <span class="tag rv">Meet the Doctor</span>
+        <div class="hero-copy">
+            <p class="hero-kicker">✦ &nbsp; TRUSTED SINCE 2000</p>
+            <h1>Your smile,<br><em>our passion.</em></h1>
+            <h2>Gentle &amp; advanced dental care</h2>
+            <p>Compassionate family dentistry in Bellary, from preventive checkups to restorative and cosmetic care.</p>
+            <div class="hero-actions"><a class="pill fill" href="#book">Book an appointment</a><a class="pill" href="#services">Explore treatments</a></div>
+        </div>
         <div class="dcard rv">
             <div class="photo">
-                <img class="pic" src="Screenshot from 2026-10-13 00-39-29.png" alt="Dr. Y. Yugandhar"
-                    onload="this.parentNode.classList.add('has')" onerror="this.remove()">
                 <svg viewBox="0 0 24 24" fill="currentColor">
                     <circle cx="12" cy="8" r="4.5" />
                     <path d="M3 22c0-5 4-8 9-8s9 3 9 8z" />
@@ -1422,11 +1481,11 @@
                 <b>DOCTOR PHOTO PLACEHOLDER</b>
             </div>
             <div class="dinfo">
-                <h1>Dr. Y. Yugandhar</h1>
+                <h2>Dr. Y. Ugandhar</h2>
                 <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                         stroke-linejoin="round">
                         <path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5" />
-                    </svg>BDS (confirm) · add specialisation</p>
+                    </svg>KSDC Reg. No. 5214A</p>
                 <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                         stroke-linejoin="round">
                         <circle cx="12" cy="7" r="3.5" />
@@ -1436,7 +1495,7 @@
                         stroke-linecap="round" stroke-linejoin="round">
                         <rect x="3" y="7" width="18" height="13" rx="2" />
                         <path d="M12 10v7M8.5 13.5h7" />
-                    </svg>24+ Years Experience</p>
+                    </svg>25+ Years Experience</p>
                 <p class="o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                         stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" />
@@ -1482,11 +1541,11 @@
 
     <section id="about">
         <span class="tag rv">About Doctor</span>
-        <p class="lead rv" id="lead">Dr. Y. Yugandhar leads Sri Sai Dental Specialities in Bellary, with 24+ years of
+        <p class="lead rv" id="lead">Dr. Y. Ugandhar leads Sri Sai Dental Specialities in Bellary, with 25+ years of
             experience in root canal treatment, zirconia crowns, bridges and cosmetic dentistry. Patients value his
             clear explanations and gentle, often single-visit treatment.</p>
         <div class="stats rv">
-            <div class="stat"><b data-n="24" data-s="+">0</b><small>Years experience</small></div>
+            <div class="stat"><b data-n="25" data-s="+">0</b><small>Years experience</small></div>
             <div class="stat"><b data-n="101">0</b><small>Google reviews</small></div>
             <div class="stat"><b data-n="16">0</b><small>Treatments</small></div>
         </div>
@@ -1494,6 +1553,15 @@
 
 
 
+    <section id="doctors">
+        <p class="hero-kicker">RESIDENT CLINICAL TEAM</p>
+        <h2>Meet our doctors.</h2>
+        <div class="team">
+            <article><div class="clinic-placeholder"><span aria-hidden="true">YU</span>Doctor photo placeholder</div><div><h3>Dr. Y. Ugandhar</h3><p>Chief Doctor &amp; Proprietor · KSDC Reg. No. 5214A</p><p>Restorative dentistry, endodontics, and full-mouth rehabilitation.</p><a class="pill" href="#book" data-doctor="Dr. Y. Ugandhar">Request a consultation</a></div></article>
+            <article><div class="clinic-placeholder"><span aria-hidden="true">YS</span>Doctor photo placeholder</div><div><h3>Dr. Y. Sridevi</h3><p>Resident Family Dentist</p><p>Preventive family dentistry, pediatric care, and cosmetic restorations.</p><a class="pill" href="#book" data-doctor="Dr. Y. Sridevi">Request a consultation</a></div></article>
+        </div>
+        <p class="specialists">Visiting implantologists, orthodontists, and oral surgeons are available by appointment.</p>
+    </section>
     <section id="reviews">
         <span class="tag rv">Our Patients Speak</span>
         <h2 class="rv">Trusted by<br>patients.</h2>
@@ -1576,26 +1644,22 @@
         <div class="stack" id="stack">
             <div class="rev">
                 <div class="shot">
-                    <img src="images/Screenshot from 2026-10-18 21-32-54.png" alt="Sri Sai Dental Clinic"
-                        loading="lazy">
+                    <div class="clinic-placeholder"><span aria-hidden="true">✚</span>Clinic image placeholder</div>
                 </div>
             </div>
             <div class="rev">
                 <div class="shot">
-                    <img src="images/Screenshot from 2026-10-18 21-33-06.png" alt="Sri Sai Dental Clinic"
-                        loading="lazy">
+                    <div class="clinic-placeholder"><span aria-hidden="true">✚</span>Clinic image placeholder</div>
                 </div>
             </div>
             <div class="rev">
                 <div class="shot">
-                    <img src="images/Screenshot from 2026-10-18 21-33-20.png" alt="Sri Sai Dental Clinic"
-                        loading="lazy">
+                    <div class="clinic-placeholder"><span aria-hidden="true">✚</span>Clinic image placeholder</div>
                 </div>
             </div>
             <div class="rev">
                 <div class="shot">
-                    <img src="images/Screenshot from 2026-10-18 21-34-04.png" alt="Sri Sai Dental Clinic"
-                        loading="lazy">
+                    <div class="clinic-placeholder"><span aria-hidden="true">✚</span>Clinic image placeholder</div>
                 </div>
             </div>
         </div>
@@ -1611,7 +1675,7 @@
             <div class="body">
                 <div>
                     <p>Professional whitening for a visibly brighter smile in a single visit. .</p>
-                    <img class="svc-img" src="images/teethwhitening.jpeg" alt="Teeth Whitening" loading="lazy">
+                    <div class="svc-img">Treatment image placeholder</div>
                 </div>
             </div>
         </div>
@@ -1621,8 +1685,7 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Tooth-coloured resin to repair chips, gaps and discolouration. .</p><img class="svc-img"
-                        src="images/bonding.png" alt="Bonding" loading="lazy">
+                    <p>Tooth-coloured resin to repair chips, gaps and discolouration. .</p><div class="svc-img">Treatment image placeholder</div>
                 </div>
             </div>
         </div>
@@ -1632,8 +1695,7 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Permanent, natural-looking replacements for missing teeth. .</p><img class="svc-img"
-                        src="images/dental-implant.jpg" alt="Dental Implants" loading="lazy">
+                    <p>Permanent, natural-looking replacements for missing teeth. .</p><div class="svc-img">Treatment image placeholder</div>
                 </div>
             </div>
         </div>
@@ -1643,8 +1705,7 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Comfortable, well-fitted solutions to restore chewing and your smile. .</p><img class="svc-img"
-                        src="images/briges.jpg" alt="Dentures &amp; Bridges" loading="lazy">
+                    <p>Comfortable, well-fitted solutions to restore chewing and your smile. .</p><div class="svc-img">Treatment image placeholder</div>
                 </div>
             </div>
         </div>
@@ -1655,7 +1716,7 @@
             <div class="body">
                 <div>
                     <p>Gentle, careful tooth removal with a focus on comfort and quick healing. .</p>
-                    <img class="svc-img" src="images/extraction.png" alt="Extractions" loading="lazy">
+                    <div class="svc-img">Treatment image placeholder</div>
                 </div>
             </div>
         </div>
@@ -1665,8 +1726,7 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Repair cavities and protect teeth from future decay. .</p><img class="svc-img"
-                        src="images/filling.webp" alt="Fillings &amp; Sealants" loading="lazy">
+                    <p>Repair cavities and protect teeth from future decay. .</p><div class="svc-img">Treatment image placeholder</div>
                 </div>
             </div>
         </div>
@@ -1676,8 +1736,7 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Custom-fitted guards for sports and for night-time grinding. .</p><img class="svc-img"
-                        src="images/mouth_guard.jpeg" alt="Mouth Guards" loading="lazy">
+                    <p>Custom-fitted guards for sports and for night-time grinding. .</p><div class="svc-img">Treatment image placeholder</div>
                 </div>
             </div>
         </div>
@@ -1688,7 +1747,7 @@
             <div class="body">
                 <div>
                     <p>Gentle root canal treatment to save an infected or damaged tooth, often completed in a single
-                        visit. .</p><img class="svc-img" src="images/rct.jpg" alt="Root Canals (RCT)" loading="lazy">
+                        visit. .</p><div class="svc-img">Treatment image placeholder</div>
                 </div>
             </div>
         </div>
@@ -1698,8 +1757,7 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Subtle contouring to even out shape, length and surface. .</p><img class="svc-img"
-                        src="images/reshaping.jpg" alt="Teeth Reshaping" loading="lazy">
+                    <p>Subtle contouring to even out shape, length and surface. .</p><div class="svc-img">Treatment image placeholder</div>
                 </div>
             </div>
         </div>
@@ -1709,8 +1767,7 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Thin shells and caps that restore strength, shape and colour. .</p><img class="svc-img"
-                        src="images/veneers.jpg" alt="Veneers &amp; Crowns" loading="lazy">
+                    <p>Thin shells and caps that restore strength, shape and colour. .</p><div class="svc-img">Treatment image placeholder</div>
                 </div>
             </div>
         </div>
@@ -1720,8 +1777,7 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Digital dental X-rays for accurate diagnosis with minimal radiation. .</p><img class="svc-img"
-                        src="images/xray.avif" alt="Digital Dental X-Ray" loading="lazy">
+                    <p>Digital dental X-rays for accurate diagnosis with minimal radiation. .</p><div class="svc-img">Treatment image placeholder</div>
                 </div>
             </div>
         </div>
@@ -1741,9 +1797,7 @@
             </div>
             <div class="body">
                 <div>
-                    <p>Strong, metal-free restorations that closely match natural teeth. .</p><img class="svc-img"
-                        src="images/zirconia-vs-ceramic-metal-crowns.avif"
-                        alt="Zirconia / Ceramic Crown &amp; Bridge Work" loading="lazy">
+                    <p>Strong, metal-free restorations that closely match natural teeth. .</p><div class="svc-img">Treatment image placeholder</div>
                 </div>
             </div>
         </div>
@@ -1754,7 +1808,7 @@
             <div class="body">
                 <div>
                     <p>Transparent aligners to close gaps and straighten teeth without braces.</p>
-                    <div class="svc-img">Work sample image</div>
+                    <div class="svc-img">Treatment image placeholder</div>
                 </div>
             </div>
         </div>
@@ -1765,7 +1819,7 @@
             <div class="body">
                 <div>
                     <p>Professional cleaning to remove plaque and tartar and keep gums healthy.</p>
-                    <div class="svc-img">Work sample image</div>
+                    <div class="svc-img">Treatment image placeholder</div>
                 </div>
             </div>
         </div>
@@ -1776,7 +1830,7 @@
             <div class="body">
                 <div>
                     <p>A tailored cosmetic plan combining whitening, crowns and reshaping.</p>
-                    <div class="svc-img">Work sample image</div>
+                    <div class="svc-img">Treatment image placeholder</div>
                 </div>
             </div>
         </div>
@@ -1792,7 +1846,20 @@
                     href="https://www.google.com/maps/place/Sri+Sai+Dental+Specialities/@15.1525282,76.902433,17z/data=!3m1!4b1!4m6!3m5!1s0x3bb713cf3d55d6df:0xeaa71a9e3817e374!8m2!3d15.1525282!4d76.902433!16s%2Fg%2F11b7kj7344"
                     target="_blank" rel="noopener">Directions</a></div>
         </div>
-        <footer>© 2026 Dr. Y. Yugandhar · <a
+        <form id="appointment">
+            <h3>Request an appointment on WhatsApp</h3>
+            <p>Choose your preferences. The front desk will confirm availability.</p>
+            <div class="booking-fields">
+                <label>Full name<input name="patient" autocomplete="name" required></label>
+                <label>Phone number<input type="tel" name="phone" autocomplete="tel" required></label>
+                <label>Preferred doctor<select name="doctor"><option>Any available doctor</option><option>Dr. Y. Ugandhar</option><option>Dr. Y. Sridevi</option><option>Visiting specialist</option></select></label>
+                <label>Treatment<select name="treatment"><option>General checkup and cleaning</option><option>Root canal treatment</option><option>Dental implants</option><option>Orthodontics and clear aligners</option><option>Cosmetic smile design</option><option>Pediatric dentistry</option><option>Wisdom tooth and oral surgery</option><option>Other treatment</option></select></label>
+                <label>Preferred date<input type="date" name="date" required></label>
+                <label>Preferred time<select name="time"><option>Morning (10:00 AM–1:00 PM)</option><option>Ask about another time</option></select></label>
+            </div>
+            <button class="pill fill" type="submit">Continue to WhatsApp</button>
+        </form>
+        <footer>© 2026 Dr. Y. Ugandhar · <a
                 href="https://www.google.com/maps/place/Sri+Sai+Dental+Specialities/@15.1525282,76.902433,17z/data=!3m1!4b1!4m6!3m5!1s0x3bb713cf3d55d6df:0xeaa71a9e3817e374!8m2!3d15.1525282!4d76.902433!16s%2Fg%2F11b7kj7344"
                 target="_blank" rel="noopener" style="color:inherit">Sri Sai Dental Specialities, Bellary</a> · <a
                 href="tel:+918050956789" style="color:inherit">08050956789</a></footer>
@@ -1862,9 +1929,9 @@
             en: {
                 label: 'EN',
                 meetDoctor: 'Meet the Doctor',
-                qualification: 'BDS (confirm) · add specialisation',
+                qualification: 'KSDC Reg. No. 5214A',
                 role: 'Dental Surgeon',
-                experience: '24+ Years Experience',
+                experience: '25+ Years Experience',
                 location: 'Bellary, Karnataka',
                 bookAppointment: 'Book Appointment',
                 locateClinic: 'Locate Clinic',
@@ -1874,7 +1941,7 @@
                 appointment: 'Appointment',
                 bookNow: 'Book Now →',
                 aboutDoctor: 'About Doctor',
-                aboutText: 'Dr. Y. Yugandhar leads Sri Sai Dental Specialities in Bellary, with 24+ years of experience in root canal treatment, zirconia crowns, bridges and cosmetic dentistry. Patients value his clear explanations and gentle, often single-visit treatment.',
+                aboutText: 'Dr. Y. Ugandhar leads Sri Sai Dental Specialities in Bellary, with 25+ years of experience in root canal treatment, zirconia crowns, bridges and cosmetic dentistry. Patients value his clear explanations and gentle, often single-visit treatment.',
                 yearsExp: 'Years experience',
                 googleReviews: 'Google reviews',
                 treatments: 'Treatments',
@@ -1936,9 +2003,9 @@
             kn: {
                 label: 'ಕನ್ನಡ',
                 meetDoctor: 'ವೈದ್ಯರನ್ನು ಭೇಟಿ ಮಾಡಿ',
-                qualification: 'BDS · ವಿಶೇಷತೆ',
+                qualification: 'KSDC Reg. No. 5214A',
                 role: 'ದಂತ ಶಸ್ತ್ರಚಿಕಿತ್ಸಕ',
-                experience: '24+ ವರ್ಷಗಳ ಅನುಭವ',
+                experience: '25+ ವರ್ಷಗಳ ಅನುಭವ',
                 location: 'ಬಳ್ಳಾರಿ, ಕರ್ನಾಟಕ',
                 bookAppointment: 'ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಬುಕ್ ಮಾಡಿ',
                 locateClinic: 'ಕ್ಲಿನಿಕ್ ಹುಡುಕಿ',
@@ -1948,7 +2015,7 @@
                 appointment: 'ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್',
                 bookNow: 'ಈಗ ಬುಕ್ ಮಾಡಿ →',
                 aboutDoctor: 'ವೈದ್ಯರ ಬಗ್ಗೆ',
-                aboutText: 'ಡಾ. ವೈ. ಯುಗಂಧರ್ ಅವರು ಬಳ್ಳಾರಿಯ ಶ್ರೀ ಸಾಯಿ ಡೆಂಟಲ್ ಸ್ಪೆಷಾಲಿಟೀಸ್ ಅನ್ನು ಮುನ್ನಡೆಸುತ್ತಿದ್ದಾರೆ. ರೂಟ್ ಕೆನಾಲ್, ಝಿರ್ಕೋನಿಯಾ ಕ್ರೌನ್, ಬ್ರಿಡ್ಜ್ ಮತ್ತು ಕಾಸ್ಮೆಟಿಕ್ ದಂತ ಚಿಕಿತ್ಸೆಯಲ್ಲಿ 24+ ವರ್ಷಗಳ ಅನುಭವ. ರೋಗಿಗಳು ಅವರ ಸ್ಪಷ್ಟ ವಿವರಣೆ ಮತ್ತು ಮೃದುವಾದ ಚಿಕಿತ್ಸೆಯನ್ನು ಮೆಚ್ಚುತ್ತಾರೆ.',
+                aboutText: 'ಡಾ. ವೈ. ಯುಗಂಧರ್ ಅವರು ಬಳ್ಳಾರಿಯ ಶ್ರೀ ಸಾಯಿ ಡೆಂಟಲ್ ಸ್ಪೆಷಾಲಿಟೀಸ್ ಅನ್ನು ಮುನ್ನಡೆಸುತ್ತಿದ್ದಾರೆ. ರೂಟ್ ಕೆನಾಲ್, ಝಿರ್ಕೋನಿಯಾ ಕ್ರೌನ್, ಬ್ರಿಡ್ಜ್ ಮತ್ತು ಕಾಸ್ಮೆಟಿಕ್ ದಂತ ಚಿಕಿತ್ಸೆಯಲ್ಲಿ 25+ ವರ್ಷಗಳ ಅನುಭವ. ರೋಗಿಗಳು ಅವರ ಸ್ಪಷ್ಟ ವಿವರಣೆ ಮತ್ತು ಮೃದುವಾದ ಚಿಕಿತ್ಸೆಯನ್ನು ಮೆಚ್ಚುತ್ತಾರೆ.',
                 yearsExp: 'ವರ್ಷಗಳ ಅನುಭವ',
                 googleReviews: 'ಗೂಗಲ್ ರಿವ್ಯೂಗಳು',
                 treatments: 'ಚಿಕಿತ್ಸೆಗಳು',
@@ -2010,9 +2077,9 @@
             te: {
                 label: 'తెలుగు',
                 meetDoctor: 'డాక్టర్‌ని కలవండి',
-                qualification: 'BDS · స్పెషలైజేషన్',
+                qualification: 'KSDC Reg. No. 5214A',
                 role: 'దంత శస్త్రవైద్యుడు',
-                experience: '24+ సంవత్సరాల అనుభవం',
+                experience: '25+ సంవత్సరాల అనుభవం',
                 location: 'బళ్ళారి, కర్ణాటక',
                 bookAppointment: 'అపాయింట్‌మెంట్ బుక్ చేయండి',
                 locateClinic: 'క్లినిక్ కనుగొనండి',
@@ -2022,7 +2089,7 @@
                 appointment: 'అపాయింట్‌మెంట్',
                 bookNow: 'ఇప్పుడు బుక్ చేయండి →',
                 aboutDoctor: 'డాక్టర్ గురించి',
-                aboutText: 'డాక్టర్ వై. యుగంధర్ బళ్ళారిలోని శ్రీ సాయి డెంటల్ స్పెషాలిటీస్‌ను నడిపిస్తున్నారు. రూట్ కెనాల్, జిర్కోనియా క్రౌన్, బ్రిడ్జ్ మరియు కాస్మెటిక్ దంత చికిత్సలో 24+ సంవత్సరాల అనుభవం. రోగులు వారి స్పష్టమైన వివరణలు మరియు సున్నితమైన చికిత్సను అభినందిస్తారు.',
+                aboutText: 'డాక్టర్ వై. యుగంధర్ బళ్ళారిలోని శ్రీ సాయి డెంటల్ స్పెషాలిటీస్‌ను నడిపిస్తున్నారు. రూట్ కెనాల్, జిర్కోనియా క్రౌన్, బ్రిడ్జ్ మరియు కాస్మెటిక్ దంత చికిత్సలో 25+ సంవత్సరాల అనుభవం. రోగులు వారి స్పష్టమైన వివరణలు మరియు సున్నితమైన చికిత్సను అభినందిస్తారు.',
                 yearsExp: 'సంవత్సరాల అనుభవం',
                 googleReviews: 'గూగుల్ రివ్యూలు',
                 treatments: 'చికిత్సలు',
@@ -2101,8 +2168,24 @@
             if (menuLinks[5]) menuLinks[5].textContent = t.navBook;
             document.getElementById('mclose').textContent = t.close;
             // hero
-            var tags = document.querySelectorAll('.tag');
-            tags[0].textContent = t.meetDoctor;
+            const hero = {
+                en: ['TRUSTED SINCE 2000', 'Your smile,', 'our passion.', 'Gentle & advanced dental care', 'Compassionate family dentistry in Bellary, from preventive checkups to restorative and cosmetic care.'],
+                kn: ['2000 ರಿಂದ ವಿಶ್ವಾಸಾರ್ಹ ಸೇವೆ', 'ನಿಮ್ಮ ನಗು,', 'ನಮ್ಮ ಉತ್ಸಾಹ.', 'ಸೌಮ್ಯ ಮತ್ತು ಆಧುನಿಕ ದಂತ ಆರೈಕೆ', 'ಬಳ್ಳಾರಿಯಲ್ಲಿ ಇಡೀ ಕುಟುಂಬಕ್ಕೆ ದಂತ ಆರೈಕೆ.'],
+                te: ['2000 నుండి విశ్వసనీయ సేవ', 'మీ చిరునవ్వు,', 'మా అభిరుచి.', 'సున్నితమైన ఆధునిక దంత సంరక్షణ', 'బళ్లారిలో కుటుంబం మొత్తానికి దంత సంరక్షణ.']
+            }[lang];
+            const heroCopy = document.querySelector('.hero-copy');
+            heroCopy.querySelector('.hero-kicker').textContent = '✦  ' + hero[0];
+            heroCopy.querySelector('h1').firstChild.textContent = hero[1];
+            heroCopy.querySelector('em').textContent = hero[2];
+            heroCopy.querySelector('h2').textContent = hero[3];
+            heroCopy.querySelector('h2 + p').textContent = hero[4];
+            heroCopy.querySelector('.hero-actions a').textContent = t.bookAppointment;
+            heroCopy.querySelector('.hero-actions a + a').textContent = t.navTreatments;
+            document.querySelector('.header-book').textContent = t.bookAppointment;
+            document.querySelector('.primary').children[0].textContent = t.navAbout;
+            document.querySelector('.primary').children[1].textContent = t.navTreatments;
+            document.querySelector('.primary').children[2].textContent = { en: 'Doctors', kn: 'ವೈದ್ಯರು', te: 'వైద్యులు' }[lang];
+            document.querySelector('.primary').children[3].textContent = { en: 'Contact', kn: 'ಸಂಪರ್ಕ', te: 'సంప్రదించండి' }[lang];
             // dinfo
             var dinfoParagraphs = document.querySelectorAll('.dinfo > p');
             // skip first two with SVG icons — set lastChild text
@@ -2199,6 +2282,31 @@
         });
         // restore saved language
         try { var saved = localStorage.getItem('lang'); if (saved && saved !== 'en') switchLang(saved); } catch(e) {}
+        const appointment = document.querySelector('#appointment');
+        const preferredDate = appointment.elements.date;
+        function updateMinimumDate() {
+            const today = new Date();
+            preferredDate.min = new Intl.DateTimeFormat('en-CA', {
+                year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Kolkata'
+            }).format(today);
+        }
+        updateMinimumDate();
+        preferredDate.addEventListener('focus', updateMinimumDate);
+        document.querySelectorAll('[data-doctor]').forEach((link) => {
+            link.addEventListener('click', () => { appointment.elements.doctor.value = link.dataset.doctor; });
+        });
+        appointment.addEventListener('submit', (event) => {
+            event.preventDefault();
+            updateMinimumDate();
+            if (!appointment.reportValidity()) return;
+            const { patient, phone, doctor, treatment, date, time } = Object.fromEntries(new FormData(appointment));
+            const message = [
+                'Hello Sri Sai Dental Specialities, I would like to request an appointment.',
+                'Name: ' + patient, 'Phone: ' + phone, 'Doctor: ' + doctor,
+                'Treatment: ' + treatment, 'Preferred date: ' + date, 'Preferred time: ' + time
+            ].join('\n');
+            window.location.assign('https://wa.me/918050956789?text=' + encodeURIComponent(message));
+        });
     </script>
 </body>
 
