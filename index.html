@@ -11,11 +11,11 @@
     <style>
         :root {
             --bg: #ffffff;
-            --ink: #222222;
-            --blue: #007b9c;
+            --ink: var(--ink);
+            --blue: var(--cocoa);
             --card: #ffffff;
             --line: rgba(0, 0, 0, .09);
-            --mut: #555555;
+            --mut: var(--muted);
             box-sizing: border-box;
             padding-top: env(safe-area-inset-top, 0px);
             padding-bottom: env(safe-area-inset-bottom, 0px)
@@ -445,7 +445,7 @@
             border-radius: 14px;
             overflow: hidden;
             display: block;
-            background: #f1f5f9
+            background: var(--stone)
         }
 
         .rev .shot img {
@@ -464,7 +464,7 @@
         }
 
         .rev .meta span {
-            color: #f5a300;
+            color: var(--cocoa);
             letter-spacing: 2px
         }
 
@@ -742,7 +742,7 @@
         }
 
         .rt .stars {
-            color: #f5a300;
+            color: var(--cocoa);
             letter-spacing: 3px;
             font-size: 15px
         }
@@ -860,7 +860,7 @@
             right: 0;
             z-index: 70;
             height: 64px;
-            background: #007b9c;
+            background: var(--cocoa);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -950,16 +950,16 @@
             font-family: inherit;
             font-size: 13px;
             font-weight: 500;
-            color: #333;
+            color: var(--ink);
             border-radius: 7px;
             cursor: pointer;
             transition: background .15s
         }
 
-        .lang-dd button:hover { background: #f0f7f9 }
+        .lang-dd button:hover { background: var(--stone) }
 
         .lang-dd button.active {
-            background: #007b9c;
+            background: var(--cocoa);
             color: #fff;
             font-weight: 600
         }
@@ -1007,7 +1007,7 @@
             position: fixed;
             inset: 0;
             z-index: 90;
-            background: #137b9a;
+            background: var(--cocoa-hover);
             transform: translateY(-100%);
             transition: transform .5s cubic-bezier(.2, .8, .2, 1);
             overflow: auto
@@ -1052,12 +1052,8 @@
             font-weight: 400;
             letter-spacing: 0;
             text-transform: none;
-            color: #007b9c;
+            color: var(--cocoa);
             margin-bottom: 22px
-        }
-
-        section:not(#book) h2 {
-            display: none
         }
 
         section {
@@ -1101,7 +1097,7 @@
         .dinfo h1 {
             font-size: 20px;
             font-weight: 700;
-            color: #007b9c;
+            color: var(--cocoa);
             line-height: 1.2;
             letter-spacing: 0
         }
@@ -1111,7 +1107,7 @@
             gap: 12px;
             align-items: center;
             font-size: 15px;
-            color: #0a8fb5
+            color: var(--cocoa)
         }
 
         .dinfo p svg {
@@ -1121,11 +1117,11 @@
         }
 
         .dinfo p.g {
-            color: #3a9d23
+            color: var(--cocoa)
         }
 
         .dinfo p.o {
-            color: #f37121
+            color: var(--cocoa)
         }
 
         .pill {
@@ -1142,7 +1138,7 @@
 
         #quick {
             max-width: none;
-            background: #f2f2f2;
+            background: var(--stone);
             padding: 36px 28px;
             margin-top: 40px
         }
@@ -1164,7 +1160,7 @@
             display: grid;
             place-items: center;
             flex: none;
-            color: #007b9c
+            color: var(--cocoa)
         }
 
         .qr .ic svg {
@@ -1185,7 +1181,7 @@
         }
 
         .stat {
-            background: linear-gradient(135deg, #f37321, #fcb614);
+            background: linear-gradient(135deg, var(--cocoa), var(--cocoa-hover));
             border: 0;
             border-radius: 6px;
             box-shadow: 0 8px 18px rgba(0, 0, 0, .15);
@@ -1220,7 +1216,7 @@
         }
 
         .cert .ph {
-            border: 1.5px dashed #007b9c;
+            border: 1.5px dashed var(--cocoa);
             border-radius: 0
         }
 
@@ -1231,11 +1227,11 @@
         }
 
         .rev .meta {
-            color: #007b9c
+            color: var(--cocoa)
         }
 
         .cert.rt {
-            background: linear-gradient(135deg, #f37321, #fcb614)
+            background: linear-gradient(135deg, var(--cocoa), var(--cocoa-hover))
         }
 
         .cert.rt h3,
@@ -1259,7 +1255,7 @@
         }
 
         .svc {
-            background: linear-gradient(135deg, #007b9c, #22a3c5);
+            background: linear-gradient(135deg, var(--cocoa), var(--cocoa-hover));
             border: 0;
             border-radius: 6px;
             padding: 18px 16px;
@@ -1290,7 +1286,7 @@
 
         .svc.open .plus {
             background: #fff;
-            color: #007b9c
+            color: var(--cocoa)
         }
 
         .svc .svc-img {
@@ -1301,7 +1297,7 @@
 
         .cta {
             border-radius: 6px;
-            background: linear-gradient(135deg, #007b9c, #22a3c5)
+            background: linear-gradient(135deg, var(--cocoa), var(--cocoa-hover))
         }
 
         .cta .pill {
@@ -1310,7 +1306,7 @@
 
         .cta .pill.fill {
             background: #fff;
-            color: #007b9c
+            color: var(--cocoa)
         }
 
         .bar {
@@ -1319,7 +1315,7 @@
             bottom: 0;
             gap: 0;
             transform: none;
-            background: #007b9c;
+            background: var(--cocoa);
             padding: 8px 0 calc(8px + env(safe-area-inset-bottom, 0px))
         }
 
@@ -1378,28 +1374,28 @@
         }
 
         /* Clinic redesign */
-        :root { --ink: #102640; --blue: #006f73; --muted: #40576b; --line: #d5e8e9; }
-        body { font: 1rem/1.65 system-ui, sans-serif; background: #fbfefe; }
+        :root { --ink: var(--ink); --blue: var(--cocoa); --muted: var(--muted); --line: var(--line); }
+        body { font: 1rem/1.65 system-ui, sans-serif; background: var(--ivory); }
         body::after { display: none; }
         h1, h2, h3, .brand { font-family: Montserrat, system-ui, sans-serif; }
         section { width: min(1200px, 100%); padding: 72px clamp(20px, 5vw, 56px); }
         h2 { color: var(--ink); font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.13; }
-        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #007c85; outline-offset: 4px; }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--cocoa); outline-offset: 4px; }
         .site-top { background: #fff; border-bottom: 1px solid var(--line); }
         .primary { position: static; padding: 0; display: flex; gap: clamp(14px, 2vw, 32px); background: transparent; color: var(--ink); }
         .primary a:hover { color: var(--blue); }
         .site-top .header-book { display: inline-flex; }
         .pill { border-radius: 11px; font-size: .875rem; }
-        .pill.fill:hover { background: #00565e; }
-        .hero { width: 100%; max-width: none; display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: clamp(28px, 5vw, 78px); min-height: auto; padding: 120px max(5vw, calc((100vw - 1100px) / 2)) 68px; background: linear-gradient(125deg, #e8fff8, #effaff 60%, #d0f7fa); }
+        .pill.fill:hover { background: var(--cocoa); }
+        .hero { width: 100%; max-width: none; display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: clamp(28px, 5vw, 78px); min-height: auto; padding: 120px max(5vw, calc((100vw - 1100px) / 2)) 68px; background: linear-gradient(125deg, var(--stone), var(--stone) 60%, var(--stone)); }
         .hero h1 { font-size: clamp(3rem, 6.1vw, 6.4rem); line-height: 1.03; letter-spacing: -.065em; color: var(--ink); margin: 16px 0 20px; }
         .hero h1 em { color: var(--blue); font-style: normal; }
         .hero-copy h2 { font-size: clamp(1.1rem, 2vw, 1.55rem); margin-bottom: 12px; }
         .hero-copy h2 + p { max-width: 36rem; color: var(--muted); }
         .hero-kicker, .tag { color: var(--blue); font-size: .82rem; font-weight: 800; letter-spacing: .12em; }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
-        .hero .dcard { width: 100%; max-width: none; margin: 0; border: 1px solid #fff; box-shadow: 0 18px 46px #0f596218; }
-        .hero .photo { aspect-ratio: 2 / 1; background: linear-gradient(135deg, #9af1db, #bce8ff); }
+        .hero .dcard { width: 100%; max-width: none; margin: 0; border: 1px solid #fff; box-shadow: 0 18px 46px #503b2c20; }
+        .hero .photo { aspect-ratio: 2 / 1; background: linear-gradient(135deg, var(--stone), var(--stone)); }
         .hero .photo svg { width: clamp(55px, 9vw, 110px); }
         .hero .badge { animation: none; }
         .hero .dinfo h2 { font-size: clamp(1.35rem, 2.5vw, 2rem); margin: 0 0 12px; }
@@ -1410,14 +1406,14 @@
         .team article > div:last-child, #appointment { padding: clamp(18px, 4vw, 34px); }
         .team h3, #appointment h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); }
         .team p, .specialists { color: var(--muted); margin: 8px 0 16px; }
-        .clinic-placeholder, div.svc-img { display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; min-height: 145px; width: 100%; height: 100%; background: linear-gradient(135deg, #c4f7e9, #d6ebff); color: #185b65; font-weight: 700; font-size: .875rem; }
+        .clinic-placeholder, div.svc-img { display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; min-height: 145px; width: 100%; height: 100%; background: linear-gradient(135deg, var(--stone), var(--stone)); color: var(--cocoa); font-weight: 700; font-size: .875rem; }
         .clinic-placeholder span { font: 800 2.2rem Montserrat, system-ui, sans-serif; }
         #services .svc { border-color: var(--line); }
-        #book .cta { background: #103951; }
+        #book .cta { background: var(--blue); }
         #appointment { margin-top: 18px; }
         .booking-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
         .booking-fields label { display: grid; gap: 6px; font-weight: 650; }
-        .booking-fields input, .booking-fields select { width: 100%; min-width: 0; padding: 11px; border: 1px solid #9fbfc4; border-radius: 9px; background: #f7ffff; color: var(--ink); font: inherit; }
+        .booking-fields input, .booking-fields select { width: 100%; min-width: 0; padding: 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--stone); color: var(--ink); font: inherit; }
         @media (max-width: 980px) { .site-top .primary { display: none; } }
         @media (max-width: 680px) {
             html { scroll-padding-top: 84px; }
@@ -1432,26 +1428,71 @@
             .rv { opacity: 1; transform: none; }
         }
 
-        /* Bright clinic palette */
-        :root { --ink: #112442; --blue: #006a6e; --line: #bce9e9; }
-        body { background: #f7fffd; }
-        .hero { background: linear-gradient(115deg, #affff0 0%, #c5f6ff 55%, #c3d9ff 100%); }
-        .hero h1 em { color: #006667; }
-        .hero-kicker { color: #005d63; }
-        .hero .photo { background: linear-gradient(145deg, #4be8c2, #74dfff 60%, #a5bfff); }
-        .pill.fill { background: #27e7bd; border-color: #27e7bd; color: #102640; }
-        .pill.fill:hover { background: #80ffd9; border-color: #80ffd9; color: #102640; }
-        .hero-actions .pill:not(.fill) { background: #ffffffb8; }
-        #quick .qr:nth-child(1) { background: #b9f9df; }
-        #quick .qr:nth-child(2) { background: #c7efff; }
-        #quick .qr:nth-child(3) { background: #ffe6a3; }
-        .clinic-placeholder, div.svc-img { background: linear-gradient(135deg, #a8ffe0, #b9dcff); color: #12394f; }
-        .team article:nth-child(2) .clinic-placeholder { background: linear-gradient(135deg, #d3c5ff, #bdedff); }
-        #services .svc.open { background: #defbf7; }
-        #services .svc .plus { background: #b3f5e8; color: #00595b; }
-        #book .cta { background: linear-gradient(120deg, #164a7f, #00646c); }
-        #book .cta .pill.fill { background: #ffdb70; border-color: #ffdb70; color: #102640; }
-        #book .cta .pill.fill:hover { background: #ffecac; }
+        /* Warm clinic palette */
+        :root {
+            --ink: #292522;
+            --muted: #554c46;
+            --blue: #193858;
+            --cocoa: #795b4b;
+            --cocoa-hover: #634738;
+            --ivory: #f8f6f2;
+            --stone: #efe9e2;
+            --card: #fffdfa;
+            --line: #ded2c6;
+        }
+        body, html { background: var(--ivory); }
+        .site-top { background: var(--card); }
+        .brand, .hero h1 { color: var(--ink); }
+        .hero { background: linear-gradient(135deg, var(--ivory) 60%, #eae8e5); }
+        .hero h1 em, .tag, .hero-kicker { color: var(--cocoa); }
+        .hero-copy h2, section > h2 { color: var(--blue); }
+        .hero-copy .hero-kicker {
+            display: inline-block;
+            background: var(--stone);
+            border: 1px solid var(--line);
+            border-radius: 99px;
+            padding: 5px 13px;
+        }
+        .hero .dcard { background: var(--card); border-color: var(--line); box-shadow: 0 16px 35px #503b2c20; }
+        .hero .photo, .clinic-placeholder, div.svc-img { background: var(--stone); color: var(--cocoa); }
+        .hero .badge, .pill.fill, #book .cta .pill.fill { background: var(--cocoa); border-color: var(--cocoa); color: #fff; }
+        .pill.fill:hover, #book .cta .pill.fill:hover { background: var(--cocoa-hover); border-color: var(--cocoa-hover); color: #fff; }
+        .hero-actions .pill:not(.fill) { background: var(--card); border-color: var(--line); color: var(--blue); }
+        #quick .qr, .team article, #appointment { background: var(--card); border-color: var(--line); }
+        #services .svc.open, #services .svc .plus { background: var(--stone); color: var(--blue); }
+        #book .cta { background: var(--blue); }
+        .booking-fields input, .booking-fields select { background: var(--ivory); border-color: #a89384; }
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline-color: var(--cocoa); }
+
+        .site-top .lang-btn, .site-top .callbtn {
+            color: var(--cocoa);
+            background: var(--ivory);
+            border-color: var(--line);
+        }
+        .site-top .lang-btn:hover, .site-top .callbtn:hover { background: var(--stone); }
+        .site-top .burger i { background: var(--cocoa); }
+        .menu .brand, .menu :focus-visible, .bar :focus-visible, .cta :focus-visible {
+            color: #fff;
+            outline-color: #fff;
+        }
+        .hero .dinfo > h2, .hero-copy > h2, #doctors > h2, #reviews > h2, #services > h2,
+        #gallery h2 { display: block; }
+        #services .svc.open :is(.n, h3, .body p) { color: var(--ink); }
+        #services .svc .plus { border-color: var(--line); }
+        #services .svc div.svc-img { background: var(--card); color: var(--cocoa); }
+        #book .cta { background: var(--cocoa-hover); }
+        #book .cta .pill.fill { background: var(--ivory); border-color: var(--ivory); color: var(--cocoa-hover); }
+        #book .cta .pill.fill:hover { background: var(--stone); border-color: var(--stone); }
+        #book footer {
+            margin-top: 24px;
+            padding: 26px 18px;
+            border-radius: 16px;
+            border: 1px solid var(--line);
+            background: var(--stone);
+            color: var(--cocoa-hover);
+            font-size: .875rem;
+        }
+        #book footer a { text-underline-offset: .2em; }
     </style>
 </head>
 
