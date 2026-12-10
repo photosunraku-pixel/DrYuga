@@ -14,9 +14,9 @@
     --ink: #141413;
     --text: #3d3d3a;
     --muted: #6c6a64;
-    --coral: #cc785c;
-    --coral-active: #a9583e;
-    --deep: #87442f;
+    --accent: #826559;
+    --accent-active: #6b5045;
+    --deep: #6b5045;
     --paper: #faf9f5;
     --sand: #f5f0e8;
     --portrait: #e8e0d2;
@@ -39,7 +39,7 @@ h3 { font-size: 1.25rem; }
 p { margin: 0; }
 p + p { margin-top: 1.3rem; }
 a { color: inherit; }
-a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #446d99; outline-offset: 4px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--deep); outline-offset: 4px; }
 .wrap { width: min(1216px, calc(100% - 48px)); margin-inline: auto; }
 .section { padding: clamp(55px, 7vw, 96px) 0; border-top: 1px solid var(--border); }
 .skip { position: fixed; z-index: 5; top: 12px; left: 12px; padding: 10px; background: var(--white); transform: translateY(-180%); }
@@ -47,12 +47,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .header { position: sticky; z-index: 4; top: 0; background: var(--paper); border-bottom: 1px solid var(--border); }
 .header-layout { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.brand-logo { display: block; flex: none; width: auto; height: clamp(40px, 4vw, 52px); }
 .brand strong { font: 800 clamp(1rem, 2vw, 1.33rem)/1.2 var(--heading); }
 .brand-meta { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; font-size: .8rem; color: var(--text); }
 .brand-meta b { padding: 0 7px; border-radius: 5px; background: var(--sand); border: 1px solid var(--border); text-transform: uppercase; letter-spacing: .035em; color: var(--deep); }
-.crest { flex: none; display: grid; align-content: center; justify-items: center; width: 64px; height: 64px; border: 7px solid var(--white); border-radius: 50%; outline: 1px solid var(--border); outline-offset: -1px; background: var(--deep); color: white; box-shadow: inset 0 0 0 2px var(--deep), inset 0 0 0 3px #e5d9ce; }
-.crest svg { width: 25px; height: 25px; }
-.crest small { font-size: .43rem; font-weight: 700; letter-spacing: .06em; }
 .nav { display: flex; gap: clamp(15px, 2vw, 30px); color: var(--text); }
 .nav a { text-decoration: none; font-size: .94rem; }
 .nav a:hover, .footer a:hover { text-decoration: underline; text-underline-offset: .22em; }
@@ -83,8 +81,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .trust-grid article { display: flex; gap: 15px; padding: 16px; border-radius: 16px; border: 1px solid #ffffff20; background: #ffffff0d; }
 .trust-grid h3 { font-size: 1rem; }
 .trust-grid p { color: #e3d9d0; font-size: .875rem; margin-top: 6px; }
-.icon { flex: none; width: 54px; height: 54px; display: inline-grid; place-items: center; border-radius: 15px; color: var(--deep); background: var(--sand); font-size: 1.55rem; line-height: 1; }
-.trust-grid .icon { width: 47px; height: 47px; background: var(--deep); color: white; border-radius: 12px; }
 .heritage, .booking { background: var(--sand); }
 .heritage-grid { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(28px, 4vw, 48px); align-items: center; }
 .heritage-card { padding: clamp(24px, 3vw, 40px); background: var(--white); border: 1px solid var(--border); border-radius: 25px; box-shadow: var(--shadow); }
@@ -102,15 +98,12 @@ cite { display: block; font-weight: 700; font-style: normal; }
 .section-heading > p:last-child { color: var(--text); font-size: 1.15rem; }
 .treatment-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
 .treatment { display: flex; flex-direction: column; min-height: 295px; padding: 28px; background: var(--white); border: 1px solid var(--border); border-radius: 17px; box-shadow: 0 2px 3px #33221808; }
-.treatment:first-child .icon { color: white; background: var(--deep); }
 .treatment h3 { margin: 22px 0 9px; }
 .treatment p { color: var(--text); font-size: .96rem; margin-bottom: 12px; }
 .treatment > a { margin-top: auto; padding-top: 12px; font-weight: 700; font-size: .9rem; color: var(--deep); text-decoration: none; }
 .treatment > a:hover { text-decoration: underline; }
 .treatment > a span { margin-left: 8px; }
 details summary { cursor: pointer; font-weight: 700; }
-.sample { margin-bottom: 5px; color: var(--text); font-size: .85rem; }
-.sample img, .gallery img { display: block; width: 100%; height: 160px; object-fit: cover; margin-top: 12px; border-radius: 10px; }
 .gallery { margin-top: 26px; color: var(--deep); }
 .gallery > div { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); }
 figure { margin: 0; }
@@ -131,15 +124,15 @@ figcaption { font-size: .86rem; margin-top: 5px; }
 .portrait-tags { position: absolute; bottom: 14px; left: 16px; right: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; }
 .portrait-tags span { border-radius: 8px; background: var(--white); color: var(--ink); padding: 4px 10px; font-size: .77rem; font-weight: 700; }
 .portrait-tags span + span { color: white; background: var(--deep); }
-.doctor-copy { flex: 1; display: flex; flex-direction: column; padding: clamp(22px, 3vw, 32px); }
+.doctor-copy { flex: 1; display: flex; flex-direction: column; padding: 24px; }
 .doctor-copy h3 { font-size: 1.48rem; margin-bottom: 5px; }
 .doctor-copy .overline { letter-spacing: .035em; }
 .doctor-copy > p:not(.overline) { color: var(--text); margin: 15px 0; font-size: .96rem; }
 .skills { list-style: none; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 0 24px; margin: 5px 0 10px; }
 .skills li { background: var(--sand); border-radius: 25px; padding: 3px 12px; color: var(--deep); font-size: .8rem; font-weight: 700; }
 .doctor-copy .button { margin-top: auto; }
-.doctor:nth-child(2) .button { background: var(--coral); color: var(--ink); }
-.doctor:nth-child(2) .button:hover { background: var(--coral-active); color: var(--paper); }
+.doctor:nth-child(2) .button { background: var(--accent); color: var(--paper); }
+.doctor:nth-child(2) .button:hover { background: var(--accent-active); color: var(--paper); }
 .visiting { display: flex; align-items: center; gap: 16px; margin-top: 40px; padding: 24px; border-radius: 16px; border: 1px solid var(--border); background: var(--white); }
 .visiting h3 { font-size: 1rem; }
 .visiting p { margin-top: 5px; color: var(--text); font-size: .95rem; }
@@ -175,8 +168,6 @@ form .button { width: 100%; }
     .wrap { width: calc(100% - 32px); }
     .header-layout { min-height: 70px; gap: 12px; }
     .brand-meta i, .nav-book { display: none; }
-    .crest { width: 48px; height: 48px; border-width: 4px; }
-    .crest svg { width: 20px; height: 20px; }
     .heritage-grid, .booking-grid { grid-template-columns: 1fr; }
     .hero { padding-top: 42px; }
     .hero-copy > p:not(.trust-pill) { font-size: 1.02rem; }
@@ -198,8 +189,6 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -.02em; }
 h2 { font-size: clamp(2.15rem, 4vw, 3rem); line-height: 1.05; }
 .brand strong { font-weight: 600; }
 .header-layout { min-height: 64px; }
-.crest { width: 44px; height: 44px; border: 1px solid var(--border); outline: none; box-shadow: none; background: var(--card); color: var(--deep); }
-.crest svg { width: 21px; height: 21px; }
 .hero { padding: clamp(50px, 8vw, 96px) 0; background: var(--paper); }
 .hero-copy { max-width: 48rem; margin-inline: auto; text-align: center; }
 .hero-copy .actions, .hero-checks { justify-content: center; }
@@ -208,28 +197,26 @@ h2 { font-size: clamp(2.15rem, 4vw, 3rem); line-height: 1.05; }
 .hero h2 { font: 500 clamp(1.12rem, 2vw, 1.4rem)/1.35 var(--body); letter-spacing: -.02em; margin: 19px auto 0; }
 .hero-copy > p:not(.trust-pill) { max-width: 55ch; margin-inline: auto; font-size: 1rem; }
 .trust-pill, .skills li { background: var(--card); color: var(--text); }
-.button { min-height: 44px; border-radius: 8px; padding: 12px 20px; background: var(--coral); color: var(--ink); font-weight: 600; }
-.button:hover, .button:active { background: var(--coral-active); color: var(--paper); }
+.button { min-height: 44px; border-radius: 8px; padding: 12px 20px; background: var(--accent); color: var(--paper); font-weight: 600; }
+.button:hover, .button:active { background: var(--accent-active); color: var(--paper); }
 .button.light { background: var(--paper); border-color: var(--border); color: var(--ink); }
 .button.light:hover { background: var(--card); }
 .button.small { min-height: 40px; }
 .trust-band, .footer { background: var(--dark); color: var(--paper); }
 .trust-grid article { background: var(--dark-elevated); border-radius: 12px; }
 .trust-grid h3 { font: 500 1rem/1.4 var(--body); letter-spacing: 0; }
-.trust-grid .icon { background: var(--dark); color: var(--paper); }
 .trust-grid p, .footer p, .footer a, .footer-bottom { color: var(--on-dark-soft); }
 .heritage-card, .treatment, .doctor, .visiting, .booking-grid { border-radius: 12px; box-shadow: none; }
 .heritage-card, .treatment, .doctor, .visiting { background: var(--card); }
 .treatment { padding: 32px; }
 .treatment h3, .visiting h3 { font: 600 1.125rem/1.35 var(--body); letter-spacing: -.02em; }
-.treatment .icon, .treatment:first-child .icon { background: var(--sand); color: var(--deep); }
 .doctor-copy h3 { font-size: 2rem; }
 .doctor:nth-child(2) .badge { background: var(--dark); }
-.booking-intro { background: var(--coral); color: var(--ink); }
+.booking-intro { background: var(--accent); color: var(--paper); }
 .booking-intro .badge { background: var(--paper); color: var(--ink); }
 .fields input, .fields select { border-radius: 8px; padding-inline: 14px; }
 :where(a, button, summary, input, select):focus-visible { outline-color: var(--deep); }
-.footer :focus-visible { outline-color: var(--coral); }
+.footer :focus-visible { outline-color: var(--accent); }
 .footer { padding-block: 64px 24px; }
 @media (max-width: 900px) {
     .treatment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -255,8 +242,6 @@ h2 { font-size: clamp(2.15rem, 4vw, 3rem); line-height: 1.05; }
     width: min(100%, 390px);
     height: auto;
     justify-self: center;
-    filter: brightness(1.025);
-    mix-blend-mode: multiply;
 }
 @media (min-width: 761px) {
     .hero-copy { margin-inline: 0; text-align: left; }
@@ -281,49 +266,228 @@ h2 { font-size: clamp(2.15rem, 4vw, 3rem); line-height: 1.05; }
 }
 .location-card iframe { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; border: 0; }
 .location-action { padding: 16px; text-align: center; }
+
+/* Clinic layout and typography */
+:root { --body: Inter, system-ui, sans-serif; --focus: var(--deep); }
+h1, h2, h3 { font-weight: 500; }
+.section { padding-block: clamp(48px, 7vw, 88px); }
+.section-heading { max-width: 48rem; margin: 0 0 clamp(24px, 4vw, 48px); text-align: left; }
+.section-heading h2 { margin: 0 0 12px; }
+.section-heading > p:last-child { font-size: 1rem; }
+.trust-pill, .overline {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: 500 .875rem/1.5 var(--body);
+    text-transform: none;
+    letter-spacing: 0;
+}
+.hero h1 { max-width: 12ch; margin-block: 12px 0; }
+.hero-copy > p:not(.trust-pill) { margin-top: 20px; }
+.hero-layout { gap: clamp(24px, 5vw, 72px); }
+.hero-logo { width: min(100%, 344px); }
+.brand-meta b { padding: 0; border: 0; background: transparent; text-transform: none; letter-spacing: 0; }
+.brand-meta i { font-style: normal; }
+.trust-band { padding-block: 32px; }
+.trust-grid { gap: 24px; }
+.trust-grid article { padding: 0 0 0 16px; border: 0; border-left: 1px solid #ffffff30; border-radius: 0; background: transparent; }
+.treatment-grid { gap: 24px; }
+.treatment { min-height: 0; padding: 24px; }
+.treatment-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+.treatment h3 { margin: 0 0 8px; letter-spacing: 0; }
+.treatment p { margin-bottom: 16px; }
+.treatment > a { align-self: flex-start; text-decoration: underline; text-underline-offset: 4px; }
+.team-grid { gap: 24px; }
+.visiting { margin-top: 24px; }
+.booking-intro { background: var(--dark); color: var(--paper); }
+.booking-intro h2 { margin-top: 0; }
+.booking-intro a:focus-visible, .trust-band :focus-visible { outline-color: var(--accent); }
+.location-grid { margin-inline: 0; }
+#location .wrap { max-width: 640px; }
+:where(a, button, summary, input, select):focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.footer :focus-visible { outline-color: var(--accent); }
+@media (max-width: 760px) {
+    .hero-layout {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        align-items: start;
+        gap: 12px clamp(8px, 3vw, 24px);
+    }
+    .hero-copy { display: contents; }
+    .hero-copy .trust-pill { grid-area: 1 / 1; align-self: end; }
+    .hero-copy h1 { grid-area: 2 / 1; margin: 0; }
+    .hero-copy > p:not(.trust-pill) { grid-area: 3 / 1 / auto / -1; margin: 8px 0 0; }
+    .hero-copy .actions { grid-area: 4 / 1 / auto / -1; justify-content: flex-start; margin-top: 12px; }
+    .hero-logo {
+        grid-area: 1 / 2 / 3 / 3;
+        align-self: center;
+        width: min(100%, 200px);
+    }
+}
+
+#testimonials .section-heading { max-width: 880px; margin-inline: auto; }
+.testimonial-grid {
+    --review-gap: 24px;
+    max-width: 880px;
+    margin-inline: auto;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 2 * var(--review-gap)) / 3);
+    gap: var(--review-gap);
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-block: 12px 20px;
+}
+.testimonial {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 483px;
+    gap: 12px;
+    margin: 0;
+    padding: 20px;
+    color: #fff;
+    scroll-snap-align: start;
+}
+.testimonial::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 4px;
+    border-radius: 8px;
+    background: var(--accent);
+    box-shadow: 0 8px 14px #35231d24;
+}
+.testimonial:nth-child(3n + 1)::before { rotate: -1deg; }
+
+.testimonial:nth-child(3n)::before { rotate: 1deg; }
+.testimonial[aria-current="true"]::before {
+    inset: 0;
+    rotate: 0deg;
+    background: var(--accent-active);
+    box-shadow: 0 10px 18px #35231d40;
+}
+.testimonial-rating { order: -1; letter-spacing: .15em; }
+.testimonial blockquote {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #ffffff80 transparent;
+    padding: 0 4px 0 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: .9375rem;
+    line-height: 1.6;
+    font-style: normal;
+}
+.testimonial blockquote p + p { margin-top: 12px; }
+.testimonial figcaption {
+    display: grid;
+    gap: 4px;
+    margin: auto 0 0;
+    padding-top: 14px;
+    border-top: 1px solid #ffffff70;
+    font-size: .9375rem;
+}
+.testimonial figcaption strong { font-size: 1rem; font-weight: 800; }
+.testimonial blockquote:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.testimonial figcaption span { font-size: .8125rem; }
+.testimonial-controls:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; }
+.review-pages { display: flex; align-items: center; gap: 2px; }
+.review-page {
+    display: grid;
+    place-items: center;
+    width: 13px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+.review-page::before { content: ''; width: 6px; height: 6px; border-radius: 99px; background: #d8cbbf; }
+.review-page[aria-current="true"] { width: 25px; }
+.review-page[aria-current="true"]::before { width: 22px; background: #193858; }
+.review-arrow {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #193858;
+    color: #fff;
+    font: 500 1.35rem/1 var(--body);
+    cursor: pointer;
+}
+.review-arrow:not(:disabled):hover { background: #24486e; }
+.review-arrow:disabled { opacity: .45; cursor: default; }
+@media (max-width: 760px) {
+    .testimonial-grid { max-width: 320px; grid-auto-columns: 100%; }
+    #testimonials .section-heading { max-width: 320px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .testimonial-grid { scroll-behavior: auto; }
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="wrap header-layout">
-    <a class="brand" href="#home"><span class="crest" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7C10 2 4 7 6 14l4 12c1 3 3 2 4-1l1-5c.3-1 1.7-1 2 0l1 5c1 3 3 4 4 1l4-12c2-7-4-12-10-7Z"/><path d="M12 9c2 1.5 5 2 8 .5"/></svg><small>EST. 2000</small></span><span><strong>Sri Sai Dental Specialities</strong><span class="brand-meta"><b>Trusted Since 2000</b><i>• Your Smile Our Passion</i></span></span></a>
+    <a class="brand" href="#home"><img class="brand-logo" src="images/logo-transparent.png" alt="" width="1201" height="1310"><span><strong>Sri Sai Dental Specialities</strong><span class="brand-meta"><b>Trusted Since 2000</b><i>• Your Smile Our Passion</i></span></span></a>
     <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#treatments">Treatments</a><a href="#doctors">Doctors</a><a href="#location">Maps</a><a href="#contact">Contact</a><a href="#book">Book Appointment</a></nav></details>
     <nav class="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#treatments">Treatments</a><a href="#doctors">Doctors</a><a href="#location">Maps</a><a href="#contact">Contact</a></nav>
-    <a class="button nav-book" href="#book"><span aria-hidden="true">▣</span> Book Appointment</a>
+    <a class="button nav-book" href="#book">Book Appointment</a>
 </div></header>
 <main id="main">
 <section class="hero" id="home"><div class="wrap hero-layout">
     <div class="hero-copy">
-        <p class="trust-pill">★ &nbsp; Trusted Since 2000 • 25+ Years of Excellence &nbsp; ★</p>
-        <h1>Your Smile, <em>Our Passion.</em></h1>
-        <h2>Gentle &amp; Advanced Dental Care.</h2>
-        <p>For over two decades, <strong>Sri Sai Dental Specialities</strong> has provided compassionate, precise dental care, helping generations of families achieve healthy, confident smiles in a calm clinical environment.</p>
-        <div class="actions"><a class="button" href="#book">Book an Appointment <span aria-hidden="true">⟶</span></a><a class="button light" href="#treatments">Explore Treatments</a></div>
-        <ul class="hero-checks"><li>Gentle Dentistry</li><li>Sterilisation</li></ul>
+        <p class="trust-pill">Sri Sai Dental Specialities</p>
+        <h1>Family dentistry in Ballari</h1>
+        <p>Sri Sai Dental Specialities has cared for families since 2000, from routine checkups to restorative and specialist treatment.</p>
+        <div class="actions"><a class="button" href="#book">Book an Appointment</a><a class="button light" href="#treatments">Explore Treatments</a></div>
     </div>
-    <img class="hero-logo" src="images/logo.jpeg" alt="Sri Sai Dental Specialities logo" width="996" height="1086">
+    <img class="hero-logo" src="images/logo-transparent.png" alt="Sri Sai Dental Specialities logo" width="1201" height="1310">
 </div></section>
-<section class="trust-band" aria-label="Clinic standards"><div class="wrap trust-grid"><article><span class="icon" aria-hidden="true">◷</span><div><h3>Trusted Since 2000</h3><p>Over 25 years of dedicated family dental care and community trust.</p></div></article><article><span class="icon" aria-hidden="true">◇</span><div><h3>Sterlisation</h3><p>Autoclave sterlisation for all reusable dental instruments. Instruments undergo ultrasonic cleaning followed by high-pressure vacuum steam sterilisation at 134°C.</p></div></article><article><span class="icon" aria-hidden="true">ϟ</span><div><h3>Painless Digital Dentistry</h3><p>Modern rotary endodontics, intraoral cameras, and low-dose imaging.</p></div></article><article><span class="icon" aria-hidden="true">♧</span><div><h3>Multi-Speciality Care</h3><p>Dental care under one roof for children, adults, and seniors.</p></div></article></div></section>
+<section class="trust-band" aria-label="Clinic standards"><div class="wrap trust-grid"><article><div><h3>Trusted Since 2000</h3><p>Over 25 years of dedicated family dental care and community trust.</p></div></article><article><div><h3>Sterilisation</h3><p>Autoclave sterilisation for all reusable dental instruments. Instruments undergo ultrasonic cleaning followed by high-pressure vacuum steam sterilisation at 134°C.</p></div></article><article><div><h3>Painless Digital Dentistry</h3><p>Modern rotary endodontics, intraoral cameras, and low-dose imaging.</p></div></article><article><div><h3>Multi-Speciality Care</h3><p>Dental care under one roof for children, adults, and seniors.</p></div></article></div></section>
 <section class="section heritage" id="about"><div class="wrap heritage-grid">
     <article class="heritage-card"><p class="overline">Established in 2000</p><h3>Your Smile Our Passion</h3><ul class="heritage-list">
         <li><strong>25+ Years of Proven Clinical Trust</strong><span>Serving families across generations with honest diagnoses and ethical treatment plans.</span></li>
         <li><strong>Modern Ergonomic Operatories</strong><span>Designed for patient comfort with quiet instruments and intraoral visuals.</span></li>
         <li><strong>Transparent &amp; Unhurried Consultations</strong><span>We explain your options clearly so you can make informed decisions.</span></li>
     </ul><blockquote>“Since opening our doors in 2000, our mission has never changed: treat every patient like family, preserve natural teeth with precision, and make every smile healthier and brighter.”<cite>— Dr. Y. Ugandhar, Chief Doctor &amp; Proprietor</cite></blockquote></article>
-    <div><p class="overline">Our Heritage • Trusted Since 2000</p><h2>Over Two Decades of Compassionate Dental Excellence.</h2>
+    <div><h2>Caring for Ballari families since 2000</h2>
     <p>Founded in <strong>2000, Sri Sai Dental Specialities</strong> has grown into a trusted clinic for comprehensive oral healthcare. Guided by our motto, <em>“Your Smile Our Passion,”</em> we blend clinical experience with modern dental technology.</p>
     <p>Whether you’re visiting for a preventive checkup, relief from tooth pain, or restoration with dental implants or clear aligners, we aim to make each visit calm and comfortable.</p>
     <div class="actions"><a class="button" href="#book">Schedule Your Visit</a><a class="button light" href="#hours">View Clinic Timings</a></div></div>
 </div></section>
 <section class="section" id="treatments"><div class="wrap">
-    <div class="section-heading"><p class="overline">Comprehensive Specialities</p><h2>Specialized Dental Treatments</h2><p>Evidence-based dental care tailored to your comfort. Choose a treatment to request a consultation.</p></div>
-    <div class="treatment-grid"><article class="treatment"><span class="icon" aria-hidden="true">♧</span><h3>Root Canal Treatment</h3><p>Rotary endodontics and electronic apex locators help preserve infected natural teeth, with care tailored to your comfort.</p><details class="sample"><summary>View treatment image</summary><img src="images/rct.jpg" alt="Root Canal Treatment" loading="lazy"></details><a href="#book" data-treatment="Root Canal Treatment">Book This Treatment <span aria-hidden="true">›</span></a></article>
-<article class="treatment"><span class="icon" aria-hidden="true">⊕</span><h3>Dental Implants</h3><p>Titanium and zirconia implant options replace missing teeth and help restore chewing function.</p><details class="sample"><summary>View treatment image</summary><img src="images/dental-implant.jpg" alt="Dental Implants" loading="lazy"></details><a href="#book" data-treatment="Dental Implants">Book This Treatment <span aria-hidden="true">›</span></a></article>
-<article class="treatment"><span class="icon" aria-hidden="true">≋</span><h3>Orthodontics &amp; Clear Aligners</h3><p>Clear aligners, ceramic braces, and self-ligating braces are available to help straighten your smile.</p><a href="#book" data-treatment="Orthodontics &amp; Clear Aligners">Book This Treatment <span aria-hidden="true">›</span></a></article>
-<article class="treatment"><span class="icon" aria-hidden="true">✧</span><h3>Cosmetic Smile Design</h3><p>Porcelain veneers, teeth whitening, and aesthetic bonding tailored to your natural smile.</p><details class="sample"><summary>View treatment image</summary><img src="images/teethwhitening.jpeg" alt="Cosmetic Smile Design" loading="lazy"></details><a href="#book" data-treatment="Cosmetic Smile Design">Book This Treatment <span aria-hidden="true">›</span></a></article>
-<article class="treatment"><span class="icon" aria-hidden="true">☺</span><h3>Pediatric Dentistry</h3><p>Gentle visits for children, including fluoride protection, fillings, and preventive sealants.</p><a href="#book" data-treatment="Pediatric Dentistry">Book This Treatment <span aria-hidden="true">›</span></a></article>
-<article class="treatment"><span class="icon" aria-hidden="true">▤</span><h3>Wisdom Tooth &amp; Oral Surgery</h3><p>Removal of impacted wisdom teeth and minor oral surgery, with guidance for recovery.</p><details class="sample"><summary>View treatment image</summary><img src="images/extraction.png" alt="Wisdom Tooth &amp; Oral Surgery" loading="lazy"></details><a href="#book" data-treatment="Wisdom Tooth &amp; Oral Surgery">Book This Treatment <span aria-hidden="true">›</span></a></article></div>
-    <details class="gallery"><summary>Browse all original treatment images</summary><div><figure><img class="svc-img" src="images/teethwhitening.jpeg" alt="Teeth Whitening" loading="lazy"><figcaption>Teeth Whitening</figcaption></figure>
+    <div class="section-heading"><h2>Dental treatments</h2><p>Explore our services and choose a treatment to request a consultation.</p></div>
+    <div class="treatment-grid"><article class="treatment">
+        <img class="treatment-photo" src="images/rct.jpg" alt="Root Canal Treatment" loading="lazy"><h3>Root Canal Treatment</h3><p>Rotary endodontics and electronic apex locators help preserve infected natural teeth, with care tailored to your comfort.</p><a href="#book" data-treatment="Root Canal Treatment">Book this treatment</a></article>
+<article class="treatment">
+        <img class="treatment-photo" src="images/dental-implant.jpg" alt="Dental Implants" loading="lazy"><h3>Dental Implants</h3><p>Titanium and zirconia implant options replace missing teeth and help restore chewing function.</p><a href="#book" data-treatment="Dental Implants">Book this treatment</a></article>
+<article class="treatment"><h3>Orthodontics &amp; Clear Aligners</h3><p>Clear aligners, ceramic braces, and self-ligating braces are available to help straighten your smile.</p><a href="#book" data-treatment="Orthodontics &amp; Clear Aligners">Book this treatment</a></article>
+<article class="treatment">
+        <img class="treatment-photo" src="images/teethwhitening.jpeg" alt="Cosmetic Smile Design" loading="lazy"><h3>Cosmetic Smile Design</h3><p>Porcelain veneers, teeth whitening, and aesthetic bonding tailored to your natural smile.</p><a href="#book" data-treatment="Cosmetic Smile Design">Book this treatment</a></article>
+<article class="treatment"><h3>Pediatric Dentistry</h3><p>Gentle visits for children, including fluoride protection, fillings, and preventive sealants.</p><a href="#book" data-treatment="Pediatric Dentistry">Book this treatment</a></article>
+<article class="treatment">
+        <img class="treatment-photo" src="images/extraction.png" alt="Wisdom Tooth &amp; Oral Surgery" loading="lazy"><h3>Wisdom Tooth &amp; Oral Surgery</h3><p>Removal of impacted wisdom teeth and minor oral surgery, with guidance for recovery.</p><a href="#book" data-treatment="Wisdom Tooth &amp; Oral Surgery">Book this treatment</a></article></div>
+    <details class="gallery"><summary>More treatment photos</summary><div><figure><img class="svc-img" src="images/teethwhitening.jpeg" alt="Teeth Whitening" loading="lazy"><figcaption>Teeth Whitening</figcaption></figure>
 <figure><img class="svc-img"
                         src="images/bonding.png" alt="Bonding" loading="lazy"><figcaption>Bonding</figcaption></figure>
 <figure><img class="svc-img"
@@ -347,25 +511,125 @@ h2 { font-size: clamp(2.15rem, 4vw, 3rem); line-height: 1.05; }
                         alt="Zirconia / Ceramic Crown &amp; Bridge Work" loading="lazy"><figcaption>Zirconia / Ceramic Crown &amp; Bridge Work</figcaption></figure></div></details>
 </div></section>
 <section class="section heritage" id="doctors"><div class="wrap team-wrap">
-    <div class="section-heading"><p class="overline">Dedicated Resident Clinical Team</p><h2>Meet Our Doctors</h2><p>Personal, consistent dental care from our resident doctors, with visiting specialists available by appointment.</p></div>
+    <div class="section-heading"><h2>Meet our doctors</h2><p>Personal, consistent dental care from our resident doctors, with visiting specialists available by appointment.</p></div>
     <div class="team-grid"><article class="doctor"><div class="portrait">
         <img src="images/WhatsApp%20Image%202026-12-10%20at%209.15.30%20AM.jpeg" width="1200" height="1600" alt="Dr. Y. Ugandhar" loading="lazy">
         <span class="badge">Chief Doctor &amp; Proprietor</span>
         <div class="portrait-tags"><span>KSDC Reg. No. 5214A</span><span>Trusted Since 2000</span></div>
     </div><div class="doctor-copy"><h3>Dr. Y. Ugandhar</h3><p class="overline">Chief Doctor &amp; Proprietor • 25+ Years Experience</p><p>Founding Chief Doctor of Sri Sai Dental Specialities since 2000, Dr. Y. Ugandhar brings over two and a half decades of experience in restorative dentistry, precision endodontics, and full-mouth rehabilitation.</p>
     <ul class="skills"><li>Comprehensive Restorative Care</li><li>Endodontics</li><li>Full-Mouth Rehabilitation</li></ul>
-    <a class="button" href="#book" data-doctor="Dr. Y. Ugandhar">Consult with Dr. Y. Ugandhar <span aria-hidden="true">›</span></a></div></article>
+    <a class="button" href="#book" data-doctor="Dr. Y. Ugandhar">Consult with Dr. Y. Ugandhar</a></div></article>
 <article class="doctor"><div class="portrait">
         <img src="images/WhatsApp%20Image%202026-12-10%20at%209.15.31%20AM.jpeg" width="1600" height="1200" alt="Dr. Y. Sridevi" loading="lazy">
         <span class="badge">Resident Family Dentist</span>
         <div class="portrait-tags"><span>Full-Time Resident Care</span><span>Gentle Family Dentistry</span></div>
     </div><div class="doctor-copy"><h3>Dr. Y. Sridevi</h3><p class="overline">Resident Family Dentist</p><p>Dr. Y. Sridevi provides empathetic oral care for every generation, with a focus on preventive family dentistry, gentle pediatric care, natural-looking cosmetic restorations, and routine checkups.</p>
     <ul class="skills"><li>Preventive Family Dentistry</li><li>Gentle Pediatric Care</li><li>Cosmetic Restorations</li><li>Routine Checkups</li></ul>
-    <a class="button" href="#book" data-doctor="Dr. Y. Sridevi">Consult with Dr. Y. Sridevi <span aria-hidden="true">›</span></a></div></article></div>
-    <article class="visiting"><span class="icon" aria-hidden="true">♧</span><div><h3>Visiting Specialist Consultants Available by Appointment</h3><p>We work with visiting implantologists, orthodontists, and oral and maxillofacial surgeons, including Dr. Prasanth Reddy.</p></div><a class="button light" href="#book" data-doctor="Visiting specialist">Request Specialist Slot</a></article>
+    <a class="button" href="#book" data-doctor="Dr. Y. Sridevi">Consult with Dr. Y. Sridevi</a></div></article></div>
+    <article class="visiting"><div><h3>Visiting Specialist Consultants Available by Appointment</h3><p>We work with visiting implantologists, orthodontists, and oral and maxillofacial surgeons, including Dr. Prasanth Reddy.</p></div><a class="button light" href="#book" data-doctor="Visiting specialist">Request Specialist Slot</a></article>
 </div></section>
+<section class="section" id="testimonials" aria-labelledby="testimonials-heading">
+    <div class="wrap">
+        <div class="section-heading"><h2 id="testimonials-heading">Trusted by patients</h2></div>
+        <div class="testimonial-grid" id="review-track" tabindex="0" role="region" aria-label="Scrollable patient reviews">
+            <figure class="testimonial">
+                <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                <blockquote tabindex="0" aria-label="Review text">
+                    <p>I recently got my tooth bridge treatment done at Sai Dental Clinic, and I’m extremely satisfied with the entire experience. Dr. Y. Yugandar sir explained the procedure in detail, made me feel comfortable at every step, and ensured the …</p>
+                </blockquote>
+                <figcaption><strong>Suma M</strong><span>Google review</span></figcaption>
+            </figure>
+            <figure class="testimonial">
+                <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                <blockquote tabindex="0" aria-label="Review text">
+                    <p>I want to sri sai dental specialities for my front teeth cosmatic treatment  dr yugandhar sir done zirconia crown which look like natural teeth  clinic is hygenic, no rush, dr is friendly explained treatment</p>
+                    <p>I recommend for dental treatment with Dr. Yugandhar sir</p>
+                </blockquote>
+                <figcaption><strong>Sri Sai Krishna Y</strong><span>Google review</span></figcaption>
+            </figure>
+            <figure class="testimonial">
+                <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                <blockquote tabindex="0" aria-label="Review text">
+                    <p>Excellent Doctors with very good experience..... Been for a treatment for my Son 7 yrs old for root canal. Pediatrics Dental and Dental Doctor both are very well knowledge in Dental. Very well taken care, good hygiene maintained. …</p>
+                </blockquote>
+                <figcaption><strong>Deepak R</strong><span>Google review</span></figcaption>
+            </figure>
+            <figure class="testimonial">
+                <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                <blockquote tabindex="0" aria-label="Review text">
+                    <p>Sri Sai dental specialities ballary is clean and neet hygienic no crowd , Dr.y  ugandhar  sir is approachable any time gives correct openion , my went for my front teeth specing given aligners my treatment is going on well thank u</p>
+                </blockquote>
+                <figcaption><strong>Yerukula Vannesh</strong><span>Google review</span></figcaption>
+            </figure>
+            <figure class="testimonial">
+                <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                <blockquote tabindex="0" aria-label="Review text">
+                    <p>Dr y ugandhar  dental expert having 26 years of experience in dental practice  at sri sai dental specialities is a gift for human kind giving his valuable services at BELLARI Karnataka. He is personality of hard work with optimum importance to ethics in dental practice done RCT with ceramic crown  came good</p>
+                </blockquote>
+                <figcaption><strong>Seera Amarnath</strong><span>Google review</span></figcaption>
+            </figure>
+            <figure class="testimonial">
+                <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                <blockquote tabindex="0" aria-label="Review text">
+                    <p>I recently visited Sri Sai Dental Specialists for a Root Canal Treatment and scaling  treatment I am highly satisfied with the experience.</p>
+                    <p>The doctors are truly skilled, professional, and make you feel completely at ease throughout the procedure. Both the RCT and scaling were done with great care, minimizing any discomfort. Overall, the clinic provides excellent service, maintains high standards of hygiene, and treats patients with a very supportive attitude.</p>
+                    <p>If you are looking for reliable and quality dental treatment, I definitely recommend this clinic!</p>
+                </blockquote>
+                <figcaption><strong>hariprasad hb</strong><span>Google review</span></figcaption>
+            </figure>
+            <figure class="testimonial">
+                <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                <blockquote tabindex="0" aria-label="Review text">
+                    <p>I had my braces treatment here, and the results met my expectations. The doctors and staff were approachable, friendly, and supportive throughout the entire process. Overall, I had a positive experience and would recommend this clinic.</p>
+                </blockquote>
+                <figcaption><strong>Spandana G</strong><span>Google review</span></figcaption>
+            </figure>
+            <figure class="testimonial">
+                <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                <blockquote tabindex="0" aria-label="Review text">
+                    <p>Great experience! The dental filling and laser treatment were quick, painless, and professionally done. The staff was friendly, and the dentist made me feel comfortable throughout. Highly recommend in Ballari!</p>
+                </blockquote>
+                <figcaption><strong>Kashi Vishwanath</strong><span>Google review</span></figcaption>
+            </figure>
+            <figure class="testimonial">
+                <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                <blockquote tabindex="0" aria-label="Review text">
+                    <p>The doctor was professional, explained the procedure clearly, and ensured the treatment was comfortable. Had a good experience with scaling and cap fixing. Highly recommended!</p>
+                </blockquote>
+                <figcaption><strong>dushyanth boyapati</strong><span>Google review</span></figcaption>
+            </figure>
+            <figure class="testimonial">
+                <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                <blockquote tabindex="0" aria-label="Review text">
+                    <p>I am happy with the dental services at this clinic, though I moved to UK, I take regular checkups from Sri Sai clinic.</p>
+                    <p>I&#x27;m referring my family and friends too.</p>
+                </blockquote>
+                <figcaption><strong>SUMALATHA P</strong><span>Google review</span></figcaption>
+            </figure>
+            <figure class="testimonial">
+                <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                <blockquote tabindex="0" aria-label="Review text">
+                    <p>I visited Dr Ugandhar sir clinic for my dental problem sir is a very experience person  and has done a very good dental treatment for me is very good dentist</p>
+                </blockquote>
+                <figcaption><strong>SRIKANTH SURYADEVARE</strong><span>Google review</span></figcaption>
+            </figure>
+            <figure class="testimonial">
+                <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+                <blockquote tabindex="0" aria-label="Review text">
+                    <p>Got my wisdom tooth extraction with Dr Yugandar sir. Doctor and Everyone at the clinic really made me comfortable during the surgery, entire process was so smooth and pain free. Gave me pre and post care related to surgery with immense patience. He explained me with related to my wisdom tooth extraction so that I get complete idea and don’t get panic related to it. I really recommend everyone to visit the doctor for any dental related issues without any worries, just go for it. Thank you doctor😇</p>
+                </blockquote>
+                <figcaption><strong>Preethi T</strong><span>Google review</span></figcaption>
+            </figure>
+        </div>
+        <div class="testimonial-controls" hidden>
+            <button class="review-arrow" id="reviews-prev" type="button" aria-label="Previous reviews" aria-controls="review-track"><span aria-hidden="true">←</span></button>
+            <div class="review-pages" id="review-pages" role="group" aria-label="Review pages"></div>
+            <button class="review-arrow" id="reviews-next" type="button" aria-label="Next reviews" aria-controls="review-track"><span aria-hidden="true">→</span></button>
+        </div>
+    </div>
+</section>
 <section class="section booking" id="book"><div class="wrap booking-grid">
-    <div class="booking-intro"><span class="badge">Trusted Since 2000</span><h2>Book Your Dental Appointment</h2><p>Choose your preferred speciality and time slot. Our front desk will confirm availability.</p><p>Call the clinic to ask about same-day care for urgent dental pain.</p><a href="tel:+918050956789">Call 08050956789</a></div>
+    <div class="booking-intro"><h2>Book a dental appointment</h2><p>Choose your preferred speciality and time slot. Our front desk will confirm availability.</p><p>Call the clinic to ask about same-day care for urgent dental pain.</p><a href="tel:+918050956789">Call 08050956789</a></div>
     <form id="appointment">
         <div class="fields">
             <label>Patient Full Name *<input name="patient" autocomplete="name" placeholder="e.g., Ramesh Kumar" required></label>
@@ -394,7 +658,7 @@ h2 { font-size: clamp(2.15rem, 4vw, 3rem); line-height: 1.05; }
 </main>
 <footer class="footer" id="contact"><div class="wrap footer-grid">
     <div><h2>Sri Sai Dental Specialities</h2><p><strong>Trusted Since 2000</strong><br><em>“Your Smile Our Passion”</em></p><p>Gentle, ethical, multi-speciality dental care for the whole family.</p></div>
-    <div><h3>Quick Links</h3><a href="#home">Home</a><a href="#about">Our Legacy</a><a href="#treatments">Dental Treatments</a><a href="#doctors">Meet Our Doctors</a><a href="#book">Book Appointment</a></div>
+    <div><h3>Quick Links</h3><a href="#home">Home</a><a href="#about">Our Legacy</a><a href="#treatments">Dental Treatments</a><a href="#doctors">Meet Our Doctors</a><a href="#testimonials">Testimonials</a><a href="#book">Book Appointment</a></div>
     <div id="hours"><h3>Clinic Hours</h3><p><strong>Mon–Sat</strong><br>10:00 AM–8:30 PM</p><p><strong>Afternoon Break</strong><br>2:00–4:00 PM</p><p><strong>Sunday</strong><br>By prior appointment</p></div>
     <div><h3>Contact &amp; Location</h3><p><strong>Main Clinic</strong><br>Plot No. 17, Innareddy Colony, 1st Cross, Infantry Road, Opp. Sevenhills Super Bazar, Ballari – 583104</p><a href="tel:+918050956789">08050956789</a><a href="mailto:care@srisaidentalspecialities.com">care@srisaidentalspecialities.com</a><a href="https://www.google.com/maps/place/Sri+Sai+Dental+Specialities/@15.1525282,76.902433,17z/data=!3m1!4b1!4m6!3m5!1s0x3bb713cf3d55d6df:0xeaa71a9e3817e374!8m2!3d15.1525282!4d76.902433!16s%2Fg%2F11b7kj7344">Main clinic directions</a></div>
 </div><div class="wrap footer-bottom">© 2026 Sri Sai Dental Specialities</div></footer>
@@ -441,6 +705,95 @@ appointment.addEventListener('submit', (event) => {
     window.location.assign('https://wa.me/918050956789?text=' + encodeURIComponent(message));
 });
 
+
+const reviewTrack = document.querySelector('#review-track');
+const reviewsPrev = document.querySelector('#reviews-prev');
+const reviewsNext = document.querySelector('#reviews-next');
+
+const reviewCards = Array.from(reviewTrack.querySelectorAll('.testimonial'));
+const reviewPages = document.querySelector('#review-pages');
+const narrowReviews = window.matchMedia('(max-width: 760px)');
+
+function buildReviewPages() {
+    const visibleReviews = narrowReviews.matches ? 1 : 3;
+    const pageCount = reviewCards.length - visibleReviews + 1;
+    reviewPages.replaceChildren();
+    for (let index = 0; index < pageCount; index++) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'review-page';
+        button.setAttribute('aria-label', `Go to review page ${index + 1} of ${pageCount}`);
+        button.setAttribute('aria-controls', reviewTrack.id);
+        button.addEventListener('click', () => {
+            reviewAutoplay = false;
+            reviewTrack.scrollTo({ left: index * reviewStep() });
+        });
+        reviewPages.append(button);
+    }
+}
+
+function reviewStep() {
+    return reviewCards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(reviewTrack).columnGap);
+}
+let selectedReview;
+
+function updateReviewSlider() {
+    const lastPosition = reviewTrack.scrollWidth - reviewTrack.clientWidth;
+    const page = Math.min(reviewPages.children.length - 1, Math.round(reviewTrack.scrollLeft / reviewStep()));
+    reviewPages.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    reviewPages.children[page]?.setAttribute('aria-current', 'true');
+    reviewsPrev.disabled = reviewTrack.scrollLeft <= 1;
+    reviewsNext.disabled = reviewTrack.scrollLeft >= lastPosition - 1;
+
+    const cardWidth = reviewCards[0].getBoundingClientRect().width;
+    const gap = parseFloat(getComputedStyle(reviewTrack).columnGap);
+    const center = reviewTrack.scrollLeft + (reviewTrack.clientWidth - cardWidth) / 2;
+    const index = Math.max(0, Math.min(reviewCards.length - 1, Math.round(center / (cardWidth + gap))));
+    const currentReview = reviewCards[index];
+    if (selectedReview === currentReview) return;
+
+    selectedReview?.removeAttribute('aria-current');
+    currentReview.setAttribute('aria-current', 'true');
+    selectedReview = currentReview;
+}
+
+function moveReviews(direction) {
+    const step = reviewStep();
+    const current = Math.round(reviewTrack.scrollLeft / step);
+    const next = Math.max(0, Math.min(reviewPages.children.length - 1, current + direction));
+    reviewTrack.scrollTo({ left: next * step });
+}
+
+const reviewSection = document.querySelector('#testimonials');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let reviewAutoplay = true;
+let autoplayDirection = 1;
+
+function navigateReviews(direction) {
+    reviewAutoplay = false;
+    moveReviews(direction);
+}
+
+reviewsPrev.addEventListener('click', () => navigateReviews(-1));
+reviewsNext.addEventListener('click', () => navigateReviews(1));
+reviewTrack.addEventListener('pointerdown', () => { reviewAutoplay = false; });
+reviewTrack.addEventListener('scroll', updateReviewSlider, { passive: true });
+window.addEventListener('resize', updateReviewSlider);
+narrowReviews.addEventListener('change', () => {
+    buildReviewPages();
+    updateReviewSlider();
+});
+
+window.setInterval(() => {
+    if (!reviewAutoplay || reducedMotion.matches || document.hidden || reviewSection.matches(':hover, :focus-within')) return;
+    if (reviewsNext.disabled) autoplayDirection = -1;
+    if (reviewsPrev.disabled) autoplayDirection = 1;
+    moveReviews(autoplayDirection);
+}, 6000);
+
+buildReviewPages();
+reviewsNext.parentElement.hidden = false;
+updateReviewSlider();
 </script>
 </body>
 </html>
