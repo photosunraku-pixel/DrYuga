@@ -472,6 +472,31 @@ h1, h2, h3 { font-weight: 700; }
 @media (prefers-reduced-motion: reduce) {
     .testimonial-grid { scroll-behavior: auto; }
 }
+.visiting-team { margin-top: clamp(32px, 5vw, 64px); }
+
+.practice-copy { max-width: 760px; }
+.practice-values { margin-top: 24px; border-top: 1px solid var(--border); }
+.practice-values details { border-bottom: 1px solid var(--border); }
+.practice-values summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    font-weight: 700;
+    list-style: none;
+}
+.practice-values summary::-webkit-details-marker { display: none; }
+.practice-values summary span { color: var(--accent); font-size: 1.4rem; line-height: 1; flex: none; }
+.practice-values details[open] summary span { display: none; }
+.practice-values details[open] summary::after { content: '−' / ''; color: var(--accent); font-size: 1.4rem; line-height: 1; }
+.practice-values details p { color: var(--text); padding: 0 24px 16px 0; }
+.founder-note { margin-top: clamp(32px, 6vw, 64px); }
+.founder-note blockquote { margin-top: 16px; padding: 20px; }
+.founder-note cite { margin-top: 8px; }
+
+.treatment-illustration { object-fit: contain; background: var(--paper); }
+.treatment-photo-aligners { aspect-ratio: 1; object-fit: cover; object-position: center 42%; }
 </style>
 </head>
 <body>
@@ -499,7 +524,7 @@ h1, h2, h3 { font-weight: 700; }
         <li><strong>25+ Years of Proven Clinical Trust</strong><span>Serving families across generations with honest diagnoses and ethical treatment plans.</span></li>
         <li><strong>Modern Ergonomic Operatories</strong><span>Designed for patient comfort with quiet instruments and intraoral visuals.</span></li>
         <li><strong>Transparent &amp; Unhurried Consultations</strong><span>We explain your options clearly so you can make informed decisions.</span></li>
-    </ul><blockquote>“Since opening our doors in 2000, our mission has never changed: treat every patient like family, preserve natural teeth with precision, and make every smile healthier and brighter.”<cite>— Dr. Y. Ugandhar, Chief Doctor &amp; Proprietor</cite></blockquote></article>
+    </ul></article>
     <div><h2>Caring for Ballari families since 2000</h2>
     <p>Founded in <strong>2000, Sri Sai Dental Specialities</strong> has grown into a trusted clinic for comprehensive oral healthcare. Guided by our motto, <em>“Your Smile Our Passion,”</em> we blend clinical experience with modern dental technology.</p>
     <p>Whether you’re visiting for a preventive checkup, relief from tooth pain, or restoration with dental implants or clear aligners, we aim to make each visit calm and comfortable.</p>
@@ -508,20 +533,31 @@ h1, h2, h3 { font-weight: 700; }
 <section class="section" id="treatments"><div class="wrap">
     <div class="section-heading"><h2>Dental treatments</h2><p>Explore our services and choose a treatment to request a consultation.</p></div>
     <div class="treatment-grid"><article class="treatment">
-        <img class="treatment-photo" src="images/rct.jpg" alt="Root Canal Treatment" loading="lazy"><h3>Root Canal Treatment</h3><p>Rotary endodontics and electronic apex locators help preserve infected natural teeth, with care tailored to your comfort.</p><a href="#book" data-treatment="Root Canal Treatment">Book this treatment</a></article>
+        <img class="treatment-photo treatment-illustration" src="images/treatment-root-canal.png" alt="Root Canal Treatment" loading="lazy"><h3>Root Canal Treatment</h3><p>Rotary endodontics and electronic apex locators help preserve infected natural teeth, with care tailored to your comfort.</p><a href="#book" data-treatment="Root Canal Treatment">Book this treatment</a></article>
 <article class="treatment">
-        <img class="treatment-photo" src="images/dental-implant.jpg" alt="Dental Implants" loading="lazy"><h3>Dental Implants</h3><p>Titanium and zirconia implant options replace missing teeth and help restore chewing function.</p><a href="#book" data-treatment="Dental Implants">Book this treatment</a></article>
-<article class="treatment"><h3>Orthodontics &amp; Clear Aligners</h3><p>Clear aligners, ceramic braces, and self-ligating braces are available to help straighten your smile.</p><a href="#book" data-treatment="Orthodontics &amp; Clear Aligners">Book this treatment</a></article>
+        <img class="treatment-photo treatment-illustration" src="images/treatment-implant.png" alt="Dental Implants" loading="lazy"><h3>Dental Implants</h3><p>Titanium and zirconia implant options replace missing teeth and help restore chewing function.</p><a href="#book" data-treatment="Dental Implants">Book this treatment</a></article>
 <article class="treatment">
-        <img class="treatment-photo" src="images/teethwhitening.jpeg" alt="Cosmetic Smile Design" loading="lazy"><h3>Cosmetic Smile Design</h3><p>Porcelain veneers, teeth whitening, and aesthetic bonding tailored to your natural smile.</p><a href="#book" data-treatment="Cosmetic Smile Design">Book this treatment</a></article>
-<article class="treatment"><h3>Pediatric Dentistry</h3><p>Gentle visits for children, including fluoride protection, fillings, and preventive sealants.</p><a href="#book" data-treatment="Pediatric Dentistry">Book this treatment</a></article>
+        <img class="treatment-photo treatment-illustration treatment-photo-aligners" src="images/treatment-aligners.png" alt="Clear aligner trays" loading="lazy">
+        <h3>Clear Aligners</h3>
+        <p>Custom-made, removable trays gradually straighten teeth. Your orthodontist checks whether aligners suit your bite and monitors your progress.</p>
+        <a href="#book" data-treatment="Clear Aligners">Book this treatment</a>
+    </article>
+    <article class="treatment">
+        <img class="treatment-photo treatment-illustration" src="images/treatment-braces.png" alt="Illustration of teeth with braces" loading="lazy">
+        <h3>Braces</h3>
+        <p>Fixed brackets and wires gradually move teeth and help correct bite alignment. Ask your orthodontist about ceramic and self-ligating options.</p>
+        <a href="#book" data-treatment="Braces">Book this treatment</a>
+    </article>
+<article class="treatment">
+        <img class="treatment-photo treatment-illustration" src="images/treatment-pediatric.png" alt="Illustration of a child having a dental checkup" loading="lazy">
+        <h3>Pediatric Dentistry</h3><p>Gentle visits for children, including fluoride protection, fillings, and preventive sealants.</p><a href="#book" data-treatment="Pediatric Dentistry">Book this treatment</a></article>
 <article class="treatment">
         <img class="treatment-photo" src="images/extraction.png" alt="Wisdom Tooth &amp; Oral Surgery" loading="lazy"><h3>Wisdom Tooth &amp; Oral Surgery</h3><p>Removal of impacted wisdom teeth and minor oral surgery, with guidance for recovery.</p><a href="#book" data-treatment="Wisdom Tooth &amp; Oral Surgery">Book this treatment</a></article></div>
     <details class="gallery"><summary>More treatment photos</summary><div><figure><img class="svc-img" src="images/teethwhitening.jpeg" alt="Teeth Whitening" loading="lazy"><figcaption>Teeth Whitening</figcaption></figure>
 <figure><img class="svc-img"
                         src="images/bonding.png" alt="Bonding" loading="lazy"><figcaption>Bonding</figcaption></figure>
 <figure><img class="svc-img"
-                        src="images/dental-implant.jpg" alt="Dental Implants" loading="lazy"><figcaption>Dental Implants</figcaption></figure>
+                        src="images/treatment-implant.png" alt="Dental Implants" loading="lazy"><figcaption>Dental Implants</figcaption></figure>
 <figure><img class="svc-img"
                         src="images/briges.jpg" alt="Dentures &amp; Bridges" loading="lazy"><figcaption>Dentures &amp; Bridges</figcaption></figure>
 <figure><img class="svc-img" src="images/extraction.png" alt="Extractions" loading="lazy"><figcaption>Extractions</figcaption></figure>
@@ -529,7 +565,7 @@ h1, h2, h3 { font-weight: 700; }
                         src="images/filling.webp" alt="Fillings &amp; Sealants" loading="lazy"><figcaption>Fillings &amp; Sealants</figcaption></figure>
 <figure><img class="svc-img"
                         src="images/mouth_guard.jpeg" alt="Mouth Guards" loading="lazy"><figcaption>Mouth Guards</figcaption></figure>
-<figure><img class="svc-img" src="images/rct.jpg" alt="Root Canals (RCT)" loading="lazy"><figcaption>Root Canals (RCT)</figcaption></figure>
+<figure><img class="svc-img" src="images/treatment-root-canal.png" alt="Root Canals (RCT)" loading="lazy"><figcaption>Root Canals (RCT)</figcaption></figure>
 <figure><img class="svc-img"
                         src="images/reshaping.jpg" alt="Teeth Reshaping" loading="lazy"><figcaption>Teeth Reshaping</figcaption></figure>
 <figure><img class="svc-img"
@@ -544,9 +580,9 @@ h1, h2, h3 { font-weight: 700; }
     <div class="section-heading"><h2>Meet our doctors</h2><p>Personal, consistent dental care from our resident doctors, with visiting specialists available by appointment.</p></div>
     <div class="team-grid"><article class="doctor"><div class="portrait">
         <img src="images/WhatsApp%20Image%202026-12-10%20at%209.15.30%20AM.jpeg" width="1200" height="1600" alt="Dr. Y. Ugandhar" loading="lazy">
-        <span class="badge">Chief Doctor &amp; Proprietor</span>
+        <span class="badge">Founder and Chief Doctor</span>
         <div class="portrait-tags"><span>KSDC Reg. No. 5214A</span><span>Trusted Since 2000</span></div>
-    </div><div class="doctor-copy"><h3>Dr. Y. Ugandhar</h3><p class="overline">Chief Doctor &amp; Proprietor • 25+ Years Experience</p><p>Founding Chief Doctor of Sri Sai Dental Specialities since 2000, Dr. Y. Ugandhar brings over two and a half decades of experience in restorative dentistry, precision endodontics, and full-mouth rehabilitation.</p>
+    </div><div class="doctor-copy"><h3>Dr. Y. Ugandhar</h3><p class="overline">Founder and Chief Doctor • 25+ Years Experience</p><p>Founding Chief Doctor of Sri Sai Dental Specialities since 2000, Dr. Y. Ugandhar brings over two and a half decades of experience in restorative dentistry, precision endodontics, and full-mouth rehabilitation.</p>
     <ul class="skills"><li>Comprehensive Restorative Care</li><li>Endodontics</li><li>Full-Mouth Rehabilitation</li></ul>
     <a class="button" href="#book" data-doctor="Dr. Y. Ugandhar">Consult with Dr. Y. Ugandhar</a></div></article>
 <article class="doctor"><div class="portrait">
@@ -556,8 +592,58 @@ h1, h2, h3 { font-weight: 700; }
     </div><div class="doctor-copy"><h3>Dr. Y. Sridevi</h3><p class="overline">Resident Family Dentist</p><p>Dr. Y. Sridevi provides empathetic oral care for every generation, with a focus on preventive family dentistry, gentle pediatric care, natural-looking cosmetic restorations, and routine checkups.</p>
     <ul class="skills"><li>Preventive Family Dentistry</li><li>Gentle Pediatric Care</li><li>Cosmetic Restorations</li><li>Routine Checkups</li></ul>
     <a class="button" href="#book" data-doctor="Dr. Y. Sridevi">Consult with Dr. Y. Sridevi</a></div></article></div>
-    <article class="visiting"><div><h3>Visiting Specialist Consultants Available by Appointment</h3><p>We work with visiting implantologists, orthodontists, and oral and maxillofacial surgeons, including Dr. Prasanth Reddy.</p></div><a class="button light" href="#book" data-doctor="Visiting specialist">Request Specialist Slot</a></article>
+    <section class="visiting-team" aria-label="Visiting doctors">
+        <div class="team-grid">
+            <article class="doctor">
+                <div class="portrait"><img src="images/dr-kiran.png" width="1080" height="1364" alt="Dr. Kiran" loading="lazy">
+                    <span class="badge">Visiting Doctor 1</span>
+                </div>
+                <div class="doctor-copy">
+                    <h3>Dr. Kiran</h3>
+                    <p class="overline">MDS · Orthodontist</p>
+                    <p>Professor and Head, Department of Orthodontics, Bapuji Dental College and Hospital.</p>
+                    <a class="button" href="#book" data-doctor="Dr. Kiran">Consult with Dr. Kiran</a>
+                </div>
+            </article>
+            <article class="doctor">
+                <div class="portrait"><img src="images/dr-prashant-reddy.png" width="1600" height="1197" alt="Dr. Prashant Reddy" loading="lazy">
+                    <span class="badge">Visiting Doctor 2</span>
+                </div>
+                <div class="doctor-copy">
+                    <h3>Dr. Prashant Reddy</h3>
+                    <p class="overline">MDS · Prosthodontist and Implantologist</p>
+                    <p>Practising since 2010 · Bengaluru.</p>
+                    <a class="button" href="#book" data-doctor="Dr. Prashant Reddy">Consult with Dr. Prashant Reddy</a>
+                </div>
+            </article>
+        </div>
+    </section>
 </div></section>
+<section class="section" id="practice" aria-labelledby="practice-heading">
+    <div class="wrap">
+        <div class="practice-copy">
+            <h2 id="practice-heading">Our Practice &amp; Core Values</h2>
+            <div class="practice-values">
+                <details>
+                    <summary>How do we ensure patient comfort and safety?<span aria-hidden="true">+</span></summary>
+                    <p>We explain what to expect before treatment and take time to answer questions. Reusable dental instruments are ultrasonically cleaned and sterilised in an autoclave.</p>
+                </details>
+                <details>
+                    <summary>What makes our practice different?<span aria-hidden="true">+</span></summary>
+                    <p>We have cared for Ballari families since 2000. Our resident dentists and visiting specialists provide routine, restorative, and specialist care under one roof.</p>
+                </details>
+                <details open>
+                    <summary>How do we build trust with our patients?<span aria-hidden="true">+</span></summary>
+                    <p>We believe in transparent communication, honest guidance, and educating patients about their treatment options, ensuring informed and confident decisions.</p>
+                </details>
+            </div>
+            <section class="founder-note" aria-labelledby="founder-note-heading">
+                <h2 id="founder-note-heading">Founder’s Note</h2>
+                <blockquote>“Since opening our doors in 2000, our mission has never changed: treat every patient like family, preserve natural teeth with precision, and make every smile healthier and brighter.”<cite>— Dr. Y. Ugandhar, Founder and Chief Doctor</cite></blockquote>
+            </section>
+        </div>
+    </div>
+</section>
 <section class="section" id="testimonials" aria-labelledby="testimonials-heading">
     <div class="wrap">
         <div class="section-heading"><h2 id="testimonials-heading">Trusted by patients</h2></div>
@@ -664,8 +750,8 @@ h1, h2, h3 { font-weight: 700; }
         <div class="fields">
             <label>Patient Full Name *<input name="patient" autocomplete="name" placeholder="e.g., Ramesh Kumar" required></label>
             <label>Phone Number *<input type="tel" name="phone" autocomplete="tel" placeholder="e.g., +91 98765 43210" required></label>
-            <label>Preferred Doctor<select name="doctor"><option>Any available resident doctor</option><option>Dr. Y. Ugandhar</option><option>Dr. Y. Sridevi</option><option>Visiting specialist</option></select></label>
-            <label>Select Treatment *<select name="treatment" required><option>General Checkup &amp; Cleaning</option><option>Root Canal Treatment</option><option>Dental Implants</option><option>Orthodontics &amp; Clear Aligners</option><option>Cosmetic Smile Design</option><option>Pediatric Dentistry</option><option>Wisdom Tooth &amp; Oral Surgery</option><option>Other treatment</option></select></label>
+            <label>Preferred Doctor<select name="doctor"><option>Any available resident doctor</option><option>Dr. Y. Ugandhar</option><option>Dr. Y. Sridevi</option><option>Dr. Kiran</option><option>Dr. Prashant Reddy</option><option>Visiting specialist</option></select></label>
+            <label>Select Treatment *<select name="treatment" required><option>General Checkup &amp; Cleaning</option><option>Root Canal Treatment</option><option>Dental Implants</option><option>Clear Aligners</option><option>Braces</option><option>Pediatric Dentistry</option><option>Wisdom Tooth &amp; Oral Surgery</option><option>Other treatment</option></select></label>
             <label>Preferred Date *<input type="date" name="date" required></label>
             <label>Preferred Time Slot *<select name="time" required><option>Morning (10:00 AM – 1:00 PM)</option><option>Evening (4:00 PM – 8:30 PM)</option><option>Ask about another time</option></select></label>
         </div>
