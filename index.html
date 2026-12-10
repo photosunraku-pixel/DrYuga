@@ -1,2385 +1,446 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="color-scheme" content="light only">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Dr. Y. Ugandhar — Sri Sai Dental Specialities, Bellary</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #ffffff;
-            --ink: var(--ink);
-            --blue: var(--cocoa);
-            --card: #ffffff;
-            --line: rgba(0, 0, 0, .09);
-            --mut: var(--muted);
-            box-sizing: border-box;
-            padding-top: env(safe-area-inset-top, 0px);
-            padding-bottom: env(safe-area-inset-bottom, 0px)
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0
-        }
-
-        html {
-            color-scheme: light;
-            background: #fff;
-            scroll-behavior: smooth;
-            scroll-padding-top: 76px
-        }
-
-        body {
-            font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
-            color: var(--ink);
-            overflow-x: hidden;
-            padding-bottom: 84px;
-            -webkit-font-smoothing: antialiased
-        }
-
-        body::after {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-            background-size: 1cm 1cm
-        }
-
-        section {
-            padding: 72px 20px 24px;
-            max-width: 760px;
-            margin: 0 auto
-        }
-
-        .tag {
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: .14em;
-            text-transform: uppercase;
-            color: var(--blue);
-            margin-bottom: 14px;
-            display: block
-        }
-
-        h2 {
-            font-size: clamp(30px, 9vw, 52px);
-            font-weight: 800;
-            line-height: 1;
-            letter-spacing: -.03em;
-            color: var(--blue);
-            margin-bottom: 28px
-        }
-
-        nav {
-            position: fixed;
-            top: env(safe-area-inset-top, 0px);
-            left: 0;
-            right: 0;
-            z-index: 50;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 14px 20px;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--blue);
-            backdrop-filter: blur(10px);
-            background: color-mix(in srgb, var(--bg) 70%, transparent)
-        }
-
-        nav a {
-            color: inherit;
-            text-decoration: none
-        }
-
-        nav .links {
-            display: flex;
-            gap: 16px
-        }
-
-        .pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            border: 1.5px solid var(--blue);
-            color: var(--blue);
-            padding: 12px 20px;
-            border-radius: 99px;
-            font-weight: 700;
-            font-size: 13px;
-            text-decoration: none;
-            transition: .3s
-        }
-
-        .pill.fill {
-            background: var(--blue);
-            color: #fff
-        }
-
-        .pill:active {
-            transform: scale(.96)
-        }
-
-        .arrow {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: var(--blue);
-            color: #fff;
-            display: grid;
-            place-items: center;
-            font-size: 15px
-        }
-
-        /* hero */
-        .hero {
-            padding-top: 100px;
-            min-height: 100svh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 22px
-        }
-
-        .hero .sub {
-            font-size: 17px;
-            font-weight: 600;
-            color: var(--blue)
-        }
-
-        .hero h1 {
-            font-size: clamp(44px, 14.5vw, 110px);
-            font-weight: 800;
-            line-height: .9;
-            letter-spacing: -.045em;
-            color: var(--blue)
-        }
-
-        .hero h1 span {
-            display: block;
-            overflow: hidden
-        }
-
-        .hero h1 span i {
-            display: block;
-            font-style: normal;
-            transform: translateY(105%);
-            animation: up 1s cubic-bezier(.2, .8, .2, 1) forwards
-        }
-
-        .hero h1 span:nth-child(2) i {
-            animation-delay: .12s
-        }
-
-        @keyframes up {
-            to {
-                transform: none
-            }
-        }
-
-        .photo {
-            position: relative;
-            aspect-ratio: 4/5;
-            border-radius: 24px;
-            overflow: hidden;
-            background: linear-gradient(160deg, color-mix(in srgb, var(--blue) 18%, var(--card)), var(--card));
-            border: 1px solid var(--line);
-            display: grid;
-            place-items: center;
-            color: var(--blue);
-            font-weight: 700;
-            font-size: 13px;
-            letter-spacing: .1em
-        }
-
-        .photo svg {
-            width: 46%;
-            opacity: .35
-        }
-
-        .photo b {
-            position: absolute;
-            bottom: 14px;
-            left: 14px;
-            right: 14px;
-            text-align: center
-        }
-
-        .badge {
-            position: absolute;
-            top: 14px;
-            right: 14px;
-            background: var(--blue);
-            color: #fff;
-            border-radius: 16px;
-            padding: 10px 14px;
-            font-size: 11px;
-            font-weight: 600;
-            line-height: 1.3;
-            animation: float 4s ease-in-out infinite
-        }
-
-        .badge strong {
-            display: block;
-            font-size: 22px;
-            font-weight: 800
-        }
-
-        @keyframes float {
-            50% {
-                transform: translateY(-8px)
-            }
-        }
-
-        .row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px
-        }
-
-        .date {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--blue)
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-top: 6px
-        }
-
-        .stat {
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            padding: 14px 10px;
-            text-align: center
-        }
-
-        .stat b {
-            display: block;
-            font-size: 24px;
-            font-weight: 800;
-            color: var(--blue)
-        }
-
-        .stat small {
-            font-size: 10.5px;
-            color: var(--mut);
-            font-weight: 500
-        }
-
-        /* reveal */
-        .rv {
-            opacity: 0;
-            transform: translateY(32px);
-            transition: opacity .9s cubic-bezier(.2, .8, .2, 1), transform .9s cubic-bezier(.2, .8, .2, 1)
-        }
-
-        .rv.in {
-            opacity: 1;
-            transform: none
-        }
-
-        /* about / education */
-        .lead {
-            font-size: 20px;
-            font-weight: 600;
-            line-height: 1.35;
-            color: var(--blue);
-            margin-bottom: 32px
-        }
-
-        .lead span {
-            color: color-mix(in srgb, var(--ink) 30%, transparent)
-        }
-
-        .tl {
-            position: relative;
-            padding-left: 26px;
-            border-left: 2px solid var(--blue)
-        }
-
-        .tl div {
-            position: relative;
-            padding-bottom: 28px
-        }
-
-        .tl div::before {
-            content: "";
-            position: absolute;
-            left: -33px;
-            top: 4px;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--bg);
-            border: 3px solid var(--blue)
-        }
-
-        .tl small {
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--blue);
-            letter-spacing: .08em
-        }
-
-        .tl h3 {
-            font-size: 17px;
-            font-weight: 700;
-            margin: 4px 0
-        }
-
-        .tl p {
-            font-size: 13.5px;
-            color: var(--mut);
-            line-height: 1.5
-        }
-
-        /* certificates carousel */
-        .car {
-            display: flex;
-            gap: 14px;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            padding: 20px calc(50% - 125px);
-            margin: 0 -20px;
-            scrollbar-width: none
-        }
-
-        .car::-webkit-scrollbar {
-            display: none
-        }
-
-        .cert {
-            flex: 0 0 250px;
-            scroll-snap-align: center;
-            aspect-ratio: 3/4;
-            border-radius: 20px;
-            background: var(--card);
-            border: 1px solid var(--line);
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform .15s linear, opacity .15s linear, box-shadow .3s
-        }
-
-        .cert .ph {
-            flex: 1;
-            border: 1.5px dashed var(--blue);
-            border-radius: 12px;
-            display: grid;
-            place-items: center;
-            color: var(--blue);
-            font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 14px;
-            background: color-mix(in srgb, var(--blue) 5%, transparent)
-        }
-
-        .cert h3 {
-            font-size: 15px;
-            font-weight: 700
-        }
-
-        .cert p {
-            font-size: 12px;
-            color: var(--mut);
-            margin-top: 3px
-        }
-
-        .cert.on {
-            box-shadow: 0 20px 40px -18px var(--blue)
-        }
-
-        .dots {
-            display: flex;
-            justify-content: center;
-            gap: 6px;
-            margin-top: 8px
-        }
-
-        .dots i {
-            width: 6px;
-            height: 6px;
-            border-radius: 9px;
-            background: var(--line);
-            transition: .3s
-        }
-
-        .dots i.on {
-            width: 22px;
-            background: var(--blue)
-        }
-
-        /* reviews stack */
-        .stack {
-            position: relative
-        }
-
-        .rev {
-            position: sticky;
-            top: 90px;
-            margin-bottom: 26px;
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 22px;
-            padding: 16px;
-            transform-origin: top center;
-            transition: transform .2s linear, filter .2s linear
-        }
-
-        .rev .shot {
-            aspect-ratio: 16/10;
-            border-radius: 14px;
-            overflow: hidden;
-            display: block;
-            background: var(--stone)
-        }
-
-        .rev .shot img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block
-        }
-
-        .rev .meta {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 12px;
-            font-size: 13px;
-            font-weight: 700
-        }
-
-        .rev .meta span {
-            color: var(--cocoa);
-            letter-spacing: 2px
-        }
-
-        /* services */
-        .svc {
-            border-top: 1.5px solid var(--blue);
-            padding: 20px 0;
-            cursor: pointer
-        }
-
-        .svc:last-child {
-            border-bottom: 1.5px solid var(--blue)
-        }
-
-        .svc .top {
-            display: flex;
-            align-items: center;
-            gap: 16px
-        }
-
-        .svc .n {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--blue);
-            width: 26px
-        }
-
-        .svc h3 {
-            flex: 1;
-            font-size: clamp(20px, 6vw, 30px);
-            font-weight: 800;
-            letter-spacing: -.02em;
-            transition: transform .4s, color .3s
-        }
-
-        .svc .plus {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            border: 1.5px solid var(--blue);
-            color: var(--blue);
-            display: grid;
-            place-items: center;
-            font-size: 20px;
-            transition: .4s
-        }
-
-        .svc .body {
-            display: grid;
-            grid-template-rows: 0fr;
-            transition: grid-template-rows .5s cubic-bezier(.2, .8, .2, 1)
-        }
-
-        .svc .body>div {
-            overflow: hidden
-        }
-
-        .svc .body p {
-            padding: 14px 0 0 42px;
-            font-size: 14px;
-            line-height: 1.6;
-            color: var(--mut)
-        }
-
-        .svc.open .body {
-            grid-template-rows: 1fr
-        }
-
-        .svc.open .plus {
-            background: var(--blue);
-            color: #fff;
-            transform: rotate(45deg)
-        }
-
-        .svc.open h3 {
-            transform: translateX(6px)
-        }
-
-        /* contact */
-        .cta {
-            background: var(--blue);
-            color: #fff;
-            border-radius: 28px;
-            padding: 32px 24px;
-            margin-top: 20px
-        }
-
-        .cta h2 {
-            color: #fff;
-            margin-bottom: 12px
-        }
-
-        .cta p {
-            font-size: 14px;
-            opacity: .85;
-            line-height: 1.6;
-            margin-bottom: 22px
-        }
-
-        .cta .pill {
-            border-color: #fff;
-            color: #fff
-        }
-
-        .cta .pill.fill {
-            background: #fff;
-            color: var(--blue)
-        }
-
-        .cta .btns {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap
-        }
-
-        footer {
-            text-align: center;
-            font-size: 11px;
-            color: var(--mut);
-            padding: 36px 20px 10px
-        }
-
-        /* sticky bar */
-        .bar {
-            position: fixed;
-            left: 14px;
-            right: 14px;
-            bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-            z-index: 60;
-            display: flex;
-            gap: 8px;
-            transform: translateY(160%);
-            transition: transform .6s cubic-bezier(.2, .8, .2, 1)
-        }
-
-        .bar.show {
-            transform: none
-        }
-
-        .bar a {
-            flex: 1;
-            text-align: center;
-            padding: 15px;
-            border-radius: 99px;
-            font-size: 13px;
-            font-weight: 700;
-            text-decoration: none;
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .4)
-        }
-
-        .bar .c {
-            background: var(--card);
-            color: var(--blue);
-            border: 1.5px solid var(--blue);
-            flex: .6
-        }
-
-        .bar .b {
-            background: var(--blue);
-            color: #fff
-        }
-
-        /* square images with black borders */
-        .photo,
-        .cert,
-        .rev {
-            border-radius: 0;
-            border: 2px solid #0a0a0a
-        }
-
-        .cert .ph,
-        .rev .shot {
-            border-radius: 0;
-            border: 2px solid #0a0a0a
-        }
-
-        .badge {
-            border-radius: 0
-        }
-
-        .photo .pic {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center top;
-            display: block
-        }
-
-        .photo.has svg,
-        .photo.has b {
-            display: none
-        }
-
-        .svc .svc-img {
-            margin: 14px 0 4px 42px;
-            aspect-ratio: 16/10;
-            width: calc(100% - 42px);
-            object-fit: cover;
-            display: block;
-            border: 2px solid #0a0a0a;
-            border-radius: 0;
-            background: color-mix(in srgb, var(--blue) 5%, transparent)
-        }
-
-        #certs {
-            max-width: none;
-            padding: 0
-        }
-
-        .pin {
-            height: 360svh;
-            position: relative
-        }
-
-        .pin-in {
-            position: sticky;
-            top: 0;
-            height: 100svh;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding-top: 56px
-        }
-
-        .pin-in .hd {
-            width: 100%;
-            max-width: 760px;
-            margin: 0 auto;
-            padding: 0 20px
-        }
-
-        .pin-in h2 {
-            margin-bottom: 0
-        }
-
-        .track {
-            display: flex;
-            gap: 14px;
-            width: max-content;
-            padding: 22px calc(50vw - 125px);
-            will-change: transform
-        }
-
-        .gal {
-            padding-bottom: 60px
-        }
-
-        #services {
-            padding-top: 40px
-        }
-
-        .gal .gh {
-            position: sticky;
-            top: 60px;
-            z-index: 1;
-            padding-bottom: 6px
-        }
-
-        .gal .rev {
-            z-index: 2
-        }
-
-        .gal h2 {
-            margin-bottom: 8px
-        }
-
-        .cert.rt {
-            aspect-ratio: auto;
-            height: 380px;
-            justify-content: flex-start;
-            gap: 14px
-        }
-
-        .rt .stars {
-            color: var(--cocoa);
-            letter-spacing: 3px;
-            font-size: 15px
-        }
-
-        .rt blockquote {
-            font-size: 13.5px;
-            line-height: 1.55;
-            font-weight: 500;
-            display: -webkit-box;
-            -webkit-line-clamp: 10;
-            -webkit-box-orient: vertical;
-            overflow: hidden
-        }
-
-        .rt .by {
-            margin-top: auto;
-            border-top: 2px solid #0a0a0a;
-            padding-top: 12px
-        }
-
-        div.svc-img {
-            display: grid;
-            place-items: center;
-            color: var(--blue);
-            font-size: 12px;
-            font-weight: 600
-        }
-
-        .cnav {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            margin-top: 8px
-        }
-
-        .cnav .dots {
-            margin-top: 0
-        }
-
-        .arr {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: 1.5px solid var(--blue);
-            background: var(--blue);
-            color: #fff;
-            font-size: 18px;
-            font-family: inherit;
-            line-height: 1;
-            cursor: pointer;
-            transition: .3s
-        }
-
-        .arr:active {
-            transform: scale(.9)
-        }
-
-        .tl div::before {
-            width: 14px;
-            height: 14px;
-            left: -34px;
-            top: 3px;
-            border: 0;
-            border-radius: 0;
-            color: var(--blue);
-            background: linear-gradient(currentColor, currentColor) center/100% 2px no-repeat, linear-gradient(currentColor, currentColor) center/2px 100% no-repeat, var(--bg)
-        }
-
-        nav {
-            font-size: 12px;
-            gap: 10px;
-            padding-left: 16px;
-            padding-right: 16px
-        }
-
-        nav>a {
-            white-space: nowrap
-        }
-
-        nav .links {
-            gap: 11px
-        }
-
-        .tl {
-            border-left-color: color-mix(in srgb, var(--blue) 35%, transparent)
-        }
-
-        .tl div::before {
-            width: 18px;
-            height: 18px;
-            left: -36px;
-            top: 1px;
-            background: linear-gradient(currentColor, currentColor) center/100% 2px no-repeat, linear-gradient(currentColor, currentColor) center/2px 100% no-repeat, var(--bg)
-        }
-
-        /* ---- Apollo-style theme ---- */
-        html {
-            background: #fff
-        }
-
-        body {
-            background: #fff;
-            padding-bottom: 96px
-        }
-
-        body::after {
-            display: none
-        }
-
-        .site-top {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 70;
-            height: 64px;
-            background: var(--cocoa);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 18px;
-            color: #fff
-        }
-
-        .brand {
-            color: #fff;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 20px;
-            line-height: 1.05;
-            display: flex;
-            flex-direction: column
-        }
-
-        .brand small {
-            font-size: 10px;
-            font-weight: 500;
-            letter-spacing: .04em
-        }
-
-        .tr {
-            display: flex;
-            align-items: center;
-            gap: 14px
-        }
-
-        .lang-wrap {
-            position: relative
-        }
-
-        .lang-btn {
-            background: rgba(255,255,255,.15);
-            border: 1.5px solid rgba(255,255,255,.5);
-            border-radius: 8px;
-            color: #fff;
-            font-family: inherit;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 6px 10px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            transition: background .2s
-        }
-
-        .lang-btn:hover { background: rgba(255,255,255,.25) }
-
-        .lang-btn svg {
-            width: 16px;
-            height: 16px
-        }
-
-        .lang-dd {
-            position: absolute;
-            top: calc(100% + 6px);
-            right: 0;
-            background: #fff;
-            border-radius: 10px;
-            box-shadow: 0 8px 28px rgba(0,0,0,.18);
-            min-width: 140px;
-            padding: 6px;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(-6px);
-            transition: opacity .2s, transform .2s, visibility .2s;
-            z-index: 100
-        }
-
-        .lang-wrap.open .lang-dd {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0)
-        }
-
-        .lang-dd button {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            width: 100%;
-            background: none;
-            border: 0;
-            padding: 9px 12px;
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--ink);
-            border-radius: 7px;
-            cursor: pointer;
-            transition: background .15s
-        }
-
-        .lang-dd button:hover { background: var(--stone) }
-
-        .lang-dd button.active {
-            background: var(--cocoa);
-            color: #fff;
-            font-weight: 600
-        }
-
-        .lang-dd button .flag {
-            font-size: 16px;
-            line-height: 1
-        }
-
-        .callbtn {
-            width: 40px;
-            height: 40px;
-            border: 2px solid #fff;
-            border-radius: 50%;
-            display: grid;
-            place-items: center;
-            color: #fff
-        }
-
-        .callbtn svg {
-            width: 20px;
-            height: 20px
-        }
-
-        .burger {
-            background: none;
-            border: 0;
-            width: 36px;
-            height: 30px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 4px 2px;
-            cursor: pointer
-        }
-
-        .burger i {
-            display: block;
-            height: 3px;
-            background: #fff;
-            border-radius: 2px
-        }
-
-        .menu {
-            position: fixed;
-            inset: 0;
-            z-index: 90;
-            background: var(--cocoa-hover);
-            transform: translateY(-100%);
-            transition: transform .5s cubic-bezier(.2, .8, .2, 1);
-            overflow: auto
-        }
-
-        .menu.open {
-            transform: none
-        }
-
-        .mh {
-            height: 64px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 18px;
-            border-bottom: 1px solid rgba(255, 255, 255, .2)
-        }
-
-        .mh button {
-            background: none;
-            border: 0;
-            color: #fff;
-            font: 500 14px Poppins, sans-serif;
-            letter-spacing: .04em;
-            cursor: pointer;
-            padding: 10px
-        }
-
-        .menu>a {
-            display: block;
-            color: #fff;
-            text-decoration: none;
-            font-size: 18px;
-            padding: 20px 24px;
-            border-bottom: 1px solid rgba(255, 255, 255, .2)
-        }
-
-        .tag {
-            display: block;
-            text-align: center;
-            font-size: clamp(28px, 8vw, 40px);
-            font-weight: 400;
-            letter-spacing: 0;
-            text-transform: none;
-            color: var(--cocoa);
-            margin-bottom: 22px
-        }
-
-        section {
-            padding: 56px 20px 16px
-        }
-
-        .hero {
-            padding-top: 92px;
-            min-height: 0;
-            gap: 0;
-            justify-content: flex-start
-        }
-
-        .dcard {
-            background: #fff;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
-            padding: 0 0 22px;
-            border-radius: 6px;
-            overflow: hidden
-        }
-
-        .photo,
-        .cert,
-        .rev {
-            border: 0
-        }
-
-        .photo {
-            border-radius: 0;
-            aspect-ratio: 1/1.05
-        }
-
-        .dinfo {
-            padding: 20px 22px 0;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            align-items: flex-start
-        }
-
-        .dinfo h1 {
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--cocoa);
-            line-height: 1.2;
-            letter-spacing: 0
-        }
-
-        .dinfo p {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-            font-size: 15px;
-            color: var(--cocoa)
-        }
-
-        .dinfo p svg {
-            width: 22px;
-            height: 22px;
-            flex: none
-        }
-
-        .dinfo p.g {
-            color: var(--cocoa)
-        }
-
-        .dinfo p.o {
-            color: var(--cocoa)
-        }
-
-        .pill {
-            border-radius: 4px;
-            padding: 11px 20px;
-            font-weight: 500;
-            font-size: 16px;
-            background: #fff
-        }
-
-        .dinfo .pill {
-            margin-top: 6px
-        }
-
-        #quick {
-            max-width: none;
-            background: var(--stone);
-            padding: 36px 28px;
-            margin-top: 40px
-        }
-
-        .qr {
-            display: flex;
-            align-items: center;
-            gap: 26px;
-            margin: 0 auto 34px;
-            max-width: 420px
-        }
-
-        .qr .ic {
-            width: 84px;
-            height: 84px;
-            border-radius: 50%;
-            background: #fff;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, .12);
-            display: grid;
-            place-items: center;
-            flex: none;
-            color: var(--cocoa)
-        }
-
-        .qr .ic svg {
-            width: 38px;
-            height: 38px
-        }
-
-        .qr h3 {
-            font-size: 20px;
-            font-weight: 500;
-            margin-bottom: 12px
-        }
-
-        .stats {
-            grid-template-columns: 1fr;
-            gap: 18px;
-            margin: 0 0 34px
-        }
-
-        .stat {
-            background: linear-gradient(135deg, var(--cocoa), var(--cocoa-hover));
-            border: 0;
-            border-radius: 6px;
-            box-shadow: 0 8px 18px rgba(0, 0, 0, .15);
-            padding: 26px 10px
-        }
-
-        .stat b {
-            color: #fff;
-            font-size: 30px;
-            font-weight: 700
-        }
-
-        .stat small {
-            color: #fff;
-            font-size: 18px;
-            font-weight: 400
-        }
-
-        .lead {
-            font-weight: 500
-        }
-
-        .cert,
-        .rev {
-            background: #fff;
-            border-radius: 6px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, .14)
-        }
-
-        .cert.on {
-            box-shadow: 0 16px 36px rgba(0, 0, 0, .22)
-        }
-
-        .cert .ph {
-            border: 1.5px dashed var(--cocoa);
-            border-radius: 0
-        }
-
-        .rev .shot {
-            border: 0;
-            border-radius: 4px;
-            overflow: hidden
-        }
-
-        .rev .meta {
-            color: var(--cocoa)
-        }
-
-        .cert.rt {
-            background: linear-gradient(135deg, var(--cocoa), var(--cocoa-hover))
-        }
-
-        .cert.rt h3,
-        .cert.rt p,
-        .rt blockquote,
-        .rt .stars {
-            color: #fff
-        }
-
-        .rt .by {
-            border-top: 1px solid rgba(255, 255, 255, .6)
-        }
-
-        .pin-in {
-            padding-top: 76px
-        }
-
-        .gal .gh {
-            top: 74px;
-            background: #fff
-        }
-
-        .svc {
-            background: linear-gradient(135deg, var(--cocoa), var(--cocoa-hover));
-            border: 0;
-            border-radius: 6px;
-            padding: 18px 16px;
-            margin-bottom: 14px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, .14)
-        }
-
-        .svc:last-child {
-            border: 0
-        }
-
-        .svc .n,
-        .svc h3,
-        .svc .body p {
-            color: #fff
-        }
-
-        .svc h3 {
-            font-size: 19px;
-            font-weight: 600;
-            letter-spacing: 0
-        }
-
-        .svc .plus {
-            border-color: #fff;
-            color: #fff
-        }
-
-        .svc.open .plus {
-            background: #fff;
-            color: var(--cocoa)
-        }
-
-        .svc .svc-img {
-            border: 0;
-            background: rgba(255, 255, 255, .18);
-            color: #fff
-        }
-
-        .cta {
-            border-radius: 6px;
-            background: linear-gradient(135deg, var(--cocoa), var(--cocoa-hover))
-        }
-
-        .cta .pill {
-            background: transparent
-        }
-
-        .cta .pill.fill {
-            background: #fff;
-            color: var(--cocoa)
-        }
-
-        .bar {
-            left: 0;
-            right: 0;
-            bottom: 0;
-            gap: 0;
-            transform: none;
-            background: var(--cocoa);
-            padding: 8px 0 calc(8px + env(safe-area-inset-bottom, 0px))
-        }
-
-        .bar a {
-            flex: 1;
-            background: none;
-            box-shadow: none;
-            border: 0;
-            border-radius: 0;
-            color: #fff;
-            font-weight: 400;
-            font-size: 12.5px;
-            padding: 4px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px
-        }
-
-        .bar a svg {
-            width: 28px;
-            height: 28px
-        }
-
-        #certs {
-            max-width: 760px;
-            padding: 56px 20px 16px
-        }
-
-        @media(min-width:760px) {
-            .bar {
-                max-width: 420px;
-                margin: auto
-            }
-
-            .car {
-                padding: 20px 0;
-                margin: 0
-            }
-        }
-
-        @media(prefers-reduced-motion:reduce) {
-            * {
-                animation: none !important;
-                transition: none !important
-            }
-
-            .rv {
-                opacity: 1;
-                transform: none
-            }
-
-            .hero h1 span i {
-                transform: none
-            }
-        }
-
-        /* Clinic redesign */
-        :root { --ink: var(--ink); --blue: var(--cocoa); --muted: var(--muted); --line: var(--line); }
-        body { font: 1rem/1.65 system-ui, sans-serif; background: var(--ivory); }
-        body::after { display: none; }
-        h1, h2, h3, .brand { font-family: Montserrat, system-ui, sans-serif; }
-        section { width: min(1200px, 100%); padding: 72px clamp(20px, 5vw, 56px); }
-        h2 { color: var(--ink); font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.13; }
-        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--cocoa); outline-offset: 4px; }
-        .site-top { background: #fff; border-bottom: 1px solid var(--line); }
-        .primary { position: static; padding: 0; display: flex; gap: clamp(14px, 2vw, 32px); background: transparent; color: var(--ink); }
-        .primary a:hover { color: var(--blue); }
-        .site-top .header-book { display: inline-flex; }
-        .pill { border-radius: 11px; font-size: .875rem; }
-        .pill.fill:hover { background: var(--cocoa); }
-        .hero { width: 100%; max-width: none; display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: clamp(28px, 5vw, 78px); min-height: auto; padding: 120px max(5vw, calc((100vw - 1100px) / 2)) 68px; background: linear-gradient(125deg, var(--stone), var(--stone) 60%, var(--stone)); }
-        .hero h1 { font-size: clamp(3rem, 6.1vw, 6.4rem); line-height: 1.03; letter-spacing: -.065em; color: var(--ink); margin: 16px 0 20px; }
-        .hero h1 em { color: var(--blue); font-style: normal; }
-        .hero-copy h2 { font-size: clamp(1.1rem, 2vw, 1.55rem); margin-bottom: 12px; }
-        .hero-copy h2 + p { max-width: 36rem; color: var(--muted); }
-        .hero-kicker, .tag { color: var(--blue); font-size: .82rem; font-weight: 800; letter-spacing: .12em; }
-        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
-        .hero .dcard { width: 100%; max-width: none; margin: 0; border: 1px solid #fff; box-shadow: 0 18px 46px #503b2c20; }
-        .hero .photo { aspect-ratio: 2 / 1; background: linear-gradient(135deg, var(--stone), var(--stone)); }
-        .hero .photo svg { width: clamp(55px, 9vw, 110px); }
-        .hero .badge { animation: none; }
-        .hero .dinfo h2 { font-size: clamp(1.35rem, 2.5vw, 2rem); margin: 0 0 12px; }
-        #quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 28px; padding-bottom: 28px; }
-        #quick .qr { margin: 0; }
-        .team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-        .team article, #appointment { background: #fff; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
-        .team article > div:last-child, #appointment { padding: clamp(18px, 4vw, 34px); }
-        .team h3, #appointment h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); }
-        .team p, .specialists { color: var(--muted); margin: 8px 0 16px; }
-        .clinic-placeholder, div.svc-img { display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; min-height: 145px; width: 100%; height: 100%; background: linear-gradient(135deg, var(--stone), var(--stone)); color: var(--cocoa); font-weight: 700; font-size: .875rem; }
-        .clinic-placeholder span { font: 800 2.2rem Montserrat, system-ui, sans-serif; }
-        #services .svc { border-color: var(--line); }
-        #book .cta { background: var(--blue); }
-        #appointment { margin-top: 18px; }
-        .booking-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
-        .booking-fields label { display: grid; gap: 6px; font-weight: 650; }
-        .booking-fields input, .booking-fields select { width: 100%; min-width: 0; padding: 11px; border: 1px solid var(--line); border-radius: 9px; background: var(--stone); color: var(--ink); font: inherit; }
-        @media (max-width: 980px) { .site-top .primary { display: none; } }
-        @media (max-width: 680px) {
-            html { scroll-padding-top: 84px; }
-            section { padding-block: 46px; }
-            .hero { grid-template-columns: 1fr; padding: 102px 20px 30px; }
-            .hero h1 { font-size: clamp(2.7rem, 12vw, 4.5rem); }
-            #quick, .team, .booking-fields { grid-template-columns: 1fr; }
-            .site-top .header-book { display: none; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
-            .rv { opacity: 1; transform: none; }
-        }
-
-        /* Warm clinic palette */
-        :root {
-            --ink: #292522;
-            --muted: #554c46;
-            --blue: #193858;
-            --cocoa: #795b4b;
-            --cocoa-hover: #634738;
-            --ivory: #f8f6f2;
-            --stone: #efe9e2;
-            --card: #fffdfa;
-            --line: #ded2c6;
-        }
-        body, html { background: var(--ivory); }
-        .site-top { background: var(--card); }
-        .brand, .hero h1 { color: var(--ink); }
-        .hero { background: linear-gradient(135deg, var(--ivory) 60%, #eae8e5); }
-        .hero h1 em, .tag, .hero-kicker { color: var(--cocoa); }
-        .hero-copy h2, section > h2 { color: var(--blue); }
-        .hero-copy .hero-kicker {
-            display: inline-block;
-            background: var(--stone);
-            border: 1px solid var(--line);
-            border-radius: 99px;
-            padding: 5px 13px;
-        }
-        .hero .dcard { background: var(--card); border-color: var(--line); box-shadow: 0 16px 35px #503b2c20; }
-        .hero .photo, .clinic-placeholder, div.svc-img { background: var(--stone); color: var(--cocoa); }
-        .hero .badge, .pill.fill, #book .cta .pill.fill { background: var(--cocoa); border-color: var(--cocoa); color: #fff; }
-        .pill.fill:hover, #book .cta .pill.fill:hover { background: var(--cocoa-hover); border-color: var(--cocoa-hover); color: #fff; }
-        .hero-actions .pill:not(.fill) { background: var(--card); border-color: var(--line); color: var(--blue); }
-        #quick .qr, .team article, #appointment { background: var(--card); border-color: var(--line); }
-        #services .svc.open, #services .svc .plus { background: var(--stone); color: var(--blue); }
-        #book .cta { background: var(--blue); }
-        .booking-fields input, .booking-fields select { background: var(--ivory); border-color: #a89384; }
-        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline-color: var(--cocoa); }
-
-        .site-top .lang-btn, .site-top .callbtn {
-            color: var(--cocoa);
-            background: var(--ivory);
-            border-color: var(--line);
-        }
-        .site-top .lang-btn:hover, .site-top .callbtn:hover { background: var(--stone); }
-        .site-top .burger i { background: var(--cocoa); }
-        .menu .brand, .menu :focus-visible, .bar :focus-visible, .cta :focus-visible {
-            color: #fff;
-            outline-color: #fff;
-        }
-        .hero .dinfo > h2, .hero-copy > h2, #doctors > h2, #reviews > h2, #services > h2,
-        #gallery h2 { display: block; }
-        #services .svc.open :is(.n, h3, .body p) { color: var(--ink); }
-        #services .svc .plus { border-color: var(--line); }
-        #services .svc div.svc-img { background: var(--card); color: var(--cocoa); }
-        #book .cta { background: var(--cocoa-hover); }
-        #book .cta .pill.fill { background: var(--ivory); border-color: var(--ivory); color: var(--cocoa-hover); }
-        #book .cta .pill.fill:hover { background: var(--stone); border-color: var(--stone); }
-        #book footer {
-            margin-top: 24px;
-            padding: 26px 18px;
-            border-radius: 16px;
-            border: 1px solid var(--line);
-            background: var(--stone);
-            color: var(--cocoa-hover);
-            font-size: .875rem;
-        }
-        #book footer a { text-underline-offset: .2em; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sri Sai Dental Specialities in Ballari. Explore treatments, meet our resident doctors, and request a consultation.">
+<title>Sri Sai Dental Specialities | Trusted Since 2000</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    color-scheme: light;
+    --ink: #141413;
+    --text: #3d3d3a;
+    --muted: #6c6a64;
+    --coral: #cc785c;
+    --coral-active: #a9583e;
+    --deep: #87442f;
+    --paper: #faf9f5;
+    --sand: #f5f0e8;
+    --portrait: #e8e0d2;
+    --white: #faf9f5;
+    --card: #efe9de;
+    --border: #e6dfd8;
+    --dark: #181715;
+    --dark-elevated: #252320;
+    --on-dark-soft: #c4bfb6;
+    --heading: "Cormorant Garamond", Garamond, Georgia, serif;
+    --body: Inter, system-ui, sans-serif;
+    --shadow: none;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 94px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 var(--body); }
+h1, h2, h3 { margin: 0; font-family: var(--heading); font-weight: 800; line-height: 1.15; }
+h2 { font-size: clamp(1.85rem, 3vw, 2.3rem); }
+h3 { font-size: 1.25rem; }
+p { margin: 0; }
+p + p { margin-top: 1.3rem; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #446d99; outline-offset: 4px; }
+.wrap { width: min(1216px, calc(100% - 48px)); margin-inline: auto; }
+.section { padding: clamp(55px, 7vw, 96px) 0; border-top: 1px solid var(--border); }
+.skip { position: fixed; z-index: 5; top: 12px; left: 12px; padding: 10px; background: var(--white); transform: translateY(-180%); }
+.skip:focus { transform: none; }
+.header { position: sticky; z-index: 4; top: 0; background: var(--paper); border-bottom: 1px solid var(--border); }
+.header-layout { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+.brand strong { font: 800 clamp(1rem, 2vw, 1.33rem)/1.2 var(--heading); }
+.brand-meta { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; font-size: .8rem; color: var(--text); }
+.brand-meta b { padding: 0 7px; border-radius: 5px; background: var(--sand); border: 1px solid var(--border); text-transform: uppercase; letter-spacing: .035em; color: var(--deep); }
+.crest { flex: none; display: grid; align-content: center; justify-items: center; width: 64px; height: 64px; border: 7px solid var(--white); border-radius: 50%; outline: 1px solid var(--border); outline-offset: -1px; background: var(--deep); color: white; box-shadow: inset 0 0 0 2px var(--deep), inset 0 0 0 3px #e5d9ce; }
+.crest svg { width: 25px; height: 25px; }
+.crest small { font-size: .43rem; font-weight: 700; letter-spacing: .06em; }
+.nav { display: flex; gap: clamp(15px, 2vw, 30px); color: var(--text); }
+.nav a { text-decoration: none; font-size: .94rem; }
+.nav a:hover, .footer a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.mobile-nav { display: none; }
+.button { display: inline-flex; justify-content: center; align-items: center; gap: 10px; cursor: pointer; text-align: center; text-decoration: none; background: var(--deep); border: 1px solid transparent; border-radius: 12px; color: white; padding: 13px 22px; font: 700 .94rem/1.25 var(--body); }
+.button:hover { background: var(--deep); }
+.button.light { color: var(--ink); background: var(--white); border-color: #ddcfc3; }
+.button.light:hover { background: var(--sand); }
+.button.small { padding: 8px 12px; border-radius: 8px; font-size: .8rem; white-space: nowrap; }
+.nav-book { padding: 10px 19px; white-space: nowrap; }
+.hero { padding: 56px 0 50px; background: radial-gradient(ellipse 30% 65% at 98% 10%, #e9e5e0, transparent), radial-gradient(ellipse 22% 60% at 1% 100%, #e9edec, transparent), var(--paper); }
+.trust-pill { display: inline-block; padding: 5px 16px; border: 1px solid #ddcfc3; border-radius: 50px; background: var(--sand); color: var(--deep); font: 700 .9rem/1.5 var(--body); text-transform: uppercase; }
+.hero h1 { font-size: clamp(2.35rem, 4vw, 3.15rem); letter-spacing: -.025em; margin: 20px 0 6px; }
+.hero h1 em { color: var(--deep); font-style: normal; }
+.hero h2 { color: var(--ink); font-weight: 600; max-width: 36rem; }
+.hero-copy > p:not(.trust-pill) { color: var(--text); font-size: 1.16rem; margin-top: 24px; }
+.actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 30px; }
+.hero .actions .button { min-height: 55px; padding-inline: 27px; }
+.hero .actions .button:first-child { box-shadow: var(--shadow); }
+.hero-checks { list-style: none; padding: 0; margin: 34px 0 0; display: flex; flex-wrap: wrap; gap: 9px 24px; color: var(--text); font-size: .9rem; }
+.hero-checks li::before, .heritage-list li::before { content: '✓'; margin-right: 8px; border-radius: 50%; display: inline-grid; place-items: center; width: 22px; height: 22px; background: var(--sand); color: var(--deep); font-weight: 700; }
+.portrait { position: relative; display: grid; place-items: center; background: var(--portrait); color: var(--deep); }
+.badge { display: inline-block; border-radius: 30px; padding: 5px 12px; font-size: .8rem; line-height: 1.2; font-weight: 700; color: white; background: var(--deep); }
+.portrait .badge { position: absolute; top: 16px; left: 15px; }
+.trust-band, .footer { background: var(--ink); color: white; }
+.trust-band { padding: 40px 0; }
+.trust-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 32px); }
+.trust-grid article { display: flex; gap: 15px; padding: 16px; border-radius: 16px; border: 1px solid #ffffff20; background: #ffffff0d; }
+.trust-grid h3 { font-size: 1rem; }
+.trust-grid p { color: #e3d9d0; font-size: .875rem; margin-top: 6px; }
+.icon { flex: none; width: 54px; height: 54px; display: inline-grid; place-items: center; border-radius: 15px; color: var(--deep); background: var(--sand); font-size: 1.55rem; line-height: 1; }
+.trust-grid .icon { width: 47px; height: 47px; background: var(--deep); color: white; border-radius: 12px; }
+.heritage, .booking { background: var(--sand); }
+.heritage-grid { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(28px, 4vw, 48px); align-items: center; }
+.heritage-card { padding: clamp(24px, 3vw, 40px); background: var(--white); border: 1px solid var(--border); border-radius: 25px; box-shadow: var(--shadow); }
+.overline { color: var(--deep); font: 700 .82rem/1.4 var(--body); letter-spacing: .085em; text-transform: uppercase; }
+.heritage h2 { margin: 18px 0 22px; }
+.heritage-grid > div > p:not(.overline) { color: var(--text); font-size: 1.06rem; }
+.heritage-list { list-style: none; border-top: 1px solid var(--border); padding: 20px 0 0; margin: 20px 0; }
+.heritage-list li { position: relative; padding-left: 34px; margin-bottom: 13px; line-height: 1.35; }
+.heritage-list li::before { position: absolute; top: 0; left: 0; }
+.heritage-list span { display: block; color: var(--text); font-size: .875rem; }
+blockquote { background: var(--paper); border: 1px solid var(--border); padding: 14px; border-radius: 13px; margin: 0; font-size: .875rem; font-style: italic; color: var(--text); }
+cite { display: block; font-weight: 700; font-style: normal; }
+.section-heading { text-align: center; max-width: 770px; margin: 0 auto clamp(30px, 4vw, 56px); }
+.section-heading h2 { margin: 8px 0 12px; }
+.section-heading > p:last-child { color: var(--text); font-size: 1.15rem; }
+.treatment-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.treatment { display: flex; flex-direction: column; min-height: 295px; padding: 28px; background: var(--white); border: 1px solid var(--border); border-radius: 17px; box-shadow: 0 2px 3px #33221808; }
+.treatment:first-child .icon { color: white; background: var(--deep); }
+.treatment h3 { margin: 22px 0 9px; }
+.treatment p { color: var(--text); font-size: .96rem; margin-bottom: 12px; }
+.treatment > a { margin-top: auto; padding-top: 12px; font-weight: 700; font-size: .9rem; color: var(--deep); text-decoration: none; }
+.treatment > a:hover { text-decoration: underline; }
+.treatment > a span { margin-left: 8px; }
+details summary { cursor: pointer; font-weight: 700; }
+.sample { margin-bottom: 5px; color: var(--text); font-size: .85rem; }
+.sample img, .gallery img { display: block; width: 100%; height: 160px; object-fit: cover; margin-top: 12px; border-radius: 10px; }
+.gallery { margin-top: 26px; color: var(--deep); }
+.gallery > div { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); }
+figure { margin: 0; }
+figcaption { font-size: .86rem; margin-top: 5px; }
+.team-wrap { max-width: 1088px; }
+.team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.doctor { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--border); border-radius: 25px; overflow: hidden; box-shadow: var(--shadow); }
+.portrait { aspect-ratio: 1.06; overflow: hidden; }
+.portrait img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+.doctor:nth-child(2) .badge { background: var(--ink); }
+.portrait-tags { position: absolute; bottom: 14px; left: 16px; right: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; }
+.portrait-tags span { border-radius: 8px; background: var(--white); color: var(--ink); padding: 4px 10px; font-size: .77rem; font-weight: 700; }
+.portrait-tags span + span { color: white; background: var(--deep); }
+.doctor-copy { flex: 1; display: flex; flex-direction: column; padding: clamp(22px, 3vw, 32px); }
+.doctor-copy h3 { font-size: 1.48rem; margin-bottom: 5px; }
+.doctor-copy .overline { letter-spacing: .035em; }
+.doctor-copy > p:not(.overline) { color: var(--text); margin: 15px 0; font-size: .96rem; }
+.skills { list-style: none; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 0 24px; margin: 5px 0 10px; }
+.skills li { background: var(--sand); border-radius: 25px; padding: 3px 12px; color: var(--deep); font-size: .8rem; font-weight: 700; }
+.doctor-copy .button { margin-top: auto; }
+.doctor:nth-child(2) .button { background: var(--coral); color: var(--ink); }
+.doctor:nth-child(2) .button:hover { background: var(--coral-active); color: var(--paper); }
+.visiting { display: flex; align-items: center; gap: 16px; margin-top: 40px; padding: 24px; border-radius: 16px; border: 1px solid var(--border); background: var(--white); }
+.visiting h3 { font-size: 1rem; }
+.visiting p { margin-top: 5px; color: var(--text); font-size: .95rem; }
+.visiting a { flex: none; }
+.booking-grid { max-width: 960px; display: grid; grid-template-columns: 5fr 7fr; border: 1px solid var(--border); border-radius: 25px; background: var(--white); overflow: hidden; box-shadow: var(--shadow); }
+.booking-intro, form { padding: clamp(24px, 4vw, 40px); }
+.booking-intro { background: var(--deep); color: white; }
+.booking-intro .badge { background: var(--deep); }
+.booking-intro h2 { margin: 18px 0; }
+.booking-intro a { display: inline-block; margin-top: 20px; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+.fields label { display: grid; gap: 7px; color: var(--deep); font-weight: 700; font-size: .85rem; }
+.fields input, .fields select { font: inherit; font-weight: 400; color: var(--ink); width: 100%; min-width: 0; min-height: 43px; background: var(--paper); border: 1px solid #cbbbaf; border-radius: 9px; padding: 9px; }
+form .button { width: 100%; }
+.form-note { color: var(--text); font-size: .85rem; margin-top: 8px; }
+.footer { padding: 50px 0 22px; }
+.footer-grid { display: grid; grid-template-columns: 1.15fr .8fr .85fr 1.25fr; gap: 24px; }
+.footer h2 { font-size: 1.2rem; }
+.footer h3 { font-size: 1rem; }
+.footer h2, .footer h3 { margin-bottom: 14px; }
+.footer p, .footer a { font-size: .9rem; color: #f1e8df; overflow-wrap: anywhere; }
+.footer a { display: block; margin-top: 4px; }
+.footer-bottom { border-top: 1px solid #ffffff36; padding-top: 14px; margin-top: 28px; font-size: .85rem; color: #e4d8ce; }
+@media (max-width: 1050px) {
+    .nav { display: none; }
+    .mobile-nav { display: block; margin-left: auto; position: relative; }
+    .mobile-nav summary { color: var(--deep); }
+    .mobile-nav nav { min-width: 165px; position: absolute; right: 0; top: calc(100% + 8px); background: var(--white); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); }
+    .mobile-nav nav a { display: block; padding: 8px 12px; text-decoration: none; }
+    .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+    .wrap { width: calc(100% - 32px); }
+    .header-layout { min-height: 70px; gap: 12px; }
+    .brand-meta i, .nav-book { display: none; }
+    .crest { width: 48px; height: 48px; border-width: 4px; }
+    .crest svg { width: 20px; height: 20px; }
+    .heritage-grid, .booking-grid { grid-template-columns: 1fr; }
+    .hero { padding-top: 42px; }
+    .hero-copy > p:not(.trust-pill) { font-size: 1.02rem; }
+    .team-grid, .treatment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .treatment { padding: 20px; }
+    .visiting { align-items: flex-start; flex-wrap: wrap; }
+    .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 500px) {
+    .treatment-grid, .team-grid, .trust-grid, .fields, .footer-grid { grid-template-columns: 1fr; }
+    .trust-pill { font-size: .76rem; }
+    .hero .actions .button { padding-inline: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+
+/* Editorial surfaces */
+h1, h2, h3 { font-weight: 500; letter-spacing: -.02em; }
+h2 { font-size: clamp(2.15rem, 4vw, 3rem); line-height: 1.05; }
+.brand strong { font-weight: 600; }
+.header-layout { min-height: 64px; }
+.crest { width: 44px; height: 44px; border: 1px solid var(--border); outline: none; box-shadow: none; background: var(--card); color: var(--deep); }
+.crest svg { width: 21px; height: 21px; }
+.hero { padding: clamp(50px, 8vw, 96px) 0; background: var(--paper); }
+.hero-copy { max-width: 48rem; margin-inline: auto; text-align: center; }
+.hero-copy .actions, .hero-checks { justify-content: center; }
+.hero h1 { max-width: 15ch; margin-inline: auto; font-size: clamp(3rem, 6vw, 4.5rem); line-height: .95; letter-spacing: -.035em; }
+.hero h1 em { color: inherit; }
+.hero h2 { font: 500 clamp(1.12rem, 2vw, 1.4rem)/1.35 var(--body); letter-spacing: -.02em; margin: 19px auto 0; }
+.hero-copy > p:not(.trust-pill) { max-width: 55ch; margin-inline: auto; font-size: 1rem; }
+.trust-pill, .skills li { background: var(--card); color: var(--text); }
+.button { min-height: 44px; border-radius: 8px; padding: 12px 20px; background: var(--coral); color: var(--ink); font-weight: 600; }
+.button:hover, .button:active { background: var(--coral-active); color: var(--paper); }
+.button.light { background: var(--paper); border-color: var(--border); color: var(--ink); }
+.button.light:hover { background: var(--card); }
+.button.small { min-height: 40px; }
+.trust-band, .footer { background: var(--dark); color: var(--paper); }
+.trust-grid article { background: var(--dark-elevated); border-radius: 12px; }
+.trust-grid h3 { font: 500 1rem/1.4 var(--body); letter-spacing: 0; }
+.trust-grid .icon { background: var(--dark); color: var(--paper); }
+.trust-grid p, .footer p, .footer a, .footer-bottom { color: var(--on-dark-soft); }
+.heritage-card, .treatment, .doctor, .visiting, .booking-grid { border-radius: 12px; box-shadow: none; }
+.heritage-card, .treatment, .doctor, .visiting { background: var(--card); }
+.treatment { padding: 32px; }
+.treatment h3, .visiting h3 { font: 600 1.125rem/1.35 var(--body); letter-spacing: -.02em; }
+.treatment .icon, .treatment:first-child .icon { background: var(--sand); color: var(--deep); }
+.doctor-copy h3 { font-size: 2rem; }
+.doctor:nth-child(2) .badge { background: var(--dark); }
+.booking-intro { background: var(--coral); color: var(--ink); }
+.booking-intro .badge { background: var(--paper); color: var(--ink); }
+.fields input, .fields select { border-radius: 8px; padding-inline: 14px; }
+:where(a, button, summary, input, select):focus-visible { outline-color: var(--deep); }
+.footer :focus-visible { outline-color: var(--coral); }
+.footer { padding-block: 64px 24px; }
+@media (max-width: 900px) {
+    .treatment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+    .hero h1 { max-width: 15ch; }
+    .treatment { padding: 24px; }
+}
+@media (max-width: 500px) {
+    .hero h1 { font-size: clamp(2.5rem, 11vw, 3.5rem); }
+    .treatment-grid { grid-template-columns: 1fr; }
+}
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 88px);
+    isolation: isolate;
+}
+.hero-logo {
+    display: block;
+    width: min(100%, 390px);
+    height: auto;
+    justify-self: center;
+    filter: brightness(1.025);
+    mix-blend-mode: multiply;
+}
+@media (min-width: 761px) {
+    .hero-copy { margin-inline: 0; text-align: left; }
+    .hero-copy .actions, .hero-checks { justify-content: flex-start; }
+    .hero-copy h1, .hero-copy h2, .hero-copy > p:not(.trust-pill) { margin-inline: 0; }
+}
+@media (max-width: 760px) {
+    .hero-layout { grid-template-columns: 1fr; }
+    .hero-logo { width: min(58vw, 260px); }
+}
+
+.locations .section-heading { margin-bottom: 28px; }
+.location-grid {
+    max-width: 640px;
+    margin-inline: auto;
+}
+.location-card {
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+.location-card iframe { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; border: 0; }
+.location-action { padding: 16px; text-align: center; }
+</style>
 </head>
-
 <body>
-    <header class="site-top"><a class="brand" href="#top">Sri Sai<small>Dental Specialities</small></a>
-        <nav class="primary" aria-label="Main navigation"><a href="#about">About</a><a href="#services">Treatments</a><a href="#doctors">Doctors</a><a href="#book">Contact</a></nav><div class="tr"><a class="pill fill header-book" href="#book">Book appointment</a>
-            <div class="lang-wrap" id="langWrap">
-                <button class="lang-btn" id="langBtn" aria-label="Change language">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10A15.3 15.3 0 0 1 12 2z"/></svg>
-                    <span id="langLabel">EN</span>
-                    <span style="font-size:10px">▼</span>
-                </button>
-                <div class="lang-dd" id="langDd">
-                    <button data-lang="en" class="active"><span class="flag">🇬🇧</span> English</button>
-                    <button data-lang="kn"><span class="flag">🇮🇳</span> ಕನ್ನಡ</button>
-                    <button data-lang="te"><span class="flag">🇮🇳</span> తెలుగు</button>
-                </div>
-            </div>
-            <a class="callbtn" href="tel:+918050956789" aria-label="Call"><svg viewBox="0 0 24 24"
-                    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path
-                        d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
-                </svg></a><button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
-        </div>
-    </header>
-    <div class="menu" id="menu">
-        <div class="mh"><span class="brand">Sri Sai<small>Dental Specialities</small></span><button
-                id="mclose">CLOSE</button></div><a href="#top">Home</a><a href="#about">About</a><a
-            href="#reviews">Reviews</a><a href="#gallery">Our Clinic</a><a href="#services">Treatments</a><a
-            href="#book">Book Appointment</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="wrap header-layout">
+    <a class="brand" href="#home"><span class="crest" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7C10 2 4 7 6 14l4 12c1 3 3 2 4-1l1-5c.3-1 1.7-1 2 0l1 5c1 3 3 4 4 1l4-12c2-7-4-12-10-7Z"/><path d="M12 9c2 1.5 5 2 8 .5"/></svg><small>EST. 2000</small></span><span><strong>Sri Sai Dental Specialities</strong><span class="brand-meta"><b>Trusted Since 2000</b><i>• Your Smile Our Passion</i></span></span></a>
+    <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#treatments">Treatments</a><a href="#doctors">Doctors</a><a href="#location">Maps</a><a href="#contact">Contact</a><a href="#book">Book Appointment</a></nav></details>
+    <nav class="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#treatments">Treatments</a><a href="#doctors">Doctors</a><a href="#location">Maps</a><a href="#contact">Contact</a></nav>
+    <a class="button nav-book" href="#book"><span aria-hidden="true">▣</span> Book Appointment</a>
+</div></header>
+<main id="main">
+<section class="hero" id="home"><div class="wrap hero-layout">
+    <div class="hero-copy">
+        <p class="trust-pill">★ &nbsp; Trusted Since 2000 • 25+ Years of Excellence &nbsp; ★</p>
+        <h1>Your Smile, <em>Our Passion.</em></h1>
+        <h2>Gentle &amp; Advanced Dental Care.</h2>
+        <p>For over two decades, <strong>Sri Sai Dental Specialities</strong> has provided compassionate, precise dental care, helping generations of families achieve healthy, confident smiles in a calm clinical environment.</p>
+        <div class="actions"><a class="button" href="#book">Book an Appointment <span aria-hidden="true">⟶</span></a><a class="button light" href="#treatments">Explore Treatments</a></div>
+        <ul class="hero-checks"><li>Gentle Dentistry</li><li>Sterilisation</li></ul>
     </div>
-
-    <section class="hero" id="top">
-        <div class="hero-copy">
-            <p class="hero-kicker">✦ &nbsp; TRUSTED SINCE 2000</p>
-            <h1>Your smile,<br><em>our passion.</em></h1>
-            <h2>Gentle &amp; advanced dental care</h2>
-            <p>Compassionate family dentistry in Bellary, from preventive checkups to restorative and cosmetic care.</p>
-            <div class="hero-actions"><a class="pill fill" href="#book">Book an appointment</a><a class="pill" href="#services">Explore treatments</a></div>
-        </div>
-        <div class="dcard rv">
-            <div class="photo">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <circle cx="12" cy="8" r="4.5" />
-                    <path d="M3 22c0-5 4-8 9-8s9 3 9 8z" />
-                </svg>
-                <div class="badge"><strong>4.8★</strong>101 Google reviews</div>
-                <b>DOCTOR PHOTO PLACEHOLDER</b>
-            </div>
-            <div class="dinfo">
-                <h2>Dr. Y. Ugandhar</h2>
-                <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5" />
-                    </svg>KSDC Reg. No. 5214A</p>
-                <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <circle cx="12" cy="7" r="3.5" />
-                        <path d="M5 21c0-4 3-7 7-7s7 3 7 7z" />
-                    </svg>Dental Surgeon</p>
-                <p class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="7" width="18" height="13" rx="2" />
-                        <path d="M12 10v7M8.5 13.5h7" />
-                    </svg>25+ Years Experience</p>
-                <p class="o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" />
-                        <circle cx="12" cy="9.5" r="2.5" />
-                    </svg>Bellary, Karnataka</p>
-                <a class="pill" href="#book">Book Appointment</a>
-            </div>
-        </div>
-    </section>
-    <section id="quick">
-        <div class="qr rv">
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" />
-                    <circle cx="12" cy="9.5" r="2.5" />
-                </svg></div>
-            <div>
-                <h3>Locate Clinic</h3><a class="pill"
-                    href="https://www.google.com/maps/place/Sri+Sai+Dental+Specialities/@15.1525282,76.902433,17z/data=!3m1!4b1!4m6!3m5!1s0x3bb713cf3d55d6df:0xeaa71a9e3817e374!8m2!3d15.1525282!4d76.902433!16s%2Fg%2F11b7kj7344"
-                    target="_blank" rel="noopener">Visit Now →</a>
-            </div>
-        </div>
-        <div class="qr rv">
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="7" r="3.5" />
-                    <path d="M5 21c0-4 3-7 7-7s7 3 7 7z" />
-                </svg></div>
-            <div>
-                <h3>Our Treatments</h3><a class="pill" href="#services">View All →</a>
-            </div>
-        </div>
-        <div class="qr rv">
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" />
-                </svg></div>
-            <div>
-                <h3>Appointment</h3><a class="pill" href="#book">Book Now →</a>
-            </div>
-        </div>
-    </section>
-
-    <section id="about">
-        <span class="tag rv">About Doctor</span>
-        <p class="lead rv" id="lead">Dr. Y. Ugandhar leads Sri Sai Dental Specialities in Bellary, with 25+ years of
-            experience in root canal treatment, zirconia crowns, bridges and cosmetic dentistry. Patients value his
-            clear explanations and gentle, often single-visit treatment.</p>
-        <div class="stats rv">
-            <div class="stat"><b data-n="25" data-s="+">0</b><small>Years experience</small></div>
-            <div class="stat"><b data-n="101">0</b><small>Google reviews</small></div>
-            <div class="stat"><b data-n="16">0</b><small>Treatments</small></div>
-        </div>
-    </section>
-
-
-
-    <section id="doctors">
-        <p class="hero-kicker">RESIDENT CLINICAL TEAM</p>
-        <h2>Meet our doctors.</h2>
-        <div class="team">
-            <article><div class="clinic-placeholder"><span aria-hidden="true">YU</span>Doctor photo placeholder</div><div><h3>Dr. Y. Ugandhar</h3><p>Chief Doctor &amp; Proprietor · KSDC Reg. No. 5214A</p><p>Restorative dentistry, endodontics, and full-mouth rehabilitation.</p><a class="pill" href="#book" data-doctor="Dr. Y. Ugandhar">Request a consultation</a></div></article>
-            <article><div class="clinic-placeholder"><span aria-hidden="true">YS</span>Doctor photo placeholder</div><div><h3>Dr. Y. Sridevi</h3><p>Resident Family Dentist</p><p>Preventive family dentistry, pediatric care, and cosmetic restorations.</p><a class="pill" href="#book" data-doctor="Dr. Y. Sridevi">Request a consultation</a></div></article>
-        </div>
-        <p class="specialists">Visiting implantologists, orthodontists, and oral surgeons are available by appointment.</p>
-    </section>
-    <section id="reviews">
-        <span class="tag rv">Our Patients Speak</span>
-        <h2 class="rv">Trusted by<br>patients.</h2>
-        <div class="car" id="car2">
-            <article class="cert rt">
-                <div class="stars">★★★★★</div>
-                <blockquote>&ldquo;Dr. Y. Yugandar sir explained the procedure in detail, made me feel comfortable at
-                    every step, and ensured the treatment was smooth and painless. The bridge fits perfectly, looks
-                    completely natural, and has restored both my smile and confidence.&rdquo;</blockquote>
-                <div class="by">
-                    <h3>Suma M</h3>
-                    <p>3 months ago · Google review</p>
-                </div>
-            </article>
-            <article class="cert rt">
-                <div class="stars">★★★★★</div>
-                <blockquote>&ldquo;Doctor and Everyone at the clinic really made me comfortable during the surgery,
-                    entire process was so smooth and pain free.&rdquo;</blockquote>
-                <div class="by">
-                    <h3>Preethi T</h3>
-                    <p>6 months ago · Google review</p>
-                </div>
-            </article>
-            <article class="cert rt">
-                <div class="stars">★★★★★</div>
-                <blockquote>&ldquo;The root canal was performed with such precision and care — it was virtually
-                    painless, which speaks volumes about the expertise and gentle approach of the dental team.&rdquo;
-                </blockquote>
-                <div class="by">
-                    <h3>shilpa kata</h3>
-                    <p>a year ago · Google review</p>
-                </div>
-            </article>
-            <article class="cert rt">
-                <div class="stars">★★★★★</div>
-                <blockquote>&ldquo;Excellent care and treatment. Explained in detail before the procedure and guided me
-                    properly.&rdquo;</blockquote>
-                <div class="by">
-                    <h3>Jagadeesh Rachamadugu</h3>
-                    <p>6 months ago · Google review</p>
-                </div>
-            </article>
-            <article class="cert rt">
-                <div class="stars">★★★★★</div>
-                <blockquote>&ldquo;Dr Yugundhar and his team are amazing. Exceptional care, hygienic, reasonable cost
-                    and friendly atmosphere.&rdquo;</blockquote>
-                <div class="by">
-                    <h3>Lakshmi kumari Buddaraju</h3>
-                    <p>2 years ago · Google review</p>
-                </div>
-            </article>
-            <article class="cert rt">
-                <div class="stars">★★★★★</div>
-                <blockquote>&ldquo;my case was very complicated but they fixed my teeth nicely and also now my smile
-                    looks beautiful again.&rdquo;</blockquote>
-                <div class="by">
-                    <h3>Swetha kallali</h3>
-                    <p>5 years ago · Google review</p>
-                </div>
-            </article>
-            <article class="cert rt">
-                <div class="stars">★★★★★</div>
-                <blockquote>&ldquo;I got my RCT done here, Dr. Yughandar did a great job … the staff is so welcoming. I
-                    highly recommend this clinic to all.&rdquo;</blockquote>
-                <div class="by">
-                    <h3>Arathi Bukkapuram</h3>
-                    <p>a year ago · Google review</p>
-                </div>
-            </article>
-        </div>
-        <div class="cnav"><button class="arr" id="prev2" aria-label="Previous review">←</button>
-            <div class="dots" id="dots2"></div><button class="arr" id="next2" aria-label="Next review">→</button>
-        </div>
-    </section>
-
-    <section id="gallery" class="gal">
-        <div class="gh"><span class="tag rv">Our Clinic</span>
-            <h2 class="rv">Inside the<br>clinic.</h2>
-        </div>
-        <div class="stack" id="stack">
-            <div class="rev">
-                <div class="shot">
-                    <div class="clinic-placeholder"><span aria-hidden="true">✚</span>Clinic image placeholder</div>
-                </div>
-            </div>
-            <div class="rev">
-                <div class="shot">
-                    <div class="clinic-placeholder"><span aria-hidden="true">✚</span>Clinic image placeholder</div>
-                </div>
-            </div>
-            <div class="rev">
-                <div class="shot">
-                    <div class="clinic-placeholder"><span aria-hidden="true">✚</span>Clinic image placeholder</div>
-                </div>
-            </div>
-            <div class="rev">
-                <div class="shot">
-                    <div class="clinic-placeholder"><span aria-hidden="true">✚</span>Clinic image placeholder</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="services">
-        <span class="tag rv">Our Treatments</span>
-        <h2 class="rv">How I can<br>help you.</h2>
-        <div class="svc rv">
-            <div class="top"><span class="n">01</span>
-                <h3>Teeth Whitening</h3><span class="plus">+</span>
-            </div>
-            <div class="body">
-                <div>
-                    <p>Professional whitening for a visibly brighter smile in a single visit. .</p>
-                    <img class="svc-img" src="images/teethwhitening.jpeg" alt="Teeth Whitening" loading="lazy">
-                </div>
-            </div>
-        </div>
-        <div class="svc rv">
-            <div class="top"><span class="n">02</span>
-                <h3>Bonding</h3><span class="plus">+</span>
-            </div>
-            <div class="body">
-                <div>
-                    <p>Tooth-coloured resin to repair chips, gaps and discolouration. .</p><img class="svc-img"
-                        src="images/bonding.png" alt="Bonding" loading="lazy">
-                </div>
-            </div>
-        </div>
-        <div class="svc rv">
-            <div class="top"><span class="n">03</span>
-                <h3>Dental Implants</h3><span class="plus">+</span>
-            </div>
-            <div class="body">
-                <div>
-                    <p>Permanent, natural-looking replacements for missing teeth. .</p><img class="svc-img"
-                        src="images/dental-implant.jpg" alt="Dental Implants" loading="lazy">
-                </div>
-            </div>
-        </div>
-        <div class="svc rv">
-            <div class="top"><span class="n">04</span>
-                <h3>Dentures &amp; Bridges</h3><span class="plus">+</span>
-            </div>
-            <div class="body">
-                <div>
-                    <p>Comfortable, well-fitted solutions to restore chewing and your smile. .</p><img class="svc-img"
-                        src="images/briges.jpg" alt="Dentures &amp; Bridges" loading="lazy">
-                </div>
-            </div>
-        </div>
-        <div class="svc rv">
-            <div class="top"><span class="n">05</span>
-                <h3>Extractions</h3><span class="plus">+</span>
-            </div>
-            <div class="body">
-                <div>
-                    <p>Gentle, careful tooth removal with a focus on comfort and quick healing. .</p>
-                    <img class="svc-img" src="images/extraction.png" alt="Extractions" loading="lazy">
-                </div>
-            </div>
-        </div>
-        <div class="svc rv">
-            <div class="top"><span class="n">06</span>
-                <h3>Fillings &amp; Sealants</h3><span class="plus">+</span>
-            </div>
-            <div class="body">
-                <div>
-                    <p>Repair cavities and protect teeth from future decay. .</p><img class="svc-img"
-                        src="images/filling.webp" alt="Fillings &amp; Sealants" loading="lazy">
-                </div>
-            </div>
-        </div>
-        <div class="svc rv">
-            <div class="top"><span class="n">07</span>
-                <h3>Mouth Guards</h3><span class="plus">+</span>
-            </div>
-            <div class="body">
-                <div>
-                    <p>Custom-fitted guards for sports and for night-time grinding. .</p><img class="svc-img"
-                        src="images/mouth_guard.jpeg" alt="Mouth Guards" loading="lazy">
-                </div>
-            </div>
-        </div>
-        <div class="svc rv">
-            <div class="top"><span class="n">08</span>
-                <h3>Root Canals (RCT)</h3><span class="plus">+</span>
-            </div>
-            <div class="body">
-                <div>
-                    <p>Gentle root canal treatment to save an infected or damaged tooth, often completed in a single
-                        visit. .</p><img class="svc-img" src="images/rct.jpg" alt="Root Canals (RCT)" loading="lazy">
-                </div>
-            </div>
-        </div>
-        <div class="svc rv">
-            <div class="top"><span class="n">09</span>
-                <h3>Teeth Reshaping</h3><span class="plus">+</span>
-            </div>
-            <div class="body">
-                <div>
-                    <p>Subtle contouring to even out shape, length and surface. .</p><img class="svc-img"
-                        src="images/reshaping.jpg" alt="Teeth Reshaping" loading="lazy">
-                </div>
-            </div>
-        </div>
-        <div class="svc rv">
-            <div class="top"><span class="n">10</span>
-                <h3>Veneers &amp; Crowns</h3><span class="plus">+</span>
-            </div>
-            <div class="body">
-                <div>
-                    <p>Thin shells and caps that restore strength, shape and colour. .</p><img class="svc-img"
-                        src="images/veneers.jpg" alt="Veneers &amp; Crowns" loading="lazy">
-                </div>
-            </div>
-        </div>
-        <div class="svc rv">
-            <div class="top"><span class="n">11</span>
-                <h3>X-Ray</h3><span class="plus">+</span>
-            </div>
-            <div class="body">
-                <div>
-                    <p>Digital dental X-rays for accurate diagnosis with minimal radiation. .</p><img class="svc-img"
-                        src="images/xray.avif" alt="Digital Dental X-Ray" loading="lazy">
-                </div>
-            </div>
-        </div>
-        <div class="svc rv">
-            <div class="top"><span class="n">12</span>
-                <h3>Flap Surgery</h3><span class="plus">+</span>
-            </div>
-            <div class="body">
-                <div>
-                    <p>Gum surgery to clean deep pockets and treat advanced gum disease. .</p>
-                </div>
-            </div>
-        </div>
-        <div class="svc rv">
-            <div class="top"><span class="n">13</span>
-                <h3>Zirconia / Ceramic Crown &amp; Bridge Work</h3><span class="plus">+</span>
-            </div>
-            <div class="body">
-                <div>
-                    <p>Strong, metal-free restorations that closely match natural teeth. .</p><img class="svc-img"
+    <img class="hero-logo" src="images/logo.jpeg" alt="Sri Sai Dental Specialities logo" width="996" height="1086">
+</div></section>
+<section class="trust-band" aria-label="Clinic standards"><div class="wrap trust-grid"><article><span class="icon" aria-hidden="true">◷</span><div><h3>Trusted Since 2000</h3><p>Over 25 years of dedicated family dental care and community trust.</p></div></article><article><span class="icon" aria-hidden="true">◇</span><div><h3>Sterlisation</h3><p>Autoclave sterlisation for all reusable dental instruments. Instruments undergo ultrasonic cleaning followed by high-pressure vacuum steam sterilisation at 134°C.</p></div></article><article><span class="icon" aria-hidden="true">ϟ</span><div><h3>Painless Digital Dentistry</h3><p>Modern rotary endodontics, intraoral cameras, and low-dose imaging.</p></div></article><article><span class="icon" aria-hidden="true">♧</span><div><h3>Multi-Speciality Care</h3><p>Dental care under one roof for children, adults, and seniors.</p></div></article></div></section>
+<section class="section heritage" id="about"><div class="wrap heritage-grid">
+    <article class="heritage-card"><p class="overline">Established in 2000</p><h3>Your Smile Our Passion</h3><ul class="heritage-list">
+        <li><strong>25+ Years of Proven Clinical Trust</strong><span>Serving families across generations with honest diagnoses and ethical treatment plans.</span></li>
+        <li><strong>Modern Ergonomic Operatories</strong><span>Designed for patient comfort with quiet instruments and intraoral visuals.</span></li>
+        <li><strong>Transparent &amp; Unhurried Consultations</strong><span>We explain your options clearly so you can make informed decisions.</span></li>
+    </ul><blockquote>“Since opening our doors in 2000, our mission has never changed: treat every patient like family, preserve natural teeth with precision, and make every smile healthier and brighter.”<cite>— Dr. Y. Ugandhar, Chief Doctor &amp; Proprietor</cite></blockquote></article>
+    <div><p class="overline">Our Heritage • Trusted Since 2000</p><h2>Over Two Decades of Compassionate Dental Excellence.</h2>
+    <p>Founded in <strong>2000, Sri Sai Dental Specialities</strong> has grown into a trusted clinic for comprehensive oral healthcare. Guided by our motto, <em>“Your Smile Our Passion,”</em> we blend clinical experience with modern dental technology.</p>
+    <p>Whether you’re visiting for a preventive checkup, relief from tooth pain, or restoration with dental implants or clear aligners, we aim to make each visit calm and comfortable.</p>
+    <div class="actions"><a class="button" href="#book">Schedule Your Visit</a><a class="button light" href="#hours">View Clinic Timings</a></div></div>
+</div></section>
+<section class="section" id="treatments"><div class="wrap">
+    <div class="section-heading"><p class="overline">Comprehensive Specialities</p><h2>Specialized Dental Treatments</h2><p>Evidence-based dental care tailored to your comfort. Choose a treatment to request a consultation.</p></div>
+    <div class="treatment-grid"><article class="treatment"><span class="icon" aria-hidden="true">♧</span><h3>Root Canal Treatment</h3><p>Rotary endodontics and electronic apex locators help preserve infected natural teeth, with care tailored to your comfort.</p><details class="sample"><summary>View treatment image</summary><img src="images/rct.jpg" alt="Root Canal Treatment" loading="lazy"></details><a href="#book" data-treatment="Root Canal Treatment">Book This Treatment <span aria-hidden="true">›</span></a></article>
+<article class="treatment"><span class="icon" aria-hidden="true">⊕</span><h3>Dental Implants</h3><p>Titanium and zirconia implant options replace missing teeth and help restore chewing function.</p><details class="sample"><summary>View treatment image</summary><img src="images/dental-implant.jpg" alt="Dental Implants" loading="lazy"></details><a href="#book" data-treatment="Dental Implants">Book This Treatment <span aria-hidden="true">›</span></a></article>
+<article class="treatment"><span class="icon" aria-hidden="true">≋</span><h3>Orthodontics &amp; Clear Aligners</h3><p>Clear aligners, ceramic braces, and self-ligating braces are available to help straighten your smile.</p><a href="#book" data-treatment="Orthodontics &amp; Clear Aligners">Book This Treatment <span aria-hidden="true">›</span></a></article>
+<article class="treatment"><span class="icon" aria-hidden="true">✧</span><h3>Cosmetic Smile Design</h3><p>Porcelain veneers, teeth whitening, and aesthetic bonding tailored to your natural smile.</p><details class="sample"><summary>View treatment image</summary><img src="images/teethwhitening.jpeg" alt="Cosmetic Smile Design" loading="lazy"></details><a href="#book" data-treatment="Cosmetic Smile Design">Book This Treatment <span aria-hidden="true">›</span></a></article>
+<article class="treatment"><span class="icon" aria-hidden="true">☺</span><h3>Pediatric Dentistry</h3><p>Gentle visits for children, including fluoride protection, fillings, and preventive sealants.</p><a href="#book" data-treatment="Pediatric Dentistry">Book This Treatment <span aria-hidden="true">›</span></a></article>
+<article class="treatment"><span class="icon" aria-hidden="true">▤</span><h3>Wisdom Tooth &amp; Oral Surgery</h3><p>Removal of impacted wisdom teeth and minor oral surgery, with guidance for recovery.</p><details class="sample"><summary>View treatment image</summary><img src="images/extraction.png" alt="Wisdom Tooth &amp; Oral Surgery" loading="lazy"></details><a href="#book" data-treatment="Wisdom Tooth &amp; Oral Surgery">Book This Treatment <span aria-hidden="true">›</span></a></article></div>
+    <details class="gallery"><summary>Browse all original treatment images</summary><div><figure><img class="svc-img" src="images/teethwhitening.jpeg" alt="Teeth Whitening" loading="lazy"><figcaption>Teeth Whitening</figcaption></figure>
+<figure><img class="svc-img"
+                        src="images/bonding.png" alt="Bonding" loading="lazy"><figcaption>Bonding</figcaption></figure>
+<figure><img class="svc-img"
+                        src="images/dental-implant.jpg" alt="Dental Implants" loading="lazy"><figcaption>Dental Implants</figcaption></figure>
+<figure><img class="svc-img"
+                        src="images/briges.jpg" alt="Dentures &amp; Bridges" loading="lazy"><figcaption>Dentures &amp; Bridges</figcaption></figure>
+<figure><img class="svc-img" src="images/extraction.png" alt="Extractions" loading="lazy"><figcaption>Extractions</figcaption></figure>
+<figure><img class="svc-img"
+                        src="images/filling.webp" alt="Fillings &amp; Sealants" loading="lazy"><figcaption>Fillings &amp; Sealants</figcaption></figure>
+<figure><img class="svc-img"
+                        src="images/mouth_guard.jpeg" alt="Mouth Guards" loading="lazy"><figcaption>Mouth Guards</figcaption></figure>
+<figure><img class="svc-img" src="images/rct.jpg" alt="Root Canals (RCT)" loading="lazy"><figcaption>Root Canals (RCT)</figcaption></figure>
+<figure><img class="svc-img"
+                        src="images/reshaping.jpg" alt="Teeth Reshaping" loading="lazy"><figcaption>Teeth Reshaping</figcaption></figure>
+<figure><img class="svc-img"
+                        src="images/veneers.jpg" alt="Veneers &amp; Crowns" loading="lazy"><figcaption>Veneers &amp; Crowns</figcaption></figure>
+<figure><img class="svc-img"
+                        src="images/xray.avif" alt="Digital Dental X-Ray" loading="lazy"><figcaption>X-Ray</figcaption></figure>
+<figure><img class="svc-img"
                         src="images/zirconia-vs-ceramic-metal-crowns.avif"
-                        alt="Zirconia / Ceramic Crown &amp; Bridge Work" loading="lazy">
-                </div>
-            </div>
+                        alt="Zirconia / Ceramic Crown &amp; Bridge Work" loading="lazy"><figcaption>Zirconia / Ceramic Crown &amp; Bridge Work</figcaption></figure></div></details>
+</div></section>
+<section class="section heritage" id="doctors"><div class="wrap team-wrap">
+    <div class="section-heading"><p class="overline">Dedicated Resident Clinical Team</p><h2>Meet Our Doctors</h2><p>Personal, consistent dental care from our resident doctors, with visiting specialists available by appointment.</p></div>
+    <div class="team-grid"><article class="doctor"><div class="portrait">
+        <img src="images/WhatsApp%20Image%202026-12-10%20at%209.15.30%20AM.jpeg" width="1200" height="1600" alt="Dr. Y. Ugandhar" loading="lazy">
+        <span class="badge">Chief Doctor &amp; Proprietor</span>
+        <div class="portrait-tags"><span>KSDC Reg. No. 5214A</span><span>Trusted Since 2000</span></div>
+    </div><div class="doctor-copy"><h3>Dr. Y. Ugandhar</h3><p class="overline">Chief Doctor &amp; Proprietor • 25+ Years Experience</p><p>Founding Chief Doctor of Sri Sai Dental Specialities since 2000, Dr. Y. Ugandhar brings over two and a half decades of experience in restorative dentistry, precision endodontics, and full-mouth rehabilitation.</p>
+    <ul class="skills"><li>Comprehensive Restorative Care</li><li>Endodontics</li><li>Full-Mouth Rehabilitation</li></ul>
+    <a class="button" href="#book" data-doctor="Dr. Y. Ugandhar">Consult with Dr. Y. Ugandhar <span aria-hidden="true">›</span></a></div></article>
+<article class="doctor"><div class="portrait">
+        <img src="images/WhatsApp%20Image%202026-12-10%20at%209.15.31%20AM.jpeg" width="1600" height="1200" alt="Dr. Y. Sridevi" loading="lazy">
+        <span class="badge">Resident Family Dentist</span>
+        <div class="portrait-tags"><span>Full-Time Resident Care</span><span>Gentle Family Dentistry</span></div>
+    </div><div class="doctor-copy"><h3>Dr. Y. Sridevi</h3><p class="overline">Resident Family Dentist</p><p>Dr. Y. Sridevi provides empathetic oral care for every generation, with a focus on preventive family dentistry, gentle pediatric care, natural-looking cosmetic restorations, and routine checkups.</p>
+    <ul class="skills"><li>Preventive Family Dentistry</li><li>Gentle Pediatric Care</li><li>Cosmetic Restorations</li><li>Routine Checkups</li></ul>
+    <a class="button" href="#book" data-doctor="Dr. Y. Sridevi">Consult with Dr. Y. Sridevi <span aria-hidden="true">›</span></a></div></article></div>
+    <article class="visiting"><span class="icon" aria-hidden="true">♧</span><div><h3>Visiting Specialist Consultants Available by Appointment</h3><p>We work with visiting implantologists, orthodontists, and oral and maxillofacial surgeons, including Dr. Prasanth Reddy.</p></div><a class="button light" href="#book" data-doctor="Visiting specialist">Request Specialist Slot</a></article>
+</div></section>
+<section class="section booking" id="book"><div class="wrap booking-grid">
+    <div class="booking-intro"><span class="badge">Trusted Since 2000</span><h2>Book Your Dental Appointment</h2><p>Choose your preferred speciality and time slot. Our front desk will confirm availability.</p><p>Call the clinic to ask about same-day care for urgent dental pain.</p><a href="tel:+918050956789">Call 08050956789</a></div>
+    <form id="appointment">
+        <div class="fields">
+            <label>Patient Full Name *<input name="patient" autocomplete="name" placeholder="e.g., Ramesh Kumar" required></label>
+            <label>Phone Number *<input type="tel" name="phone" autocomplete="tel" placeholder="e.g., +91 98765 43210" required></label>
+            <label>Preferred Doctor<select name="doctor"><option>Any available resident doctor</option><option>Dr. Y. Ugandhar</option><option>Dr. Y. Sridevi</option><option>Visiting specialist</option></select></label>
+            <label>Select Treatment *<select name="treatment" required><option>General Checkup &amp; Cleaning</option><option>Root Canal Treatment</option><option>Dental Implants</option><option>Orthodontics &amp; Clear Aligners</option><option>Cosmetic Smile Design</option><option>Pediatric Dentistry</option><option>Wisdom Tooth &amp; Oral Surgery</option><option>Other treatment</option></select></label>
+            <label>Preferred Date *<input type="date" name="date" required></label>
+            <label>Preferred Time Slot *<select name="time" required><option>Morning (10:00 AM – 1:00 PM)</option><option>Evening (4:00 PM – 8:30 PM)</option><option>Ask about another time</option></select></label>
         </div>
-        <div class="svc rv">
-            <div class="top"><span class="n">14</span>
-                <h3>Clear Aligners</h3><span class="plus">+</span>
-            </div>
-            <div class="body">
-                <div>
-                    <p>Transparent aligners to close gaps and straighten teeth without braces.</p>
-                    <div class="svc-img">Treatment image placeholder</div>
-                </div>
-            </div>
-        </div>
-        <div class="svc rv">
-            <div class="top"><span class="n">15</span>
-                <h3>Scaling &amp; Cleaning</h3><span class="plus">+</span>
-            </div>
-            <div class="body">
-                <div>
-                    <p>Professional cleaning to remove plaque and tartar and keep gums healthy.</p>
-                    <div class="svc-img">Treatment image placeholder</div>
-                </div>
-            </div>
-        </div>
-        <div class="svc rv">
-            <div class="top"><span class="n">16</span>
-                <h3>Smile Makeover</h3><span class="plus">+</span>
-            </div>
-            <div class="body">
-                <div>
-                    <p>A tailored cosmetic plan combining whitening, crowns and reshaping.</p>
-                    <div class="svc-img">Treatment image placeholder</div>
-                </div>
-            </div>
-        </div>
-    </section>
+        <button class="button" type="submit">Continue to WhatsApp</button><p class="form-note">Review and send your request in WhatsApp. The clinic confirms the booking separately.</p>
+    </form>
+</div></section>
+<section class="section" id="location" aria-labelledby="location-heading">
+    <div class="wrap locations">
+    <div class="section-heading"><h2 id="location-heading">Clinic Location</h2></div>
+    <div class="location-grid">
+    <div class="location-card">
+        <iframe title="Google Map of Sri Sai Dental Specialities in Ballari"
+            src="https://maps.google.com/maps?q=Sri%20Sai%20Dental%20Specialities%2C%20Ballari%20%2815.1525282%2C%2076.902433%29&amp;z=17&amp;output=embed"
+            loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <div class="location-action"><a class="button" href="https://www.google.com/maps/place/Sri+Sai+Dental+Specialities/@15.1525282,76.902433,17z/data=!3m1!4b1!4m6!3m5!1s0x3bb713cf3d55d6df:0xeaa71a9e3817e374!8m2!3d15.1525282!4d76.902433!16s%2Fg%2F11b7kj7344">Open in Google Maps</a></div>
+    </div>
+    </div>
+    </div>
+</section>
+</main>
+<footer class="footer" id="contact"><div class="wrap footer-grid">
+    <div><h2>Sri Sai Dental Specialities</h2><p><strong>Trusted Since 2000</strong><br><em>“Your Smile Our Passion”</em></p><p>Gentle, ethical, multi-speciality dental care for the whole family.</p></div>
+    <div><h3>Quick Links</h3><a href="#home">Home</a><a href="#about">Our Legacy</a><a href="#treatments">Dental Treatments</a><a href="#doctors">Meet Our Doctors</a><a href="#book">Book Appointment</a></div>
+    <div id="hours"><h3>Clinic Hours</h3><p><strong>Mon–Sat</strong><br>10:00 AM–8:30 PM</p><p><strong>Afternoon Break</strong><br>2:00–4:00 PM</p><p><strong>Sunday</strong><br>By prior appointment</p></div>
+    <div><h3>Contact &amp; Location</h3><p><strong>Main Clinic</strong><br>Plot No. 17, Innareddy Colony, 1st Cross, Infantry Road, Opp. Sevenhills Super Bazar, Ballari – 583104</p><a href="tel:+918050956789">08050956789</a><a href="mailto:care@srisaidentalspecialities.com">care@srisaidentalspecialities.com</a><a href="https://www.google.com/maps/place/Sri+Sai+Dental+Specialities/@15.1525282,76.902433,17z/data=!3m1!4b1!4m6!3m5!1s0x3bb713cf3d55d6df:0xeaa71a9e3817e374!8m2!3d15.1525282!4d76.902433!16s%2Fg%2F11b7kj7344">Main clinic directions</a></div>
+</div><div class="wrap footer-bottom">© 2026 Sri Sai Dental Specialities</div></footer>
+<script>
+const appointment = document.querySelector('#appointment');
+const dateField = appointment.elements.date;
+const clinicDate = new Intl.DateTimeFormat('en-CA', {
+    year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Kolkata'
+});
 
-    <section id="book">
-        <div class="cta rv">
-            <h2>Book your<br>visit.</h2>
-            <p>Sri Sai Dental Specialities, Bellary, Karnataka<br>Appointment based · <a href="tel:+918050956789"
-                    style="color:#fff">08050956789</a></p>
-            <div class="btns"><a class="pill fill" href="tel:+918050956789">Call now</a><a class="pill"
-                    href="https://wa.me/918050956789">WhatsApp</a><a class="pill"
-                    href="https://www.google.com/maps/place/Sri+Sai+Dental+Specialities/@15.1525282,76.902433,17z/data=!3m1!4b1!4m6!3m5!1s0x3bb713cf3d55d6df:0xeaa71a9e3817e374!8m2!3d15.1525282!4d76.902433!16s%2Fg%2F11b7kj7344"
-                    target="_blank" rel="noopener">Directions</a></div>
-        </div>
-        <form id="appointment">
-            <h3>Request an appointment on WhatsApp</h3>
-            <p>Choose your preferences. The front desk will confirm availability.</p>
-            <div class="booking-fields">
-                <label>Full name<input name="patient" autocomplete="name" required></label>
-                <label>Phone number<input type="tel" name="phone" autocomplete="tel" required></label>
-                <label>Preferred doctor<select name="doctor"><option>Any available doctor</option><option>Dr. Y. Ugandhar</option><option>Dr. Y. Sridevi</option><option>Visiting specialist</option></select></label>
-                <label>Treatment<select name="treatment"><option>General checkup and cleaning</option><option>Root canal treatment</option><option>Dental implants</option><option>Orthodontics and clear aligners</option><option>Cosmetic smile design</option><option>Pediatric dentistry</option><option>Wisdom tooth and oral surgery</option><option>Other treatment</option></select></label>
-                <label>Preferred date<input type="date" name="date" required></label>
-                <label>Preferred time<select name="time"><option>Morning (10:00 AM–1:00 PM)</option><option>Ask about another time</option></select></label>
-            </div>
-            <button class="pill fill" type="submit">Continue to WhatsApp</button>
-        </form>
-        <footer>© 2026 Dr. Y. Ugandhar · <a
-                href="https://www.google.com/maps/place/Sri+Sai+Dental+Specialities/@15.1525282,76.902433,17z/data=!3m1!4b1!4m6!3m5!1s0x3bb713cf3d55d6df:0xeaa71a9e3817e374!8m2!3d15.1525282!4d76.902433!16s%2Fg%2F11b7kj7344"
-                target="_blank" rel="noopener" style="color:inherit">Sri Sai Dental Specialities, Bellary</a> · <a
-                href="tel:+918050956789" style="color:inherit">08050956789</a></footer>
-    </section>
+function updateMinimumDate() {
+    const parts = Object.fromEntries(clinicDate.formatToParts().map(({type, value}) => [type, value]));
+    dateField.min = `${parts.year}-${parts.month}-${parts.day}`;
+}
 
-    <div class="bar" id="bar"><a href="#book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" />
-            </svg>Appointment</a><a href="tel:+918050956789"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
-            </svg>Call US</a><a href="https://wa.me/918050956789"><svg viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5z" />
-                <path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z" />
-            </svg>WhatsApp</a><a
-            href="https://www.google.com/maps/place/Sri+Sai+Dental+Specialities/@15.1525282,76.902433,17z/data=!3m1!4b1!4m6!3m5!1s0x3bb713cf3d55d6df:0xeaa71a9e3817e374!8m2!3d15.1525282!4d76.902433!16s%2Fg%2F11b7kj7344"
-            target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" />
-                <circle cx="12" cy="9.5" r="2.5" />
-            </svg>Locations</a></div>
+updateMinimumDate();
+dateField.addEventListener('focus', updateMinimumDate);
 
-    <script>
-        // reveal
-        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }) }, { threshold: .15 });
-        document.querySelectorAll('.rv').forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 60 + 'ms'; io.observe(el) });
-        // counters
-        var cio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; cio.unobserve(e.target); var t = +e.target.dataset.n, s = performance.now(); (function f(n) { var p = Math.min((n - s) / 1400, 1); e.target.textContent = Math.round(t * (1 - Math.pow(1 - p, 3))).toLocaleString() + (p === 1 && e.target.dataset.s ? e.target.dataset.s : ''); if (p < 1) requestAnimationFrame(f) })(s) }) }, { threshold: .6 });
-        document.querySelectorAll('[data-n]').forEach(function (el) { cio.observe(el) });
-        var menu = document.getElementById('menu'); document.getElementById('burger').onclick = function () { menu.classList.add('open') }; document.getElementById('mclose').onclick = function () { menu.classList.remove('open') };[].slice.call(menu.querySelectorAll('a')).forEach(function (a) { a.onclick = function () { menu.classList.remove('open') } });
-        // sticky bar
-        var bar = document.getElementById('bar');
-        // centre-focus effect shared by both carousels
-        function fx(cards, dots, mid, w) { var best = 0, bd = 1e9; cards.forEach(function (el, i) { var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, d = Math.abs(cx - mid), k = Math.min(d / (w * .6), 1); el.style.transform = 'scale(' + (1 - k * .14) + ') rotate(' + ((cx - mid) / w * 5) + 'deg)'; el.style.opacity = 1 - k * .45; if (d < bd) { bd = d; best = i } }); cards.forEach(function (el, i) { el.classList.toggle('on', i === best); dots.children[i].classList.toggle('on', i === best) }) }
-        // reviews: swipe carousel
-        var rc = document.getElementById('car2'), rcs = [].slice.call(rc.children), rd = document.getElementById('dots2');
-        rcs.forEach(function () { rd.appendChild(document.createElement('i')) });
-        function revFx() { var r = rc.getBoundingClientRect(); fx(rcs, rd, r.left + r.width / 2, r.width) }
-        rc.addEventListener('scroll', revFx, { passive: true });
-        document.getElementById('prev2').onclick = function () { rc.scrollBy({ left: -264, behavior: 'smooth' }) };
-        document.getElementById('next2').onclick = function () { rc.scrollBy({ left: 264, behavior: 'smooth' }) };
-        // review stack: earlier cards shrink as next ones cover them
-        var revs = [].slice.call(document.querySelectorAll('.rev'));
-        function place() { revs.forEach(function (el, i) { el.style.top = Math.max(document.querySelector('.gh').offsetHeight + 80, (innerHeight - el.offsetHeight) / 2 + (i - (revs.length - 1) / 2) * 14) + 'px' }) }
-        place(); addEventListener('resize', place); addEventListener('load', place);
-        function stack() {
-            revs.forEach(function (el, i) {
-                var n = revs[i + 1]; if (!n) { return } var d = n.getBoundingClientRect().top - el.getBoundingClientRect().top, p = Math.max(0, Math.min(1, 1 - d / el.offsetHeight));
-                el.style.transform = 'scale(' + (1 - p * .06) + ')'; el.style.filter = 'brightness(' + (1 - p * .12) + ')'
-            })
-        }
-        // services accordion
-        document.querySelectorAll('.svc').forEach(function (s) { s.addEventListener('click', function () { var o = s.classList.contains('open'); document.querySelectorAll('.svc.open').forEach(function (x) { x.classList.remove('open') }); if (!o) s.classList.add('open') }) });
-        // lead text progressive highlight
-        var lead = document.getElementById('lead'), words = lead.textContent.split(' '); lead.innerHTML = words.map(function (w) { return '<span>' + w + '</span>' }).join(' ');
-        var ls = [].slice.call(lead.children);
-        function leadFx() {
-            var r = lead.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight * .85 - r.top) / (innerHeight * .5)));
-            ls.forEach(function (s, i) { s.style.color = i / ls.length < p ? 'var(--blue)' : '' })
-        }
-        function onScroll() { bar.classList.toggle('show', scrollY > innerHeight * .5); stack(); leadFx() }
-        addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); revFx(); onScroll();
+document.querySelectorAll('[data-doctor], [data-treatment]').forEach((link) => {
+    link.addEventListener('click', () => {
+        if (link.dataset.doctor) appointment.elements.doctor.value = link.dataset.doctor;
+        if (link.dataset.treatment) appointment.elements.treatment.value = link.dataset.treatment;
+    });
+});
 
-        // ─── Language Switcher ───
-        var LANG = {
-            en: {
-                label: 'EN',
-                meetDoctor: 'Meet the Doctor',
-                qualification: 'KSDC Reg. No. 5214A',
-                role: 'Dental Surgeon',
-                experience: '25+ Years Experience',
-                location: 'Bellary, Karnataka',
-                bookAppointment: 'Book Appointment',
-                locateClinic: 'Locate Clinic',
-                visitNow: 'Visit Now →',
-                ourTreatments: 'Our Treatments',
-                viewAll: 'View All →',
-                appointment: 'Appointment',
-                bookNow: 'Book Now →',
-                aboutDoctor: 'About Doctor',
-                aboutText: 'Dr. Y. Ugandhar leads Sri Sai Dental Specialities in Bellary, with 25+ years of experience in root canal treatment, zirconia crowns, bridges and cosmetic dentistry. Patients value his clear explanations and gentle, often single-visit treatment.',
-                yearsExp: 'Years experience',
-                googleReviews: 'Google reviews',
-                treatments: 'Treatments',
-                patientsSpeak: 'Our Patients Speak',
-                trustedBy: 'Trusted by<br>patients.',
-                ourClinic: 'Our Clinic',
-                insideClinic: 'Inside the<br>clinic.',
-                ourTreatmentsTag: 'Our Treatments',
-                howHelp: 'How I can<br>help you.',
-                teethWhitening: 'Teeth Whitening',
-                teethWhiteningDesc: 'Professional whitening for a visibly brighter smile in a single visit.',
-                bonding: 'Bonding',
-                bondingDesc: 'Tooth-coloured resin to repair chips, gaps and discolouration.',
-                dentalImplants: 'Dental Implants',
-                dentalImplantsDesc: 'Permanent, natural-looking replacements for missing teeth.',
-                denturesBridges: 'Dentures & Bridges',
-                denturesBridgesDesc: 'Comfortable, well-fitted solutions to restore chewing and your smile.',
-                extractions: 'Extractions',
-                extractionsDesc: 'Gentle, careful tooth removal with a focus on comfort and quick healing.',
-                fillings: 'Fillings & Sealants',
-                fillingsDesc: 'Repair cavities and protect teeth from future decay.',
-                mouthGuards: 'Mouth Guards',
-                mouthGuardsDesc: 'Custom-fitted guards for sports and for night-time grinding.',
-                rootCanals: 'Root Canals (RCT)',
-                rootCanalsDesc: 'Gentle root canal treatment to save an infected or damaged tooth, often completed in a single visit.',
-                teethReshaping: 'Teeth Reshaping',
-                teethReshapingDesc: 'Subtle contouring to even out shape, length and surface.',
-                veneersCrowns: 'Veneers & Crowns',
-                veneersCrownsDesc: 'Thin shells and caps that restore strength, shape and colour.',
-                xray: 'X-Ray',
-                xrayDesc: 'Digital dental X-rays for accurate diagnosis with minimal radiation.',
-                flapSurgery: 'Flap Surgery',
-                flapSurgeryDesc: 'Gum surgery to clean deep pockets and treat advanced gum disease.',
-                zirconia: 'Zirconia / Ceramic Crown & Bridge Work',
-                zirconiaDesc: 'Strong, metal-free restorations that closely match natural teeth.',
-                clearAligners: 'Clear Aligners',
-                clearAlignersDesc: 'Transparent aligners to close gaps and straighten teeth without braces.',
-                scaling: 'Scaling & Cleaning',
-                scalingDesc: 'Professional cleaning to remove plaque and tartar and keep gums healthy.',
-                smileMakeover: 'Smile Makeover',
-                smileMakeoverDesc: 'A tailored cosmetic plan combining whitening, crowns and reshaping.',
-                bookVisit: 'Book your<br>visit.',
-                bookAddr: 'Sri Sai Dental Specialities, Bellary, Karnataka<br>Appointment based · ',
-                callNow: 'Call now',
-                whatsapp: 'WhatsApp',
-                directions: 'Directions',
-                barAppointment: 'Appointment',
-                barCall: 'Call US',
-                barWhatsApp: 'WhatsApp',
-                barLocations: 'Locations',
-                navHome: 'Home',
-                navAbout: 'About',
-                navReviews: 'Reviews',
-                navClinic: 'Our Clinic',
-                navTreatments: 'Treatments',
-                navBook: 'Book Appointment',
-                close: 'CLOSE'
-            },
-            kn: {
-                label: 'ಕನ್ನಡ',
-                meetDoctor: 'ವೈದ್ಯರನ್ನು ಭೇಟಿ ಮಾಡಿ',
-                qualification: 'KSDC Reg. No. 5214A',
-                role: 'ದಂತ ಶಸ್ತ್ರಚಿಕಿತ್ಸಕ',
-                experience: '25+ ವರ್ಷಗಳ ಅನುಭವ',
-                location: 'ಬಳ್ಳಾರಿ, ಕರ್ನಾಟಕ',
-                bookAppointment: 'ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಬುಕ್ ಮಾಡಿ',
-                locateClinic: 'ಕ್ಲಿನಿಕ್ ಹುಡುಕಿ',
-                visitNow: 'ಈಗ ಭೇಟಿ ನೀಡಿ →',
-                ourTreatments: 'ನಮ್ಮ ಚಿಕಿತ್ಸೆಗಳು',
-                viewAll: 'ಎಲ್ಲಾ ನೋಡಿ →',
-                appointment: 'ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್',
-                bookNow: 'ಈಗ ಬುಕ್ ಮಾಡಿ →',
-                aboutDoctor: 'ವೈದ್ಯರ ಬಗ್ಗೆ',
-                aboutText: 'ಡಾ. ವೈ. ಯುಗಂಧರ್ ಅವರು ಬಳ್ಳಾರಿಯ ಶ್ರೀ ಸಾಯಿ ಡೆಂಟಲ್ ಸ್ಪೆಷಾಲಿಟೀಸ್ ಅನ್ನು ಮುನ್ನಡೆಸುತ್ತಿದ್ದಾರೆ. ರೂಟ್ ಕೆನಾಲ್, ಝಿರ್ಕೋನಿಯಾ ಕ್ರೌನ್, ಬ್ರಿಡ್ಜ್ ಮತ್ತು ಕಾಸ್ಮೆಟಿಕ್ ದಂತ ಚಿಕಿತ್ಸೆಯಲ್ಲಿ 25+ ವರ್ಷಗಳ ಅನುಭವ. ರೋಗಿಗಳು ಅವರ ಸ್ಪಷ್ಟ ವಿವರಣೆ ಮತ್ತು ಮೃದುವಾದ ಚಿಕಿತ್ಸೆಯನ್ನು ಮೆಚ್ಚುತ್ತಾರೆ.',
-                yearsExp: 'ವರ್ಷಗಳ ಅನುಭವ',
-                googleReviews: 'ಗೂಗಲ್ ರಿವ್ಯೂಗಳು',
-                treatments: 'ಚಿಕಿತ್ಸೆಗಳು',
-                patientsSpeak: 'ನಮ್ಮ ರೋಗಿಗಳು ಹೇಳುತ್ತಾರೆ',
-                trustedBy: 'ರೋಗಿಗಳ<br>ನಂಬಿಕೆ.',
-                ourClinic: 'ನಮ್ಮ ಕ್ಲಿನಿಕ್',
-                insideClinic: 'ಕ್ಲಿನಿಕ್<br>ಒಳಗೆ.',
-                ourTreatmentsTag: 'ನಮ್ಮ ಚಿಕಿತ್ಸೆಗಳು',
-                howHelp: 'ನಾನು ಹೇಗೆ<br>ಸಹಾಯ ಮಾಡಬಲ್ಲೆ.',
-                teethWhitening: 'ಹಲ್ಲು ಬಿಳುಪುಗೊಳಿಸುವಿಕೆ',
-                teethWhiteningDesc: 'ಒಂದೇ ಭೇಟಿಯಲ್ಲಿ ಹೊಳೆಯುವ ನಗು ಪಡೆಯಲು ವೃತ್ತಿಪರ ಬಿಳುಪು ಚಿಕಿತ್ಸೆ.',
-                bonding: 'ಬಾಂಡಿಂಗ್',
-                bondingDesc: 'ಸೀಳು, ಅಂತರ ಮತ್ತು ಬಣ್ಣ ಬದಲಾವಣೆಯನ್ನು ಸರಿಪಡಿಸಲು ಹಲ್ಲಿನ ಬಣ್ಣದ ರೆಸಿನ್.',
-                dentalImplants: 'ಡೆಂಟಲ್ ಇಂಪ್ಲಾಂಟ್ಸ್',
-                dentalImplantsDesc: 'ಕಳೆದುಹೋದ ಹಲ್ಲುಗಳಿಗೆ ಶಾಶ್ವತ, ನೈಸರ್ಗಿಕ ನೋಟದ ಬದಲಿ.',
-                denturesBridges: 'ಕೃತಕ ಹಲ್ಲು ಮತ್ತು ಸೇತುವೆ',
-                denturesBridgesDesc: 'ಆರಾಮದಾಯಕ, ಚೆನ್ನಾಗಿ ಹೊಂದಿಕೆಯಾಗುವ ಪರಿಹಾರಗಳು.',
-                extractions: 'ಹಲ್ಲು ತೆಗೆಯುವಿಕೆ',
-                extractionsDesc: 'ಸೌಮ್ಯ, ಎಚ್ಚರಿಕೆಯ ಹಲ್ಲು ತೆಗೆಯುವಿಕೆ.',
-                fillings: 'ಫಿಲ್ಲಿಂಗ್ ಮತ್ತು ಸೀಲೆಂಟ್',
-                fillingsDesc: 'ಕುಳಿಗಳನ್ನು ಸರಿಪಡಿಸಿ ಮತ್ತು ಹಲ್ಲುಗಳನ್ನು ರಕ್ಷಿಸಿ.',
-                mouthGuards: 'ಮೌತ್ ಗಾರ್ಡ್',
-                mouthGuardsDesc: 'ಕ್ರೀಡೆ ಮತ್ತು ರಾತ್ರಿ ಹಲ್ಲು ಕಡಿಯುವಿಕೆಗೆ ಗಾರ್ಡ್.',
-                rootCanals: 'ರೂಟ್ ಕೆನಾಲ್ (RCT)',
-                rootCanalsDesc: 'ಸೋಂಕಿತ ಅಥವಾ ಹಾನಿಗೊಳಗಾದ ಹಲ್ಲನ್ನು ಉಳಿಸಲು ಮೃದು ರೂಟ್ ಕೆನಾಲ್ ಚಿಕಿತ್ಸೆ.',
-                teethReshaping: 'ಹಲ್ಲು ಮರುರೂಪಿಸುವಿಕೆ',
-                teethReshapingDesc: 'ಆಕಾರ, ಉದ್ದ ಮತ್ತು ಮೇಲ್ಮೈಯನ್ನು ಸಮತೋಲನಗೊಳಿಸುವ ಸೂಕ್ಷ್ಮ ರಚನೆ.',
-                veneersCrowns: 'ವೆನಿಯರ್ ಮತ್ತು ಕ್ರೌನ್',
-                veneersCrownsDesc: 'ಬಲ, ಆಕಾರ ಮತ್ತು ಬಣ್ಣ ಮರುಸ್ಥಾಪಿಸುವ ತೆಳು ಕವಚಗಳು.',
-                xray: 'ಎಕ್ಸ್-ರೇ',
-                xrayDesc: 'ಕನಿಷ್ಠ ವಿಕಿರಣದೊಂದಿಗೆ ನಿಖರ ರೋಗನಿರ್ಣಯಕ್ಕೆ ಡಿಜಿಟಲ್ ಎಕ್ಸ್-ರೇ.',
-                flapSurgery: 'ಫ್ಲ್ಯಾಪ್ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ',
-                flapSurgeryDesc: 'ಮುಂದುವರಿದ ಒಸಡು ರೋಗವನ್ನು ಚಿಕಿತ್ಸೆ ಮಾಡಲು ಒಸಡು ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ.',
-                zirconia: 'ಝಿರ್ಕೋನಿಯಾ / ಸೆರಾಮಿಕ್ ಕ್ರೌನ್ ಮತ್ತು ಬ್ರಿಡ್ಜ್',
-                zirconiaDesc: 'ನೈಸರ್ಗಿಕ ಹಲ್ಲುಗಳಿಗೆ ಹೊಂದಿಕೆಯಾಗುವ ಬಲವಾದ, ಲೋಹ-ಮುಕ್ತ ಪುನಃಸ್ಥಾಪನೆ.',
-                clearAligners: 'ಕ್ಲಿಯರ್ ಅಲೈನರ್ಸ್',
-                clearAlignersDesc: 'ಬ್ರೇಸ್ ಇಲ್ಲಿದೆ ಅಂತರಗಳನ್ನು ಮುಚ್ಚಲು ಮತ್ತು ಹಲ್ಲುಗಳನ್ನು ನೇರವಾಗಿಸಲು ಪಾರದರ್ಶಕ ಅಲೈನರ್ಸ್.',
-                scaling: 'ಸ್ಕೇಲಿಂಗ್ ಮತ್ತು ಕ್ಲೀನಿಂಗ್',
-                scalingDesc: 'ಪ್ಲೇಕ್ ಮತ್ತು ಟಾರ್ಟಾರ್ ತೆಗೆಯಲು ಮತ್ತು ಒಸಡುಗಳನ್ನು ಆರೋಗ್ಯವಾಗಿಡಲು ವೃತ್ತಿಪರ ಸ್ವಚ್ಛತೆ.',
-                smileMakeover: 'ಸ್ಮೈಲ್ ಮೇಕ್‌ಓವರ್',
-                smileMakeoverDesc: 'ಬಿಳುಪು, ಕ್ರೌನ್ ಮತ್ತು ಮರುರೂಪಿಸುವಿಕೆಯನ್ನು ಸಂಯೋಜಿಸುವ ಕಾಸ್ಮೆಟಿಕ್ ಯೋಜನೆ.',
-                bookVisit: 'ನಿಮ್ಮ ಭೇಟಿಯನ್ನು<br>ಬುಕ್ ಮಾಡಿ.',
-                bookAddr: 'ಶ್ರೀ ಸಾಯಿ ಡೆಂಟಲ್ ಸ್ಪೆಷಾಲಿಟೀಸ್, ಬಳ್ಳಾರಿ, ಕರ್ನಾಟಕ<br>ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಆಧಾರಿತ · ',
-                callNow: 'ಈಗ ಕರೆ ಮಾಡಿ',
-                whatsapp: 'ವಾಟ್ಸ್ಆ್ಯಪ್',
-                directions: 'ದಿಕ್ಕುಗಳು',
-                barAppointment: 'ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್',
-                barCall: 'ಕರೆ ಮಾಡಿ',
-                barWhatsApp: 'ವಾಟ್ಸ್ಆ್ಯಪ್',
-                barLocations: 'ಸ್ಥಳಗಳು',
-                navHome: 'ಹೋಮ್',
-                navAbout: 'ಬಗ್ಗೆ',
-                navReviews: 'ರಿವ್ಯೂಗಳು',
-                navClinic: 'ನಮ್ಮ ಕ್ಲಿನಿಕ್',
-                navTreatments: 'ಚಿಕಿತ್ಸೆಗಳು',
-                navBook: 'ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಬುಕ್ ಮಾಡಿ',
-                close: 'ಮುಚ್ಚಿ'
-            },
-            te: {
-                label: 'తెలుగు',
-                meetDoctor: 'డాక్టర్‌ని కలవండి',
-                qualification: 'KSDC Reg. No. 5214A',
-                role: 'దంత శస్త్రవైద్యుడు',
-                experience: '25+ సంవత్సరాల అనుభవం',
-                location: 'బళ్ళారి, కర్ణాటక',
-                bookAppointment: 'అపాయింట్‌మెంట్ బుక్ చేయండి',
-                locateClinic: 'క్లినిక్ కనుగొనండి',
-                visitNow: 'ఇప్పుడు సందర్శించండి →',
-                ourTreatments: 'మా చికిత్సలు',
-                viewAll: 'అన్నీ చూడండి →',
-                appointment: 'అపాయింట్‌మెంట్',
-                bookNow: 'ఇప్పుడు బుక్ చేయండి →',
-                aboutDoctor: 'డాక్టర్ గురించి',
-                aboutText: 'డాక్టర్ వై. యుగంధర్ బళ్ళారిలోని శ్రీ సాయి డెంటల్ స్పెషాలిటీస్‌ను నడిపిస్తున్నారు. రూట్ కెనాల్, జిర్కోనియా క్రౌన్, బ్రిడ్జ్ మరియు కాస్మెటిక్ దంత చికిత్సలో 25+ సంవత్సరాల అనుభవం. రోగులు వారి స్పష్టమైన వివరణలు మరియు సున్నితమైన చికిత్సను అభినందిస్తారు.',
-                yearsExp: 'సంవత్సరాల అనుభవం',
-                googleReviews: 'గూగుల్ రివ్యూలు',
-                treatments: 'చికిత్సలు',
-                patientsSpeak: 'మా రోగులు చెప్తారు',
-                trustedBy: 'రోగులచే<br>నమ్మకం.',
-                ourClinic: 'మా క్లినిక్',
-                insideClinic: 'క్లినిక్<br>లోపల.',
-                ourTreatmentsTag: 'మా చికిత్సలు',
-                howHelp: 'నేను ఎలా<br>సహాయం చేయగలను.',
-                teethWhitening: 'దంతాల వైట్నింగ్',
-                teethWhiteningDesc: 'ఒకే సందర్శనలో ప్రకాశవంతమైన చిరునవ్వు కోసం ప్రొఫెషనల్ వైట్నింగ్.',
-                bonding: 'బాండింగ్',
-                bondingDesc: 'చిప్‌లు, గ్యాప్‌లు మరియు రంగు మారడాన్ని సరిచేయడానికి దంతపు రంగు రెసిన్.',
-                dentalImplants: 'డెంటల్ ఇంప్లాంట్స్',
-                dentalImplantsDesc: 'కోల్పోయిన దంతాలకు శాశ్వత, సహజ కనిపించే ప్రత్యామ్నాయాలు.',
-                denturesBridges: 'డెంచర్లు & బ్రిడ్జెలు',
-                denturesBridgesDesc: 'నమలడం మరియు మీ చిరునవ్వును పునరుద్ధరించే ఆరామదాయక పరిష్కారాలు.',
-                extractions: 'దంతం తీయడం',
-                extractionsDesc: 'సౌకర్యం మరియు త్వరిత నయం కోసం సున్నితమైన దంతం తీయడం.',
-                fillings: 'ఫిల్లింగ్స్ & సీలెంట్స్',
-                fillingsDesc: 'కుహరాలను సరిచేయండి మరియు దంతాలను రక్షించండి.',
-                mouthGuards: 'మౌత్ గార్డ్స్',
-                mouthGuardsDesc: 'క్రీడలు మరియు రాత్రి పళ్ళు పట్టడం కోసం కస్టమ్ గార్డ్.',
-                rootCanals: 'రూట్ కెనాల్ (RCT)',
-                rootCanalsDesc: 'సోకిన లేదా దెబ్బతిన్న దంతాన్ని కాపాడటానికి సున్నితమైన రూట్ కెనాల్ చికిత్స.',
-                teethReshaping: 'దంతాల రీషేపింగ్',
-                teethReshapingDesc: 'ఆకారం, పొడవు మరియు ఉపరితలాన్ని సమం చేసే సూక్ష్మ రూపకల్పన.',
-                veneersCrowns: 'వెనీర్స్ & క్రౌన్స్',
-                veneersCrownsDesc: 'బలం, ఆకారం మరియు రంగును పునరుద్ధరించే పలుచని కవచాలు.',
-                xray: 'ఎక్స్-రే',
-                xrayDesc: 'కనిష్ట రేడియేషన్‌తో ఖచ్చితమైన రోగ నిర్ధారణ కోసం డిజిటల్ ఎక్స్-రే.',
-                flapSurgery: 'ఫ్లాప్ సర్జరీ',
-                flapSurgeryDesc: 'అడ్వాన్స్‌డ్ చిగుళ్ళ వ్యాధిని చికిత్స చేయడానికి చిగుళ్ళ శస్త్రచికిత్స.',
-                zirconia: 'జిర్కోనియా / సిరామిక్ క్రౌన్ & బ్రిడ్జ్ వర్క్',
-                zirconiaDesc: 'సహజ దంతాలకు సరిపోలే బలమైన, మెటల్-ఫ్రీ పునరుద్ధరణలు.',
-                clearAligners: 'క్లియర్ అలైనర్స్',
-                clearAlignersDesc: 'బ్రేసెస్ లేకుండా గ్యాప్‌లను మూసివేయడానికి పారదర్శక అలైనర్స్.',
-                scaling: 'స్కేలింగ్ & క్లీనింగ్',
-                scalingDesc: 'ప్లాక్ మరియు టార్టర్ తొలగించి చిగుళ్ళను ఆరోగ్యంగా ఉంచడానికి ప్రొఫెషనల్ క్లీనింగ్.',
-                smileMakeover: 'స్మైల్ మేక్‌ఓవర్',
-                smileMakeoverDesc: 'వైట్నింగ్, క్రౌన్స్ మరియు రీషేపింగ్‌ను కలిపే కాస్మెటిక్ ప్లాన్.',
-                bookVisit: 'మీ సందర్శనను<br>బుక్ చేయండి.',
-                bookAddr: 'శ్రీ సాయి డెంటల్ స్పెషాలిటీస్, బళ్ళారి, కర్ణాటక<br>అపాయింట్‌మెంట్ ఆధారిత · ',
-                callNow: 'ఇప్పుడు కాల్ చేయండి',
-                whatsapp: 'వాట్సాప్',
-                directions: 'దిశలు',
-                barAppointment: 'అపాయింట్‌మెంట్',
-                barCall: 'కాల్ చేయండి',
-                barWhatsApp: 'వాట్సాప్',
-                barLocations: 'స్థానాలు',
-                navHome: 'హోమ్',
-                navAbout: 'గురించి',
-                navReviews: 'రివ్యూలు',
-                navClinic: 'మా క్లినిక్',
-                navTreatments: 'చికిత్సలు',
-                navBook: 'అపాయింట్‌మెంట్ బుక్ చేయండి',
-                close: 'మూసివేయండి'
-            }
-        };
+document.querySelectorAll('.mobile-nav a').forEach((link) => {
+    link.addEventListener('click', () => { link.closest('details').open = false; });
+});
 
-        var svcKeys = ['teethWhitening','bonding','dentalImplants','denturesBridges','extractions','fillings','mouthGuards','rootCanals','teethReshaping','veneersCrowns','xray','flapSurgery','zirconia','clearAligners','scaling','smileMakeover'];
-        var svcDescKeys = ['teethWhiteningDesc','bondingDesc','dentalImplantsDesc','denturesBridgesDesc','extractionsDesc','fillingsDesc','mouthGuardsDesc','rootCanalsDesc','teethReshapingDesc','veneersCrownsDesc','xrayDesc','flapSurgeryDesc','zirconiaDesc','clearAlignersDesc','scalingDesc','smileMakeoverDesc'];
+appointment.addEventListener('submit', (event) => {
+    event.preventDefault();
+    updateMinimumDate();
+    if (!appointment.reportValidity()) return;
+    const {patient, phone, doctor, treatment, date, time} = Object.fromEntries(new FormData(appointment));
+    const message = [
+        'Hello Sri Sai Dental Specialities, I would like to request an appointment.',
+        `Name: ${patient}`,
+        `Phone: ${phone}`,
+        `Doctor: ${doctor}`,
+        `Treatment: ${treatment}`,
+        `Preferred date: ${date}`,
+        `Preferred time: ${time}`
+    ].join('\n');
+    window.location.assign('https://wa.me/918050956789?text=' + encodeURIComponent(message));
+});
 
-        function switchLang(lang) {
-            var t = LANG[lang];
-            if (!t) return;
-            document.documentElement.lang = lang === 'en' ? 'en' : lang;
-            document.getElementById('langLabel').textContent = t.label;
-            // nav menu
-            var menuLinks = document.querySelectorAll('#menu > a');
-            if (menuLinks[0]) menuLinks[0].textContent = t.navHome;
-            if (menuLinks[1]) menuLinks[1].textContent = t.navAbout;
-            if (menuLinks[2]) menuLinks[2].textContent = t.navReviews;
-            if (menuLinks[3]) menuLinks[3].textContent = t.navClinic;
-            if (menuLinks[4]) menuLinks[4].textContent = t.navTreatments;
-            if (menuLinks[5]) menuLinks[5].textContent = t.navBook;
-            document.getElementById('mclose').textContent = t.close;
-            // hero
-            const hero = {
-                en: ['TRUSTED SINCE 2000', 'Your smile,', 'our passion.', 'Gentle & advanced dental care', 'Compassionate family dentistry in Bellary, from preventive checkups to restorative and cosmetic care.'],
-                kn: ['2000 ರಿಂದ ವಿಶ್ವಾಸಾರ್ಹ ಸೇವೆ', 'ನಿಮ್ಮ ನಗು,', 'ನಮ್ಮ ಉತ್ಸಾಹ.', 'ಸೌಮ್ಯ ಮತ್ತು ಆಧುನಿಕ ದಂತ ಆರೈಕೆ', 'ಬಳ್ಳಾರಿಯಲ್ಲಿ ಇಡೀ ಕುಟುಂಬಕ್ಕೆ ದಂತ ಆರೈಕೆ.'],
-                te: ['2000 నుండి విశ్వసనీయ సేవ', 'మీ చిరునవ్వు,', 'మా అభిరుచి.', 'సున్నితమైన ఆధునిక దంత సంరక్షణ', 'బళ్లారిలో కుటుంబం మొత్తానికి దంత సంరక్షణ.']
-            }[lang];
-            const heroCopy = document.querySelector('.hero-copy');
-            heroCopy.querySelector('.hero-kicker').textContent = '✦  ' + hero[0];
-            heroCopy.querySelector('h1').firstChild.textContent = hero[1];
-            heroCopy.querySelector('em').textContent = hero[2];
-            heroCopy.querySelector('h2').textContent = hero[3];
-            heroCopy.querySelector('h2 + p').textContent = hero[4];
-            heroCopy.querySelector('.hero-actions a').textContent = t.bookAppointment;
-            heroCopy.querySelector('.hero-actions a + a').textContent = t.navTreatments;
-            document.querySelector('.header-book').textContent = t.bookAppointment;
-            document.querySelector('.primary').children[0].textContent = t.navAbout;
-            document.querySelector('.primary').children[1].textContent = t.navTreatments;
-            document.querySelector('.primary').children[2].textContent = { en: 'Doctors', kn: 'ವೈದ್ಯರು', te: 'వైద్యులు' }[lang];
-            document.querySelector('.primary').children[3].textContent = { en: 'Contact', kn: 'ಸಂಪರ್ಕ', te: 'సంప్రదించండి' }[lang];
-            // dinfo
-            var dinfoParagraphs = document.querySelectorAll('.dinfo > p');
-            // skip first two with SVG icons — set lastChild text
-            if (dinfoParagraphs[0]) { var svg0 = dinfoParagraphs[0].querySelector('svg'); dinfoParagraphs[0].innerHTML = ''; if(svg0) dinfoParagraphs[0].appendChild(svg0); dinfoParagraphs[0].append(t.qualification); }
-            if (dinfoParagraphs[1]) { var svg1 = dinfoParagraphs[1].querySelector('svg'); dinfoParagraphs[1].innerHTML = ''; if(svg1) dinfoParagraphs[1].appendChild(svg1); dinfoParagraphs[1].append(t.role); }
-            if (dinfoParagraphs[2]) { var svg2 = dinfoParagraphs[2].querySelector('svg'); dinfoParagraphs[2].innerHTML = ''; if(svg2) dinfoParagraphs[2].appendChild(svg2); dinfoParagraphs[2].append(t.experience); }
-            if (dinfoParagraphs[3]) { var svg3 = dinfoParagraphs[3].querySelector('svg'); dinfoParagraphs[3].innerHTML = ''; if(svg3) dinfoParagraphs[3].appendChild(svg3); dinfoParagraphs[3].append(t.location); }
-            // pill in dinfo
-            var heroPill = document.querySelector('.dinfo .pill');
-            if (heroPill) heroPill.textContent = t.bookAppointment;
-            // quick section
-            var qrs = document.querySelectorAll('.qr');
-            if (qrs[0]) { qrs[0].querySelector('h3').textContent = t.locateClinic; qrs[0].querySelector('.pill').textContent = t.visitNow; }
-            if (qrs[1]) { qrs[1].querySelector('h3').textContent = t.ourTreatments; qrs[1].querySelector('.pill').textContent = t.viewAll; }
-            if (qrs[2]) { qrs[2].querySelector('h3').textContent = t.appointment; qrs[2].querySelector('.pill').textContent = t.bookNow; }
-            // about
-            var aboutTag = document.querySelector('#about .tag');
-            if (aboutTag) aboutTag.textContent = t.aboutDoctor;
-            var leadEl = document.getElementById('lead');
-            if (leadEl) {
-                leadEl.textContent = t.aboutText;
-                // re-split for progressive highlight
-                words = leadEl.textContent.split(' ');
-                leadEl.innerHTML = words.map(function(w){ return '<span>' + w + '</span>' }).join(' ');
-                ls = [].slice.call(leadEl.children);
-            }
-            // stats
-            var statSmalls = document.querySelectorAll('.stat small');
-            if (statSmalls[0]) statSmalls[0].textContent = t.yearsExp;
-            if (statSmalls[1]) statSmalls[1].textContent = t.googleReviews;
-            if (statSmalls[2]) statSmalls[2].textContent = t.treatments;
-            // reviews
-            var revTag = document.querySelector('#reviews .tag');
-            if (revTag) revTag.textContent = t.patientsSpeak;
-            var revH2 = document.querySelector('#reviews h2');
-            if (revH2) revH2.innerHTML = t.trustedBy;
-            // gallery
-            var galTag = document.querySelector('#gallery .tag');
-            if (galTag) galTag.textContent = t.ourClinic;
-            var galH2 = document.querySelector('#gallery h2');
-            if (galH2) galH2.innerHTML = t.insideClinic;
-            // services
-            var svcTag = document.querySelector('#services .tag');
-            if (svcTag) svcTag.textContent = t.ourTreatmentsTag;
-            var svcH2 = document.querySelector('#services > h2');
-            if (svcH2) svcH2.innerHTML = t.howHelp;
-            var svcs = document.querySelectorAll('.svc');
-            svcs.forEach(function(s, i) {
-                if (svcKeys[i] && t[svcKeys[i]]) {
-                    var h3 = s.querySelector('h3');
-                    if (h3) h3.textContent = t[svcKeys[i]];
-                }
-                if (svcDescKeys[i] && t[svcDescKeys[i]]) {
-                    var p = s.querySelector('.body p');
-                    if (p) p.textContent = t[svcDescKeys[i]];
-                }
-            });
-            // book section
-            var bookH2 = document.querySelector('#book h2');
-            if (bookH2) bookH2.innerHTML = t.bookVisit;
-            var bookP = document.querySelector('#book .cta > p');
-            if (bookP) bookP.innerHTML = t.bookAddr + '<a href="tel:+918050956789" style="color:#fff">08050956789</a>';
-            var btns = document.querySelectorAll('#book .btns .pill');
-            if (btns[0]) btns[0].textContent = t.callNow;
-            if (btns[1]) btns[1].textContent = t.whatsapp;
-            if (btns[2]) btns[2].textContent = t.directions;
-            // bottom bar
-            var barLinks = document.querySelectorAll('.bar > a');
-            if (barLinks[0]) { var bsvg0 = barLinks[0].querySelector('svg'); barLinks[0].innerHTML = ''; barLinks[0].appendChild(bsvg0); barLinks[0].append(t.barAppointment); }
-            if (barLinks[1]) { var bsvg1 = barLinks[1].querySelector('svg'); barLinks[1].innerHTML = ''; barLinks[1].appendChild(bsvg1); barLinks[1].append(t.barCall); }
-            if (barLinks[2]) { var bsvg2 = barLinks[2].querySelector('svg'); barLinks[2].innerHTML = ''; barLinks[2].appendChild(bsvg2); barLinks[2].append(t.barWhatsApp); }
-            if (barLinks[3]) { var bsvg3 = barLinks[3].querySelector('svg'); barLinks[3].innerHTML = ''; barLinks[3].appendChild(bsvg3); barLinks[3].append(t.barLocations); }
-            // update dropdown active state
-            document.querySelectorAll('.lang-dd button').forEach(function(b) {
-                b.classList.toggle('active', b.dataset.lang === lang);
-            });
-            // persist choice
-            try { localStorage.setItem('lang', lang); } catch(e) {}
-        }
-
-        // dropdown toggle
-        var langWrap = document.getElementById('langWrap');
-        document.getElementById('langBtn').addEventListener('click', function(e) {
-            e.stopPropagation();
-            langWrap.classList.toggle('open');
-        });
-        document.addEventListener('click', function() { langWrap.classList.remove('open'); });
-        document.querySelectorAll('.lang-dd button').forEach(function(b) {
-            b.addEventListener('click', function(e) {
-                e.stopPropagation();
-                switchLang(b.dataset.lang);
-                langWrap.classList.remove('open');
-            });
-        });
-        // restore saved language
-        try { var saved = localStorage.getItem('lang'); if (saved && saved !== 'en') switchLang(saved); } catch(e) {}
-        const appointment = document.querySelector('#appointment');
-        const preferredDate = appointment.elements.date;
-        function updateMinimumDate() {
-            const today = new Date();
-            preferredDate.min = new Intl.DateTimeFormat('en-CA', {
-                year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Kolkata'
-            }).format(today);
-        }
-        updateMinimumDate();
-        preferredDate.addEventListener('focus', updateMinimumDate);
-        document.querySelectorAll('[data-doctor]').forEach((link) => {
-            link.addEventListener('click', () => { appointment.elements.doctor.value = link.dataset.doctor; });
-        });
-        appointment.addEventListener('submit', (event) => {
-            event.preventDefault();
-            updateMinimumDate();
-            if (!appointment.reportValidity()) return;
-            const { patient, phone, doctor, treatment, date, time } = Object.fromEntries(new FormData(appointment));
-            const message = [
-                'Hello Sri Sai Dental Specialities, I would like to request an appointment.',
-                'Name: ' + patient, 'Phone: ' + phone, 'Doctor: ' + doctor,
-                'Treatment: ' + treatment, 'Preferred date: ' + date, 'Preferred time: ' + time
-            ].join('\n');
-            window.location.assign('https://wa.me/918050956789?text=' + encodeURIComponent(message));
-        });
-    </script>
+</script>
 </body>
-
 </html>
