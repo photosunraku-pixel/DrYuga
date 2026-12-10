@@ -105,7 +105,32 @@ cite { display: block; font-weight: 700; font-style: normal; }
 .treatment > a span { margin-left: 8px; }
 details summary { cursor: pointer; font-weight: 700; }
 .gallery { margin-top: 26px; color: var(--deep); }
-.gallery > div { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); }
+.gallery > div {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    margin-top: 16px;
+}
+.gallery figure {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+}
+.gallery img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    background: var(--paper);
+}
+.gallery figcaption {
+    margin: 0;
+    padding: 10px 12px;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
 figure { margin: 0; }
 figcaption { font-size: .86rem; margin-top: 5px; }
 .team-wrap { max-width: 1088px; }
