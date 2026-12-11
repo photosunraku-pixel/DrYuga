@@ -492,7 +492,6 @@ h1, h2, h3 { font-weight: 700; }
 .founder-note cite { margin-top: 8px; }
 
 .treatment-illustration { object-fit: contain; background: var(--paper); }
-.treatment-photo-aligners { object-fit: cover; object-position: center 40%; }
 
 #site-language {
     flex: none;
@@ -562,27 +561,62 @@ html:is(:lang(te), :lang(kn)) .nav-book { white-space: normal; }
 </div></section>
 <section class="section" id="treatments"><div class="wrap">
     <div class="section-heading"><h2>Dental treatments</h2><p>Explore our services and choose a treatment to request a consultation.</p></div>
-    <div class="treatment-grid"><article class="treatment">
-        <img class="treatment-photo treatment-illustration" src="images/treatment-root-canal.png" alt="Root Canal Treatment" loading="lazy"><h3>Root Canal Treatment</h3><p>Rotary endodontics and electronic apex locators help preserve infected natural teeth, with care tailored to your comfort.</p><a href="#book" data-treatment="Root Canal Treatment">Book this treatment</a></article>
-<article class="treatment">
-        <img class="treatment-photo treatment-illustration" src="images/treatment-implant.png" alt="Dental Implants" loading="lazy"><h3>Dental Implants</h3><p>Titanium and zirconia implant options replace missing teeth and help restore chewing function.</p><a href="#book" data-treatment="Dental Implants">Book this treatment</a></article>
-<article class="treatment">
-        <img class="treatment-photo treatment-illustration treatment-photo-aligners" src="images/treatment-aligners.png" alt="Clear aligner trays" loading="lazy">
-        <h3>Clear Aligners</h3>
-        <p>Custom-made, removable trays gradually straighten teeth. Your orthodontist checks whether aligners suit your bite and monitors your progress.</p>
-        <a href="#book" data-treatment="Clear Aligners">Book this treatment</a>
-    </article>
-    <article class="treatment">
-        <img class="treatment-photo treatment-illustration" src="images/treatment-braces.png" alt="Illustration of teeth with braces" loading="lazy">
-        <h3>Braces</h3>
-        <p>Fixed brackets and wires gradually move teeth and help correct bite alignment. Ask your orthodontist about ceramic and self-ligating options.</p>
-        <a href="#book" data-treatment="Braces">Book this treatment</a>
-    </article>
-<article class="treatment">
-        <img class="treatment-photo treatment-illustration" src="images/treatment-pediatric.png" alt="Illustration of a child having a dental checkup" loading="lazy">
-        <h3>Pediatric Dentistry</h3><p>Gentle visits for children, including fluoride protection, fillings, and preventive sealants.</p><a href="#book" data-treatment="Pediatric Dentistry">Book this treatment</a></article>
-<article class="treatment">
-        <img class="treatment-photo" src="images/extraction.png" alt="Wisdom Tooth &amp; Oral Surgery" loading="lazy"><h3>Wisdom Tooth &amp; Oral Surgery</h3><p>Removal of impacted wisdom teeth and minor oral surgery, with guidance for recovery.</p><a href="#book" data-treatment="Wisdom Tooth &amp; Oral Surgery">Book this treatment</a></article></div>
+    <div class="treatment-grid">
+        <article class="treatment">
+            <img class="treatment-photo" src="images/preventive-care.png" alt="" loading="lazy">
+            <h3>Preventive Care &amp; Dental Checkups</h3>
+            <p>Routine exams, digital diagnostics, scaling and polishing, and fluoride or sealant protection. Helps catch small issues early, remove tartar buildup, and keep teeth and gums healthy over time.</p>
+            <a href="#book" data-treatment="Preventive Care &amp; Dental Checkups">Book this treatment</a>
+        </article>
+        <article class="treatment">
+            <img class="treatment-photo" src="images/tooth-colored-fillings.png" alt="" loading="lazy">
+            <h3>Tooth-Colored Fillings &amp; Restorations</h3>
+            <p>Removes decay and restores damaged or worn teeth using natural-looking filling materials. Brings back normal biting strength while blending naturally with your smile.</p>
+            <a href="#book" data-treatment="Tooth-Colored Fillings &amp; Restorations">Book this treatment</a>
+        </article>
+        <article class="treatment">
+            <img class="treatment-photo treatment-illustration" src="images/treatment-root-canal.png" alt="" loading="lazy">
+            <h3>Root Canal Treatment (RCT)</h3>
+            <p>Cleans and seals infected or inflamed inner tooth tissue using modern rotary endodontics and comfort-focused care. Relieves toothache and saves a natural tooth that might otherwise need removal.</p>
+            <a href="#book" data-treatment="Root Canal Treatment (RCT)">Book this treatment</a>
+        </article>
+        <article class="treatment">
+            <img class="treatment-photo" src="images/briges.jpg" alt="" loading="lazy">
+            <h3>Dental Crowns &amp; Bridges</h3>
+            <p>Custom caps (crowns) protect weakened or root-canal-treated teeth, while bridges replace one or more missing teeth using neighboring support. Restores chewing comfort, tooth shape, and natural appearance.</p>
+            <a href="#book" data-treatment="Dental Crowns &amp; Bridges">Book this treatment</a>
+        </article>
+        <article class="treatment">
+            <img class="treatment-photo treatment-illustration" src="images/treatment-implant.png" alt="" loading="lazy">
+            <h3>Dental Implants</h3>
+            <p>A long-term tooth replacement option that anchors an artificial tooth securely to restore chewing function and a natural look. Ideal for replacing missing teeth when suitable for your jaw and gum health.</p>
+            <a href="#book" data-treatment="Dental Implants">Book this treatment</a>
+        </article>
+        <article class="treatment">
+            <img class="treatment-photo" src="images/clear-aligner-tray.png" alt="" loading="lazy">
+            <h3>Clear Aligners &amp; Braces (Orthodontics)</h3>
+            <p>Removable clear aligner trays or fixed brackets and wires gently guide teeth into healthier alignment. Improves bite balance, spacing, and confidence for teens and adults.</p>
+            <a href="#book" data-treatment="Clear Aligners &amp; Braces (Orthodontics)">Book this treatment</a>
+        </article>
+        <article class="treatment">
+            <img class="treatment-photo treatment-illustration" src="images/treatment-pediatric.png" alt="" loading="lazy">
+            <h3>Pediatric Dentistry</h3>
+            <p>Gentle, child-friendly checkups, cavity care, fluoride protection, and preventive sealants for growing smiles. Builds healthy habits early and helps children feel relaxed at the dentist.</p>
+            <a href="#book" data-treatment="Pediatric Dentistry">Book this treatment</a>
+        </article>
+        <article class="treatment">
+            <img class="treatment-photo" src="images/wisdom-tooth-extraction.png" alt="" loading="lazy">
+            <h3>Wisdom Tooth &amp; Oral Surgery</h3>
+            <p>Careful removal of impacted wisdom teeth or teeth damaged beyond repair, along with clear recovery guidance. Relieves pain, swelling, or crowding and protects neighboring teeth.</p>
+            <a href="#book" data-treatment="Wisdom Tooth &amp; Oral Surgery">Book this treatment</a>
+        </article>
+        <article class="treatment">
+            <img class="treatment-photo" src="images/teethwhitening.jpeg" alt="" loading="lazy">
+            <h3>Cosmetic Dentistry &amp; Gum Care</h3>
+            <p>Includes smile enhancements such as whitening, veneers, or bonding, alongside gum treatments like scaling and root planing. Addresses tooth shade, minor shape concerns, and healthy gums so your smile looks and feels its best.</p>
+            <a href="#book" data-treatment="Cosmetic Dentistry &amp; Gum Care">Book this treatment</a>
+        </article>
+    </div>
 </div></section>
 <section class="section heritage" id="doctors"><div class="wrap team-wrap">
     <div class="section-heading"><h2>Meet our doctors</h2><p>A dedicated team of general dentists and visiting specialists working together to deliver comfortable high-precision dental care</p></div>
@@ -590,7 +624,7 @@ html:is(:lang(te), :lang(kn)) .nav-book { white-space: normal; }
         <img src="images/WhatsApp%20Image%202026-12-10%20at%209.15.30%20AM.jpeg" width="1200" height="1600" alt="Dr. Y. Ugandhar" loading="lazy">
         <span class="badge">Founder and Chief Doctor</span>
     </div><div class="doctor-copy"><h3>Dr. Y. Ugandhar</h3><p class="overline">Founder and Chief Doctor • 25+ Years Experience</p><p>Founding Chief Doctor of Sri Sai Dental Specialities since 2000, Dr. Y. Ugandhar brings over two and a half decades of experience in restorative dentistry, zirconia crowns and bridges, and full-mouth rehabilitation.</p>
-    <ul class="skills"><li>Comprehensive Restorative Care</li><li>Endodontics</li><li>Full-Mouth Rehabilitation</li></ul>
+    <ul class="skills"><li>Comprehensive Restorative Care</li><li>Ceramic/Zirconia Crown and Bridge</li><li>Esthetic Dentistry</li><li>Comprehensive Dental Care</li><li>Full-Mouth Rehabilitation</li></ul>
     <a class="button" href="#book" data-doctor="Dr. Y. Ugandhar">Consult with Dr. Y. Ugandhar</a></div></article>
 <article class="doctor"><div class="portrait">
         <img src="images/WhatsApp%20Image%202026-12-10%20at%209.15.31%20AM.jpeg" width="1600" height="1200" alt="Dr. Y. Sridevi" loading="lazy">
@@ -757,7 +791,7 @@ html:is(:lang(te), :lang(kn)) .nav-book { white-space: normal; }
             <label>Patient Full Name *<input name="patient" autocomplete="name" placeholder="e.g., Ramesh Kumar" required></label>
             <label>Phone Number *<input type="tel" name="phone" autocomplete="tel" placeholder="e.g., +91 98765 43210" required></label>
             <label>Preferred Doctor<select name="doctor"><option>Dr. Y. Ugandhar</option><option>Dr. Y. Sridevi</option></select></label>
-            <label>Select Treatment *<select name="treatment" required><option>General Checkup &amp; Cleaning</option><option>Root Canal Treatment</option><option>Dental Implants</option><option>Clear Aligners</option><option>Braces</option><option>Pediatric Dentistry</option><option>Wisdom Tooth &amp; Oral Surgery</option><option>Other treatment</option></select></label>
+            <label>Select Treatment *<select name="treatment" required><option>Preventive Care &amp; Dental Checkups</option><option>Tooth-Colored Fillings &amp; Restorations</option><option>Root Canal Treatment (RCT)</option><option>Dental Crowns &amp; Bridges</option><option>Dental Implants</option><option>Clear Aligners &amp; Braces (Orthodontics)</option><option>Pediatric Dentistry</option><option>Wisdom Tooth &amp; Oral Surgery</option><option>Cosmetic Dentistry &amp; Gum Care</option><option>Other treatment</option></select></label>
             <label>Preferred Date *<input type="date" name="date" required></label>
             <label>Preferred Time Slot *<select name="time" required><option>Morning (10:00 AM – 1:00 PM)</option><option>Evening (4:00 PM – 8:30 PM)</option><option>Ask about another time</option></select></label>
         </div>
