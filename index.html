@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="images/logo-transparent.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&amp;family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;family=Noto+Sans+Kannada:wght@400;600;700&amp;family=Noto+Sans+Telugu:wght@400;600;700&amp;display=swap" rel="stylesheet">
 <style>
 :root {
     color-scheme: light;
@@ -107,33 +107,6 @@ cite { display: block; font-weight: 700; font-style: normal; }
 .treatment > a:hover { text-decoration: underline; }
 .treatment > a span { margin-left: 8px; }
 details summary { cursor: pointer; font-weight: 700; }
-.gallery { margin-top: 26px; color: var(--deep); }
-.gallery > div {
-    display: grid;
-    gap: 16px;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
-    margin-top: 16px;
-}
-.gallery figure {
-    min-width: 0;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--card);
-}
-.gallery img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: contain;
-    background: var(--paper);
-}
-.gallery figcaption {
-    margin: 0;
-    padding: 10px 12px;
-    color: var(--text);
-    overflow-wrap: anywhere;
-}
 figure { margin: 0; }
 figcaption { font-size: .86rem; margin-top: 5px; }
 .team-wrap { max-width: 1088px; }
@@ -184,10 +157,33 @@ form .button { width: 100%; }
 .footer p, .footer a { font-size: .9rem; color: #f1e8df; overflow-wrap: anywhere; }
 .footer a { display: block; margin-top: 4px; }
 .footer-bottom { border-top: 1px solid #ffffff36; padding-top: 14px; margin-top: 28px; font-size: .85rem; color: #e4d8ce; }
-@media (max-width: 1050px) {
+@media (max-width: 1150px) {
     .nav { display: none; }
     .mobile-nav { display: block; margin-left: auto; position: relative; }
-    .mobile-nav summary { color: var(--deep); }
+    .mobile-nav summary {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        color: var(--deep);
+        list-style: none;
+    }
+    .mobile-nav summary::-webkit-details-marker { display: none; }
+    .menu-icon { position: relative; width: 22px; height: 18px; }
+    .menu-icon span {
+        position: absolute;
+        top: 8px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+    }
+    .menu-icon span:first-child { transform: translateY(-6px); }
+    .menu-icon span:last-child { transform: translateY(6px); }
+    .mobile-nav[open] .menu-icon span:first-child { transform: rotate(45deg); }
+    .mobile-nav[open] .menu-icon span:nth-child(2) { opacity: 0; }
+    .mobile-nav[open] .menu-icon span:last-child { transform: rotate(-45deg); }
     .mobile-nav nav { min-width: 165px; position: absolute; right: 0; top: calc(100% + 8px); background: var(--white); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); }
     .mobile-nav nav a { display: block; padding: 8px 12px; text-decoration: none; }
     .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -220,7 +216,7 @@ h2 { font-size: clamp(2.15rem, 4vw, 3rem); line-height: 1.05; }
 .hero { padding: clamp(50px, 8vw, 96px) 0; background: var(--paper); }
 .hero-copy { max-width: 48rem; margin-inline: auto; text-align: center; }
 .hero-copy .actions, .hero-checks { justify-content: center; }
-.hero h1 { max-width: 15ch; margin-inline: auto; font-size: clamp(3rem, 6vw, 4.5rem); line-height: .95; letter-spacing: .02em; }
+.hero h1 { max-width: 15ch; margin-inline: auto; font-size: clamp(2.4rem, 4.8vw, 3.6rem); line-height: .95; letter-spacing: .02em; }
 .hero h1 em { color: inherit; }
 .hero h2 { font: 500 clamp(1.12rem, 2vw, 1.4rem)/1.35 var(--body); letter-spacing: -.02em; margin: 19px auto 0; }
 .hero-copy > p:not(.trust-pill) { max-width: 55ch; margin-inline: auto; font-size: 1rem; }
@@ -254,7 +250,7 @@ h2 { font-size: clamp(2.15rem, 4vw, 3rem); line-height: 1.05; }
     .treatment { padding: 24px; }
 }
 @media (max-width: 500px) {
-    .hero h1 { font-size: clamp(2.5rem, 11vw, 3.5rem); }
+    .hero h1 { font-size: clamp(1.85rem, 7.5vw, 2.65rem); }
     .treatment-grid { grid-template-columns: 1fr; }
 }
 
@@ -497,15 +493,49 @@ h1, h2, h3 { font-weight: 700; }
 
 .treatment-illustration { object-fit: contain; background: var(--paper); }
 .treatment-photo-aligners { object-fit: cover; object-position: center 40%; }
+
+#site-language {
+    flex: none;
+    min-height: 44px;
+    max-width: 7rem;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--ink);
+    font: 600 .875rem/1.4 Inter, "Noto Sans Telugu", "Noto Sans Kannada", sans-serif;
+}
+html:lang(te) { --body: "Noto Sans Telugu", Inter, sans-serif; --heading: var(--body); }
+html:lang(kn) { --body: "Noto Sans Kannada", Inter, sans-serif; --heading: var(--body); }
+html:is(:lang(te), :lang(kn)) .hero h1 { line-height: 1.28; }
+html:is(:lang(te), :lang(kn)) h2 { line-height: 1.25; }
+html:is(:lang(te), :lang(kn)) .nav-book { white-space: normal; }
+@media (max-width: 760px) {
+    .header-layout { gap: 8px; }
+    .brand { gap: 8px; }
+    #site-language { max-width: 5.75rem; }
+    .mobile-nav { order: 1; }
+}
+@media (max-width: 360px) {
+    .header-layout.wrap { width: calc(100% - 24px); }
+    .brand-logo { height: 32px; }
+    .brand strong { font-size: .9rem; }
+    .brand-meta { font-size: .72rem; }
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="wrap header-layout">
-    <a class="brand" href="#home"><img class="brand-logo" src="images/logo-transparent.png" alt="" width="1201" height="1310"><span><strong>Sri Sai Dental Specialities</strong><span class="brand-meta"><b>Trusted Since 2000</b><i>• Your Smile Our Passion</i></span></span></a>
-    <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#treatments">Treatments</a><a href="#doctors">Doctors</a><a href="#location">Maps</a><a href="#contact">Contact</a><a href="#book">Book Appointment</a></nav></details>
+    <a class="brand" href="#home"><img class="brand-logo" src="images/clinic-tooth-logo.png" alt="" width="1254" height="1254"><span><strong>Sri Sai Dental Specialities</strong><span class="brand-meta"><b>Trusted Since 2000</b><i>• Your Smile Our Passion</i></span></span></a>
+    <details class="mobile-nav"><summary aria-label="Menu"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></summary><nav aria-label="Mobile navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#treatments">Treatments</a><a href="#doctors">Doctors</a><a href="#location">Maps</a><a href="#contact">Contact</a><a href="#book">Book Appointment</a></nav></details>
     <nav class="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#treatments">Treatments</a><a href="#doctors">Doctors</a><a href="#location">Maps</a><a href="#contact">Contact</a></nav>
     <a class="button nav-book" href="#book">Book Appointment</a>
+    <select id="site-language" aria-label="Language" hidden>
+        <option value="en" lang="en">English</option>
+        <option value="te" lang="te">తెలుగు</option>
+        <option value="kn" lang="kn">ಕನ್ನಡ</option>
+    </select>
 </div></header>
 <main id="main">
 <section class="hero" id="home"><div class="wrap hero-layout">
@@ -553,42 +583,18 @@ h1, h2, h3 { font-weight: 700; }
         <h3>Pediatric Dentistry</h3><p>Gentle visits for children, including fluoride protection, fillings, and preventive sealants.</p><a href="#book" data-treatment="Pediatric Dentistry">Book this treatment</a></article>
 <article class="treatment">
         <img class="treatment-photo" src="images/extraction.png" alt="Wisdom Tooth &amp; Oral Surgery" loading="lazy"><h3>Wisdom Tooth &amp; Oral Surgery</h3><p>Removal of impacted wisdom teeth and minor oral surgery, with guidance for recovery.</p><a href="#book" data-treatment="Wisdom Tooth &amp; Oral Surgery">Book this treatment</a></article></div>
-    <details class="gallery"><summary>More treatment photos</summary><div><figure><img class="svc-img" src="images/teethwhitening.jpeg" alt="Teeth Whitening" loading="lazy"><figcaption>Teeth Whitening</figcaption></figure>
-<figure><img class="svc-img"
-                        src="images/bonding.png" alt="Bonding" loading="lazy"><figcaption>Bonding</figcaption></figure>
-<figure><img class="svc-img"
-                        src="images/treatment-implant.png" alt="Dental Implants" loading="lazy"><figcaption>Dental Implants</figcaption></figure>
-<figure><img class="svc-img"
-                        src="images/briges.jpg" alt="Dentures &amp; Bridges" loading="lazy"><figcaption>Dentures &amp; Bridges</figcaption></figure>
-<figure><img class="svc-img" src="images/extraction.png" alt="Extractions" loading="lazy"><figcaption>Extractions</figcaption></figure>
-<figure><img class="svc-img"
-                        src="images/filling.webp" alt="Fillings &amp; Sealants" loading="lazy"><figcaption>Fillings &amp; Sealants</figcaption></figure>
-<figure><img class="svc-img"
-                        src="images/mouth_guard.jpeg" alt="Mouth Guards" loading="lazy"><figcaption>Mouth Guards</figcaption></figure>
-<figure><img class="svc-img" src="images/treatment-root-canal.png" alt="Root Canals (RCT)" loading="lazy"><figcaption>Root Canals (RCT)</figcaption></figure>
-<figure><img class="svc-img"
-                        src="images/reshaping.jpg" alt="Teeth Reshaping" loading="lazy"><figcaption>Teeth Reshaping</figcaption></figure>
-<figure><img class="svc-img"
-                        src="images/veneers.jpg" alt="Veneers &amp; Crowns" loading="lazy"><figcaption>Veneers &amp; Crowns</figcaption></figure>
-<figure><img class="svc-img"
-                        src="images/xray.avif" alt="Digital Dental X-Ray" loading="lazy"><figcaption>X-Ray</figcaption></figure>
-<figure><img class="svc-img"
-                        src="images/zirconia-vs-ceramic-metal-crowns.avif"
-                        alt="Zirconia / Ceramic Crown &amp; Bridge Work" loading="lazy"><figcaption>Zirconia / Ceramic Crown &amp; Bridge Work</figcaption></figure></div></details>
 </div></section>
 <section class="section heritage" id="doctors"><div class="wrap team-wrap">
-    <div class="section-heading"><h2>Meet our doctors</h2><p>Personal, consistent dental care from our resident doctors, with visiting specialists available by appointment.</p></div>
+    <div class="section-heading"><h2>Meet our doctors</h2><p>A dedicated team of general dentists and visiting specialists working together to deliver comfortable high-precision dental care</p></div>
     <div class="team-grid"><article class="doctor"><div class="portrait">
         <img src="images/WhatsApp%20Image%202026-12-10%20at%209.15.30%20AM.jpeg" width="1200" height="1600" alt="Dr. Y. Ugandhar" loading="lazy">
         <span class="badge">Founder and Chief Doctor</span>
-        <div class="portrait-tags"><span>KSDC Reg. No. 5214A</span><span>Trusted Since 2000</span></div>
-    </div><div class="doctor-copy"><h3>Dr. Y. Ugandhar</h3><p class="overline">Founder and Chief Doctor • 25+ Years Experience</p><p>Founding Chief Doctor of Sri Sai Dental Specialities since 2000, Dr. Y. Ugandhar brings over two and a half decades of experience in restorative dentistry, precision endodontics, and full-mouth rehabilitation.</p>
+    </div><div class="doctor-copy"><h3>Dr. Y. Ugandhar</h3><p class="overline">Founder and Chief Doctor • 25+ Years Experience</p><p>Founding Chief Doctor of Sri Sai Dental Specialities since 2000, Dr. Y. Ugandhar brings over two and a half decades of experience in restorative dentistry, zirconia crowns and bridges, and full-mouth rehabilitation.</p>
     <ul class="skills"><li>Comprehensive Restorative Care</li><li>Endodontics</li><li>Full-Mouth Rehabilitation</li></ul>
     <a class="button" href="#book" data-doctor="Dr. Y. Ugandhar">Consult with Dr. Y. Ugandhar</a></div></article>
 <article class="doctor"><div class="portrait">
         <img src="images/WhatsApp%20Image%202026-12-10%20at%209.15.31%20AM.jpeg" width="1600" height="1200" alt="Dr. Y. Sridevi" loading="lazy">
         <span class="badge">Resident Family Dentist</span>
-        <div class="portrait-tags"><span>Full-Time Resident Care</span><span>Gentle Family Dentistry</span></div>
     </div><div class="doctor-copy"><h3>Dr. Y. Sridevi</h3><p class="overline">Resident Family Dentist</p><p>Dr. Y. Sridevi provides empathetic oral care for every generation, with a focus on preventive family dentistry, gentle pediatric care, natural-looking cosmetic restorations, and routine checkups.</p>
     <ul class="skills"><li>Preventive Family Dentistry</li><li>Gentle Pediatric Care</li><li>Cosmetic Restorations</li><li>Routine Checkups</li></ul>
     <a class="button" href="#book" data-doctor="Dr. Y. Sridevi">Consult with Dr. Y. Sridevi</a></div></article></div>
@@ -596,24 +602,24 @@ h1, h2, h3 { font-weight: 700; }
         <div class="team-grid">
             <article class="doctor">
                 <div class="portrait"><img src="images/dr-kiran.png" width="1080" height="1364" alt="Dr. Kiran" loading="lazy">
-                    <span class="badge">Visiting Doctor 1</span>
+                    <span class="badge">Visiting Orthodontist</span>
                 </div>
                 <div class="doctor-copy">
                     <h3>Dr. Kiran</h3>
                     <p class="overline">MDS · Orthodontist</p>
                     <p>Professor and Head, Department of Orthodontics, Bapuji Dental College and Hospital.</p>
-                    <a class="button" href="#book" data-doctor="Dr. Kiran">Consult with Dr. Kiran</a>
+                    <ul class="skills"><li>Braces</li><li>Smile Designing</li><li>Aligners</li></ul>
                 </div>
             </article>
             <article class="doctor">
                 <div class="portrait"><img src="images/dr-prashant-reddy.png" width="1600" height="1197" alt="Dr. Prashant Reddy" loading="lazy">
-                    <span class="badge">Visiting Doctor 2</span>
+                    <span class="badge">Visiting Implantologist</span>
                 </div>
                 <div class="doctor-copy">
                     <h3>Dr. Prashant Reddy</h3>
                     <p class="overline">MDS · Prosthodontist and Implantologist</p>
                     <p>Practising since 2010 · Bengaluru.</p>
-                    <a class="button" href="#book" data-doctor="Dr. Prashant Reddy">Consult with Dr. Prashant Reddy</a>
+                    <ul class="skills"><li>Implants</li><li>Conventional Implants</li><li>Mono Single-Piece Implants</li><li>Full-Mouth Implants</li></ul>
                 </div>
             </article>
         </div>
@@ -630,7 +636,7 @@ h1, h2, h3 { font-weight: 700; }
                 </details>
                 <details>
                     <summary>What makes our practice different?<span aria-hidden="true">+</span></summary>
-                    <p>We have cared for Ballari families since 2000. Our resident dentists and visiting specialists provide routine, restorative, and specialist care under one roof.</p>
+                    <p>Since 2000, Sri Sai Dental Specialities has been built around long-term family relationships and unhurried visits, guided by Chief Doctor <strong>Dr. Y. Ugandhar</strong>, Resident Dentist <strong>Dr. Y. Sridevi</strong>, and visiting MDS specialists.</p>
                 </details>
                 <details open>
                     <summary>How do we build trust with our patients?<span aria-hidden="true">+</span></summary>
@@ -650,14 +656,14 @@ h1, h2, h3 { font-weight: 700; }
         <div class="testimonial-grid" id="review-track" tabindex="0" role="region" aria-label="Scrollable patient reviews">
             <figure class="testimonial">
                 <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-                <blockquote tabindex="0" aria-label="Review text">
+                <blockquote lang="en" tabindex="0" aria-label="Review text">
                     <p>I recently got my tooth bridge treatment done at Sai Dental Clinic, and I’m extremely satisfied with the entire experience. Dr. Y. Yugandar sir explained the procedure in detail, made me feel comfortable at every step, and ensured the …</p>
                 </blockquote>
                 <figcaption><strong>Suma M</strong><span>Google review</span></figcaption>
             </figure>
             <figure class="testimonial">
                 <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-                <blockquote tabindex="0" aria-label="Review text">
+                <blockquote lang="en" tabindex="0" aria-label="Review text">
                     <p>I want to sri sai dental specialities for my front teeth cosmatic treatment  dr yugandhar sir done zirconia crown which look like natural teeth  clinic is hygenic, no rush, dr is friendly explained treatment</p>
                     <p>I recommend for dental treatment with Dr. Yugandhar sir</p>
                 </blockquote>
@@ -665,28 +671,28 @@ h1, h2, h3 { font-weight: 700; }
             </figure>
             <figure class="testimonial">
                 <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-                <blockquote tabindex="0" aria-label="Review text">
+                <blockquote lang="en" tabindex="0" aria-label="Review text">
                     <p>Excellent Doctors with very good experience..... Been for a treatment for my Son 7 yrs old for root canal. Pediatrics Dental and Dental Doctor both are very well knowledge in Dental. Very well taken care, good hygiene maintained. …</p>
                 </blockquote>
                 <figcaption><strong>Deepak R</strong><span>Google review</span></figcaption>
             </figure>
             <figure class="testimonial">
                 <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-                <blockquote tabindex="0" aria-label="Review text">
+                <blockquote lang="en" tabindex="0" aria-label="Review text">
                     <p>Sri Sai dental specialities ballary is clean and neet hygienic no crowd , Dr.y  ugandhar  sir is approachable any time gives correct openion , my went for my front teeth specing given aligners my treatment is going on well thank u</p>
                 </blockquote>
                 <figcaption><strong>Yerukula Vannesh</strong><span>Google review</span></figcaption>
             </figure>
             <figure class="testimonial">
                 <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-                <blockquote tabindex="0" aria-label="Review text">
+                <blockquote lang="en" tabindex="0" aria-label="Review text">
                     <p>Dr y ugandhar  dental expert having 26 years of experience in dental practice  at sri sai dental specialities is a gift for human kind giving his valuable services at BELLARI Karnataka. He is personality of hard work with optimum importance to ethics in dental practice done RCT with ceramic crown  came good</p>
                 </blockquote>
                 <figcaption><strong>Seera Amarnath</strong><span>Google review</span></figcaption>
             </figure>
             <figure class="testimonial">
                 <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-                <blockquote tabindex="0" aria-label="Review text">
+                <blockquote lang="en" tabindex="0" aria-label="Review text">
                     <p>I recently visited Sri Sai Dental Specialists for a Root Canal Treatment and scaling  treatment I am highly satisfied with the experience.</p>
                     <p>The doctors are truly skilled, professional, and make you feel completely at ease throughout the procedure. Both the RCT and scaling were done with great care, minimizing any discomfort. Overall, the clinic provides excellent service, maintains high standards of hygiene, and treats patients with a very supportive attitude.</p>
                     <p>If you are looking for reliable and quality dental treatment, I definitely recommend this clinic!</p>
@@ -695,28 +701,28 @@ h1, h2, h3 { font-weight: 700; }
             </figure>
             <figure class="testimonial">
                 <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-                <blockquote tabindex="0" aria-label="Review text">
+                <blockquote lang="en" tabindex="0" aria-label="Review text">
                     <p>I had my braces treatment here, and the results met my expectations. The doctors and staff were approachable, friendly, and supportive throughout the entire process. Overall, I had a positive experience and would recommend this clinic.</p>
                 </blockquote>
                 <figcaption><strong>Spandana G</strong><span>Google review</span></figcaption>
             </figure>
             <figure class="testimonial">
                 <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-                <blockquote tabindex="0" aria-label="Review text">
+                <blockquote lang="en" tabindex="0" aria-label="Review text">
                     <p>Great experience! The dental filling and laser treatment were quick, painless, and professionally done. The staff was friendly, and the dentist made me feel comfortable throughout. Highly recommend in Ballari!</p>
                 </blockquote>
                 <figcaption><strong>Kashi Vishwanath</strong><span>Google review</span></figcaption>
             </figure>
             <figure class="testimonial">
                 <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-                <blockquote tabindex="0" aria-label="Review text">
+                <blockquote lang="en" tabindex="0" aria-label="Review text">
                     <p>The doctor was professional, explained the procedure clearly, and ensured the treatment was comfortable. Had a good experience with scaling and cap fixing. Highly recommended!</p>
                 </blockquote>
                 <figcaption><strong>dushyanth boyapati</strong><span>Google review</span></figcaption>
             </figure>
             <figure class="testimonial">
                 <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-                <blockquote tabindex="0" aria-label="Review text">
+                <blockquote lang="en" tabindex="0" aria-label="Review text">
                     <p>I am happy with the dental services at this clinic, though I moved to UK, I take regular checkups from Sri Sai clinic.</p>
                     <p>I&#x27;m referring my family and friends too.</p>
                 </blockquote>
@@ -724,14 +730,14 @@ h1, h2, h3 { font-weight: 700; }
             </figure>
             <figure class="testimonial">
                 <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-                <blockquote tabindex="0" aria-label="Review text">
+                <blockquote lang="en" tabindex="0" aria-label="Review text">
                     <p>I visited Dr Ugandhar sir clinic for my dental problem sir is a very experience person  and has done a very good dental treatment for me is very good dentist</p>
                 </blockquote>
                 <figcaption><strong>SRIKANTH SURYADEVARE</strong><span>Google review</span></figcaption>
             </figure>
             <figure class="testimonial">
                 <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-                <blockquote tabindex="0" aria-label="Review text">
+                <blockquote lang="en" tabindex="0" aria-label="Review text">
                     <p>Got my wisdom tooth extraction with Dr Yugandar sir. Doctor and Everyone at the clinic really made me comfortable during the surgery, entire process was so smooth and pain free. Gave me pre and post care related to surgery with immense patience. He explained me with related to my wisdom tooth extraction so that I get complete idea and don’t get panic related to it. I really recommend everyone to visit the doctor for any dental related issues without any worries, just go for it. Thank you doctor😇</p>
                 </blockquote>
                 <figcaption><strong>Preethi T</strong><span>Google review</span></figcaption>
@@ -750,7 +756,7 @@ h1, h2, h3 { font-weight: 700; }
         <div class="fields">
             <label>Patient Full Name *<input name="patient" autocomplete="name" placeholder="e.g., Ramesh Kumar" required></label>
             <label>Phone Number *<input type="tel" name="phone" autocomplete="tel" placeholder="e.g., +91 98765 43210" required></label>
-            <label>Preferred Doctor<select name="doctor"><option>Any available resident doctor</option><option>Dr. Y. Ugandhar</option><option>Dr. Y. Sridevi</option><option>Dr. Kiran</option><option>Dr. Prashant Reddy</option><option>Visiting specialist</option></select></label>
+            <label>Preferred Doctor<select name="doctor"><option>Dr. Y. Ugandhar</option><option>Dr. Y. Sridevi</option></select></label>
             <label>Select Treatment *<select name="treatment" required><option>General Checkup &amp; Cleaning</option><option>Root Canal Treatment</option><option>Dental Implants</option><option>Clear Aligners</option><option>Braces</option><option>Pediatric Dentistry</option><option>Wisdom Tooth &amp; Oral Surgery</option><option>Other treatment</option></select></label>
             <label>Preferred Date *<input type="date" name="date" required></label>
             <label>Preferred Time Slot *<select name="time" required><option>Morning (10:00 AM – 1:00 PM)</option><option>Evening (4:00 PM – 8:30 PM)</option><option>Ask about another time</option></select></label>
@@ -911,5 +917,6 @@ buildReviewPages();
 reviewsNext.parentElement.hidden = false;
 updateReviewSlider();
 </script>
+<script src="languages.js" defer></script>
 </body>
 </html>
