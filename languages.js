@@ -20,6 +20,7 @@ Your Smile Our Passion|మీ చిరునవ్వే మా స్ఫూర
 Gentle & Advanced Dental Care.|సున్నితమైన, ఆధునిక దంత సంరక్షణ|ಸೌಮ್ಯ ಮತ್ತು ಸುಧಾರಿತ ದಂತ ಆರೈಕೆ
 For over two decades,|రెండు దశాబ్దాలకు పైగా,|ಎರಡು ದಶಕಗಳಿಗೂ ಹೆಚ್ಚು ಕಾಲ,
 has delivered compassionate, painless, and precision-driven dentistry—helping generations of families achieve healthy, confident smiles in a calm clinical environment.|ఆప్యాయతతో, నొప్పి తగ్గించేలా, ఖచ్చితమైన దంత చికిత్స అందిస్తూ, ప్రశాంత వాతావరణంలో తరతరాల కుటుంబాలకు ఆరోగ్యకరమైన చిరునవ్వు అందించేందుకు తోడ్పడుతోంది.|ಕರುಣೆಯಿಂದ, ನೋವು ಕಡಿಮೆ ಮಾಡುವ ನಿಖರ ದಂತ ಚಿಕಿತ್ಸೆಯನ್ನು ಶಾಂತ ವಾತಾವರಣದಲ್ಲಿ ನೀಡುತ್ತಾ, ಹಲವು ತಲೆಮಾರುಗಳ ಕುಟುಂಬಗಳಿಗೆ ಆರೋಗ್ಯಕರ ನಗು ಪಡೆಯಲು ನೆರವಾಗುತ್ತಿದೆ.
+Find our dental clinic on Infantry Road in Ballari.|బళ్లారిలోని ఇన్‌ఫెంట్రీ రోడ్డులో మా దంత వైద్య క్లినిక్ ఉంది.|ನಮ್ಮ ದಂತ ಚಿಕಿತ್ಸಾಲಯ ಬಳ್ಳಾರಿಯ ಇನ್‌ಫೆಂಟ್ರಿ ರಸ್ತೆಯಲ್ಲಿದೆ.
 Explore Treatments|చికిత్సలను చూడండి|ಚಿಕಿತ್ಸೆಗಳನ್ನು ನೋಡಿ
 Over 25 years of dedicated family dental care and community trust.|25 సంవత్సరాలకు పైగా కుటుంబాలకు దంత సేవలు అందిస్తూ స్థానికుల నమ్మకాన్ని పొందాం.|25 ವರ್ಷಗಳಿಗೂ ಹೆಚ್ಚು ಕಾಲ ಕುಟುಂಬಗಳಿಗೆ ದಂತ ಸೇವೆ ನೀಡಿ ಸ್ಥಳೀಯರ ವಿಶ್ವಾಸ ಗಳಿಸಿದ್ದೇವೆ.
 Sterilisation|స్టెరిలైజేషన్|ಕ್ರಿಮಿನಾಶನ
