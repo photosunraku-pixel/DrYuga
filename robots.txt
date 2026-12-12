@@ -13,4 +13,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://dryuga-black.vercel.app/sitemap.xml
+Sitemap: https://www.srisaidentalbellary.com/sitemap.xml
