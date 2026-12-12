@@ -377,7 +377,7 @@ h1, h2, h3 { font-weight: 700; }
     .hero-copy h1 { margin: 0; }
     .hero-copy h2 { margin: 6px 0 0; font-size: clamp(.875rem, 3.5vw, 1.05rem); }
     .hero-copy > p:not(.trust-pill) { grid-area: 3 / 1 / auto / -1; margin: 0; }
-    .hero-copy .actions { grid-area: 4 / 1 / auto / -1; justify-content: center; margin-top: 12px; }
+    .hero-copy .actions { grid-area: 4 / 1 / auto / -1; justify-content: center; gap: 10px; margin-top: 12px; }
     .hero-logo {
         grid-area: 1 / 2 / 3 / 3;
         align-self: center;
@@ -671,7 +671,11 @@ html:is(:lang(te), :lang(kn)) .nav-book { white-space: normal; }
             <h2>Gentle &amp; Advanced Dental Care.</h2>
         </div>
         <p>For over two decades, <strong>Sri Sai Dental Specialities</strong> has delivered compassionate, painless, and precision-driven dentistry—helping generations of families achieve healthy, confident smiles in a calm clinical environment. <span>Find our dental clinic on Infantry Road in Ballari.</span></p>
-        <div class="actions"><a class="button" href="tel:+918050956789">Call Us Now</a><a class="button light" href="#treatments">Explore Treatments</a></div>
+        <div class="actions">
+            <a class="button" href="tel:+918050956789">Call Us Now</a>
+            <a class="button light" href="#book">Book Appointment</a>
+            <a class="button light" href="#treatments">Explore Treatments</a>
+        </div>
     </div>
     <img class="hero-logo" src="images/logo-transparent.png" alt="Sri Sai Dental Specialities logo" width="1201" height="1310">
 </div></section>
@@ -693,7 +697,7 @@ html:is(:lang(te), :lang(kn)) .nav-book { white-space: normal; }
         <article class="treatment">
             <img class="treatment-photo" src="images/preventive-care.png" alt="" loading="lazy">
             <h3>Preventive Care &amp; Dental Checkups</h3>
-            <p>Routine exams, digital diagnostics, scaling and polishing, and fluoride or sealant protection. Helps catch small issues early, remove tartar buildup, and keep teeth and gums healthy over time.</p>
+            <p>Routine examinations, digital diagnostics, scaling and polishing, and fluoride or sealant protection. Helps catch small issues early, remove tartar buildup, and keep teeth and gums healthy over time.</p>
             <p lang="en">A checkup starts with an exam. Your dentist can suggest a recall schedule and any home-care changes based on what they find.</p>
             <a href="#book" data-treatment="Preventive Care &amp; Dental Checkups">Book this treatment</a>
         </article>
