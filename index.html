@@ -371,10 +371,11 @@ h1, h2, h3 { font-weight: 700; }
     }
     .hero-copy { display: contents; }
     .hero-copy .trust-pill { grid-area: 1 / 1; align-self: end; }
-    .hero-copy h1 { grid-area: 2 / 1; margin: 0; }
-    .hero-copy h2 { grid-area: 3 / 1 / auto / -1; margin: 4px 0 0; }
-    .hero-copy > p:not(.trust-pill) { grid-area: 4 / 1 / auto / -1; margin: 0; }
-    .hero-copy .actions { grid-area: 5 / 1 / auto / -1; justify-content: flex-start; margin-top: 12px; }
+    .hero-heading { grid-area: 2 / 1; }
+    .hero-copy h1 { margin: 0; }
+    .hero-copy h2 { margin: 6px 0 0; font-size: clamp(.875rem, 3.5vw, 1.05rem); }
+    .hero-copy > p:not(.trust-pill) { grid-area: 3 / 1 / auto / -1; margin: 0; }
+    .hero-copy .actions { grid-area: 4 / 1 / auto / -1; justify-content: center; margin-top: 12px; }
     .hero-logo {
         grid-area: 1 / 2 / 3 / 3;
         align-self: center;
@@ -567,8 +568,10 @@ html:is(:lang(te), :lang(kn)) .nav-book { white-space: normal; }
 <section class="hero" id="home"><div class="wrap hero-layout">
     <div class="hero-copy">
         <p class="trust-pill">Sri Sai Dental Specialities</p>
-        <h1>Your Smile, Our Passion.</h1>
-        <h2>Gentle &amp; Advanced Dental Care.</h2>
+        <div class="hero-heading">
+            <h1>Your Smile, Our Passion.</h1>
+            <h2>Gentle &amp; Advanced Dental Care.</h2>
+        </div>
         <p>For over two decades, <strong>Sri Sai Dental Specialities</strong> has delivered compassionate, painless, and precision-driven dentistry—helping generations of families achieve healthy, confident smiles in a calm clinical environment.</p>
         <div class="actions"><a class="button" href="tel:+918050956789">Call Us Now</a><a class="button light" href="#treatments">Explore Treatments</a></div>
     </div>
@@ -602,7 +605,7 @@ html:is(:lang(te), :lang(kn)) .nav-book { white-space: normal; }
             <a href="#book" data-treatment="Tooth-Colored Fillings &amp; Restorations">Book this treatment</a>
         </article>
         <article class="treatment">
-            <img class="treatment-photo treatment-illustration" src="images/root-canal-illustration.png" alt="Illustrated steps of root canal treatment" loading="lazy">
+            <img class="treatment-photo" src="images/root-canal-illustration.png" alt="Illustrated steps of root canal treatment" loading="lazy">
             <h3>Root Canal Treatment (RCT)</h3>
             <p>Cleans and seals infected or inflamed inner tooth tissue using modern rotary endodontics and comfort-focused care. Relieves toothache and saves a natural tooth that might otherwise need removal.</p>
             <a href="#book" data-treatment="Root Canal Treatment (RCT)">Book this treatment</a>
@@ -614,7 +617,7 @@ html:is(:lang(te), :lang(kn)) .nav-book { white-space: normal; }
             <a href="#book" data-treatment="Dental Crowns &amp; Bridges">Book this treatment</a>
         </article>
         <article class="treatment">
-            <img class="treatment-photo treatment-illustration" src="images/dental-implant-illustration.png" alt="Illustration of a dental implant supporting a crown" loading="lazy">
+            <img class="treatment-photo" src="images/dental-implant-illustration.png" alt="Illustration of a dental implant supporting a crown" loading="lazy">
             <h3>Dental Implants</h3>
             <p>A long-term tooth replacement option that anchors an artificial tooth securely to restore chewing function and a natural look. Ideal for replacing missing teeth when suitable for your jaw and gum health.</p>
             <a href="#book" data-treatment="Dental Implants">Book this treatment</a>
