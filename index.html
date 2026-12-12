@@ -326,6 +326,9 @@ h1, h2, h3 { font-weight: 700; }
     border-radius: 8px;
     margin-bottom: 20px;
 }
+.treatment-reference { margin: 0 0 20px; }
+.treatment-reference .treatment-photo { margin-bottom: 4px; }
+.treatment-reference figcaption { font-size: .85rem; }
 .treatment h3 { margin: 0 0 8px; letter-spacing: 0; }
 .treatment p { margin-bottom: 16px; }
 .treatment > a { align-self: flex-start; text-decoration: underline; text-underline-offset: 4px; }
@@ -576,7 +579,10 @@ html:is(:lang(te), :lang(kn)) .nav-book { white-space: normal; }
             <a href="#book" data-treatment="Tooth-Colored Fillings &amp; Restorations">Book this treatment</a>
         </article>
         <article class="treatment">
-            <img class="treatment-photo treatment-illustration" src="images/treatment-root-canal.png" alt="" loading="lazy">
+            <figure class="treatment-reference">
+                <img class="treatment-photo treatment-illustration" src="images/dental-implant-illustration.png" alt="" loading="lazy">
+                <figcaption>Dental implant illustration</figcaption>
+            </figure>
             <h3>Root Canal Treatment (RCT)</h3>
             <p>Cleans and seals infected or inflamed inner tooth tissue using modern rotary endodontics and comfort-focused care. Relieves toothache and saves a natural tooth that might otherwise need removal.</p>
             <a href="#book" data-treatment="Root Canal Treatment (RCT)">Book this treatment</a>
