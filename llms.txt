@@ -1,0 +1,10 @@
+# Sri Sai Dental Specialities
+
+> Dental clinic on Infantry Road, Innareddy Colony, Ballari, Karnataka. Founded in 2000 by Dr. Y. Ugandhar, BDS. Call +91 80509 56789 for appointments.
+
+## Clinic and treatment pages
+
+- [Clinic homepage](https://dryuga-black.vercel.app/): Treatments, doctors, contact information, hours and directions.
+- [Patient FAQs](https://dryuga-black.vercel.app/#faq): Answers about consultations, costs, whitening, crowns, veneers and Sunday appointments.
+- [Root Canal Treatment in Ballari](https://dryuga-black.vercel.app/root-canal-treatment-ballari.html): Assessment, treatment, restoration and aftercare.
+- [Dental Implants in Ballari](https://dryuga-black.vercel.app/dental-implants-ballari.html): Consultation, timing, cost factors and aftercare.
