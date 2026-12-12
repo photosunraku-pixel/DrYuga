@@ -10,7 +10,7 @@ Doctors|వైద్యులు|ವೈದ್ಯರು
 Maps|మ్యాప్|ನಕ್ಷೆ
 Contact|సంప్రదించండి|ಸಂಪರ್ಕ
 Book Appointment|అపాయింట్‌మెంట్ బుక్ చేయండి|ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಬುಕ್ ಮಾಡಿ
-Call Now|ఇప్పుడే కాల్ చేయండి|ಈಗಲೇ ಕರೆ ಮಾಡಿ
+Call Us Now|ఇప్పుడే మాకు కాల్ చేయండి|ಈಗಲೇ ನಮಗೆ ಕರೆ ಮಾಡಿ
 Sri Sai Dental Specialities|శ్రీ సాయి డెంటల్ స్పెషాలిటీస్|ಶ್ರೀ ಸಾಯಿ ಡೆಂಟಲ್ ಸ್ಪೆಷಾಲಿಟೀಸ್
 Trusted Since 2000|2000 నుంచి విశ్వసనీయ సేవ|2000ರಿಂದ ವಿಶ್ವಾಸಾರ್ಹ ಸೇವೆ
 • Your Smile Our Passion|• మీ చిరునవ్వే మా స్ఫూర్తి|• ನಿಮ್ಮ ನಗುವೇ ನಮ್ಮ ಸ್ಫೂರ್ತಿ
@@ -25,7 +25,7 @@ Over 25 years of dedicated family dental care and community trust.|25 సంవ�
 Sterilisation|స్టెరిలైజేషన్|ಕ್ರಿಮಿನಾಶನ
 Autoclave sterilisation for all reusable dental instruments. Instruments undergo ultrasonic cleaning followed by high-pressure vacuum steam sterilisation at 134°C.|తిరిగి ఉపయోగించే అన్ని దంత పరికరాలను అల్ట్రాసోనిక్ పద్ధతిలో శుభ్రం చేసి, ఆటోక్లేవ్‌లో 134°C వద్ద అధిక పీడన వాక్యూమ్ ఆవిరితో స్టెరిలైజ్ చేస్తాం.|ಮರುಬಳಕೆಯ ಎಲ್ಲ ದಂತ ಉಪಕರಣಗಳನ್ನು ಅಲ್ಟ್ರಾಸಾನಿಕ್ ವಿಧಾನದಲ್ಲಿ ಸ್ವಚ್ಛಗೊಳಿಸಿ, ಆಟೋಕ್ಲೇವ್‌ನಲ್ಲಿ 134°C ತಾಪಮಾನದಲ್ಲಿ ಅಧಿಕ ಒತ್ತಡದ ನಿರ್ವಾತ ಆವಿಯಿಂದ ಕ್ರಿಮಿನಾಶನ ಮಾಡುತ್ತೇವೆ.
 Painless Digital Dentistry|నొప్పి తగ్గించే డిజిటల్ దంత చికిత్స|ನೋವು ಕಡಿಮೆ ಮಾಡುವ ಡಿಜಿಟಲ್ ದಂತ ಚಿಕಿತ್ಸೆ
-Modern rotary endodontics, intraoral cameras, and low-dose imaging.|ఆధునిక రోటరీ రూట్ కెనాల్ పద్ధతులు, నోటి లోపలి కెమెరాలు, తక్కువ మోతాదు ఇమేజింగ్.|ಆಧುನಿಕ ರೋಟರಿ ರೂಟ್ ಕೆನಾಲ್ ವಿಧಾನಗಳು, ಬಾಯಿಯ ಒಳಗಿನ ಕ್ಯಾಮೆರಾಗಳು ಮತ್ತು ಕಡಿಮೆ ಪ್ರಮಾಣದ ಇಮೇಜಿಂಗ್.
+Modern rotary endodontics, intraoral cameras, low-dose imaging, and digital impressions.|ఆధునిక రోటరీ రూట్ కెనాల్ పద్ధతులు, నోటి లోపలి కెమెరాలు, తక్కువ మోతాదు ఇమేజింగ్ మరియు డిజిటల్ ఇంప్రెషన్లు.|ಆಧುನಿಕ ರೋಟರಿ ರೂಟ್ ಕೆನಾಲ್ ವಿಧಾನಗಳು, ಬಾಯಿಯ ಒಳಗಿನ ಕ್ಯಾಮೆರಾಗಳು, ಕಡಿಮೆ ಪ್ರಮಾಣದ ಇಮೇಜಿಂಗ್ ಮತ್ತು ಡಿಜಿಟಲ್ ಇಂಪ್ರೆಶನ್‌ಗಳು.
 Multi-Speciality Care|బహుళ ప్రత్యేకతల దంత సేవలు|ಬಹುವಿಶೇಷ ದಂತ ಆರೈಕೆ
 Dental care under one roof for children, adults, and seniors.|పిల్లలు, పెద్దలు, వృద్ధులకు ఒకే చోట దంత సంరక్షణ.|ಮಕ್ಕಳು, ವಯಸ್ಕರು ಮತ್ತು ಹಿರಿಯರಿಗೆ ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ ದಂತ ಆರೈಕೆ.
 Established in 2000|2000లో స్థాపించబడింది|2000ರಲ್ಲಿ ಸ್ಥಾಪನೆ
@@ -35,7 +35,7 @@ Modern Ergonomic Operatories|సౌకర్యవంతమైన ఆధున�
 Designed for patient comfort with quiet instruments and intraoral visuals.|తక్కువ శబ్దం చేసే పరికరాలు, నోటి లోపలి చిత్రాలతో రోగుల సౌకర్యానికి ప్రాధాన్యం ఇస్తాం.|ಕಡಿಮೆ ಶಬ್ದದ ಉಪಕರಣಗಳು ಮತ್ತು ಬಾಯಿಯ ಒಳಗಿನ ಚಿತ್ರಗಳೊಂದಿಗೆ ರೋಗಿಗಳ ಆರಾಮಕ್ಕೆ ಆದ್ಯತೆ ನೀಡುತ್ತೇವೆ.
 Transparent & Unhurried Consultations|స్పష్టమైన, తొందరలేని సంప్రదింపులు|ಪಾರದರ್ಶಕ, ಅವಸರವಿಲ್ಲದ ಸಮಾಲೋಚನೆ
 We explain your options clearly so you can make informed decisions.|మీరు అవగాహనతో నిర్ణయం తీసుకునేలా చికిత్స ఎంపికలను స్పష్టంగా వివరిస్తాం.|ನೀವು ತಿಳಿದು ನಿರ್ಧಾರ ತೆಗೆದುಕೊಳ್ಳಲು ಚಿಕಿತ್ಸೆಯ ಆಯ್ಕೆಗಳನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ವಿವರಿಸುತ್ತೇವೆ.
-Caring for Ballari families since 2000|2000 నుంచి బళ్లారి కుటుంబాలకు దంత సంరక్షణ|2000ರಿಂದ ಬಳ್ಳಾರಿ ಕುಟುಂಬಗಳಿಗೆ ದಂತ ಆರೈಕೆ
+Crafting healthy smiles in Ballari since 2000|2000 నుంచి బళ్లారిలో ఆరోగ్యకరమైన చిరునవ్వులను తీర్చిదిద్దుతున్నాం|2000ರಿಂದ ಬಳ್ಳಾರಿಯಲ್ಲಿ ಆರೋಗ್ಯಕರ ನಗುಗಳನ್ನು ರೂಪಿಸುತ್ತಿದ್ದೇವೆ
 Founded in|స్థాపన:|ಸ್ಥಾಪನೆ:
 2000, Sri Sai Dental Specialities|2000 · శ్రీ సాయి డెంటల్ స్పెషాలిటీస్|2000 · ಶ್ರೀ ಸಾಯಿ ಡೆಂಟಲ್ ಸ್ಪೆಷಾಲಿಟೀಸ್
 has grown into a trusted clinic for comprehensive oral healthcare. Guided by our motto,|సమగ్ర నోటి ఆరోగ్య సంరక్షణకు విశ్వసనీయ క్లినిక్‌గా ఎదిగింది. మా నినాదం|ಸಮಗ್ರ ಬಾಯಿ ಆರೋಗ್ಯ ಆರೈಕೆಗೆ ವಿಶ್ವಾಸಾರ್ಹ ಚಿಕಿತ್ಸಾಲಯವಾಗಿ ಬೆಳೆದಿದೆ. ನಮ್ಮ ಧ್ಯೇಯವಾಕ್ಯ
