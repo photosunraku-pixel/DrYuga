@@ -312,6 +312,8 @@ h1, h2, h3 { font-weight: 700; }
 .hero-copy > p:not(.trust-pill) { margin-top: 20px; }
 .hero-layout { gap: clamp(24px, 5vw, 72px); }
 .hero-logo { width: min(100%, 344px); }
+.hero-social { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin-top: 14px; }
+.hero-social a { display: inline-flex; align-items: center; min-height: 44px; color: var(--deep); font-weight: 700; text-underline-offset: 4px; }
 .brand-meta b { padding: 0; border: 0; background: transparent; text-transform: none; letter-spacing: 0; }
 .brand-meta i { font-style: normal; }
 .trust-band { padding-block: 32px; }
@@ -378,6 +380,7 @@ h1, h2, h3 { font-weight: 700; }
     .hero-copy h2 { margin: 6px 0 0; font-size: clamp(.875rem, 3.5vw, 1.05rem); }
     .hero-copy > p:not(.trust-pill) { grid-area: 3 / 1 / auto / -1; margin: 0; }
     .hero-copy .actions { grid-area: 4 / 1 / auto / -1; justify-content: center; gap: 10px; margin-top: 12px; }
+    .hero-social { grid-area: 5 / 1 / auto / -1; justify-content: center; margin-top: 0; }
     .hero-logo {
         grid-area: 1 / 2 / 3 / 3;
         align-self: center;
@@ -683,6 +686,11 @@ html:is(:lang(te), :lang(kn)) .nav-book { white-space: normal; }
             <a class="button light" href="tel:+918050956789">Call Us Now</a>
             <a class="button" href="#book">Book Appointment</a>
             <a class="button light" href="#treatments">Explore Treatments</a>
+        </div>
+        <div class="hero-social">
+            <span>Follow us</span>
+            <a href="https://www.instagram.com/yugandhar_srisaidental/">Instagram</a>
+            <a href="https://www.facebook.com/yugandharyarlagadda">Facebook</a>
         </div>
     </div>
     <img class="hero-logo" src="images/logo-transparent.webp" alt="Sri Sai Dental Specialities logo" width="1201" height="1310">
